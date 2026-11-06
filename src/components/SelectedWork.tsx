@@ -58,18 +58,6 @@ const studies: CaseStudy[] = [
   },
   {
     num: "04",
-    client: "Velisse Labs",
-    industry: "Research Products",
-    need: "A premium WooCommerce store with custom account-gating, tiered bundle pricing, and per-SKU COA verification — all built beyond what the platform supports out of the box.",
-    time: "Multi-month",
-    result: "Fully custom store live. Client returned multiple times for new products. 5-star review with tip.",
-    url: "https://velisselabs.com",
-    caseStudy: "/work/velisse",
-    mockup: "/images/projects/velisse/hero-new.webp",
-    alt: "Velisse Labs WooCommerce research peptide store",
-  },
-  {
-    num: "05",
     client: "Lotus Ledger",
     industry: "SaaS / POS",
     need: "A premium SaaS marketing site that started on WordPress, hit a wall with scroll animations, and was fully rebuilt as a custom Next.js app — deployed on the client's own Vercel, with all copy and graphics created from scratch.",
@@ -81,7 +69,7 @@ const studies: CaseStudy[] = [
     alt: "Lotus Ledger salon POS SaaS marketing site",
   },
   {
-    num: "06",
+    num: "05",
     client: "Skinecht Studio",
     industry: "Beauty & Aesthetics",
     need: "A luxury WordPress site for a premium skincare studio — editorial layout, dedicated treatment pages, and booking-focused UX.",
@@ -93,7 +81,7 @@ const studies: CaseStudy[] = [
     alt: "Skinecht Studio luxury beauty website",
   },
   {
-    num: "07",
+    num: "06",
     client: "Bliss Thai Spa",
     industry: "Wellness & Beauty",
     need: "Multi-page site to replace a minimal booking page — showcasing 8 signature treatments and driving online bookings.",
@@ -104,7 +92,7 @@ const studies: CaseStudy[] = [
     alt: "Bliss Thai Spa website",
   },
   {
-    num: "08",
+    num: "07",
     client: "Panel Paramedics",
     industry: "Solar & Home Services",
     need: "A conversion-focused web platform for a solar panel repair and maintenance company targeting homeowners and businesses.",
@@ -115,7 +103,7 @@ const studies: CaseStudy[] = [
     alt: "Panel Paramedics solar services website",
   },
   {
-    num: "09",
+    num: "08",
     client: "21 Neptune Apartments",
     industry: "Real Estate",
     need: "A modern property landing page to drive tour bookings for a new Lynn, MA apartment building.",
@@ -126,7 +114,7 @@ const studies: CaseStudy[] = [
     alt: "21 Neptune Apartments website",
   },
   {
-    num: "10",
+    num: "09",
     client: "Penguin Keys",
     industry: "E-commerce",
     need: "A WooCommerce store to sell digital game keys, gift cards, and subscriptions to a global audience.",
