@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import CognitrexClient from "./CognitrexClient";
+import Story from "@/components/site/Story";
 
-const title = "Cognitrex & Hana Dhanji Case Study — 26-Page WordPress Build | Jehan Zaib";
-const description =
-  "Two complete websites delivered against a hard press-release deadline — a 26-page enterprise WordPress platform and a locked-to-spec executive personal brand site.";
+const title = "Cognitrex and Hana Dhanji: two launch websites | Jehan Zaib";
+const description = "A 26-page company website and a personal website, finished in time for a national press launch.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description },
-  twitter: { title, description },
+  alternates: { canonical: "/work/cognitrex" },
+  openGraph: { title, description, url: "/work/cognitrex" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Page() {
-  return <CognitrexClient />;
+  return <Story slug="cognitrex" />;
 }

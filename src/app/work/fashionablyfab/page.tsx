@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import FashionablyFabClient from "./FashionablyFabClient";
+import Story from "@/components/site/Story";
 
-const title = "FashionablyFab Case Study — WordPress Editorial Design | Jehan Zaib";
-const description =
-  "How a premium editorial lifestyle site was built from a Figma file with no animation specs — custom scroll effects, a custom cursor, and a true mobile experience, delivered on a fixed $1,500 budget.";
+const title = "FashionablyFab: a website for a writer | Jehan Zaib";
+const description = "How a five-page website for lifestyle writer Natasha Carroll was designed and built on a fixed $1,500 budget.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description },
-  twitter: { title, description },
+  alternates: { canonical: "/work/fashionablyfab" },
+  openGraph: { title, description, url: "/work/fashionablyfab" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Page() {
-  return <FashionablyFabClient />;
+  return <Story slug="fashionablyfab" />;
 }

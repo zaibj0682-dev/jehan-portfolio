@@ -1,0 +1,411 @@
+export const FIVERR = "https://www.fiverr.com/jehanzaib_007";
+
+export type Review = { text: string; by: string; from: string };
+
+// Word-for-word excerpts from public Fiverr reviews, October to December 2026.
+export const reviews: Record<string, Review> = {
+  kathy: { text: "I am not a technical person, but Jehan explained everything in clear, easy-to-understand terms and truly understood what I wanted for my website.", by: "kathy_carroll", from: "United States" },
+  unit: { text: "He was extremely responsive and answered all my questions clearly and went above and beyond what we expected for our project.", by: "unit_a", from: "United States" },
+  jfalcao: { text: "Jehan was able to fix my website and upgrade few functionalities. I appreciated the speed and quality. He reframed the asks to ensure the communication was clear.", by: "jfalcao103", from: "United States" },
+  vitalis: { text: "He made sure all my revisions were made and even when I asked for things to be done a second and third time. I am very particular about things and the final outcome was exactly as I imagined.", by: "vitaliscrc", from: "United States" },
+  alaric: { text: "Excellent service and patience with all my questions and revisions.", by: "alaric_piette", from: "United States" },
+  bowser: { text: "He asked questions and after he prepared the site, worked with us to refine it and add everything we wanted.", by: "jimbowser", from: "United States" },
+  jimetling: { text: "My website looks as good as anyone else in the field. Instant credibility.", by: "jimetling", from: "United States" },
+  johnny: { text: "He took our ideas and turned them into a clean, professional site we're really proud of. He was quick to respond, polite and patient through several rounds of revisions, and he went above and beyond on launch day, helping with the domain, SSL and email setup.", by: "johnnywall90", from: "Stormproof Exteriors, Canada" },
+  ez: { text: "He took the time to understand what I wanted, handled my revisions, and delivered a clean, professional website that represents my business well.", by: "ez_lends", from: "United States" },
+  clay: { text: "I did not expect such a well done site. Things got done so quick, to the theme of my company and looks so professional.", by: "claynoah998", from: "United States" },
+  unipro: { text: "Jehan designed a really great 1st draft. Only required one slight modification that I requested. Delivery was on time and website was what we asked for.", by: "unipro1", from: "United States" },
+  east: { text: "I have no complaints, and the turnaround time was fabulous.", by: "east0157", from: "United States" },
+  jessica: { text: "He took the time to investigate the issues, clean up the website, remove thousands of fake accounts, update the necessary components and help restore the website's functionality.", by: "jessicanguyen25", from: "Canada, after a bot attack" },
+  jenn: { text: "Excellent ongoing website support and maintenance! Always responsive, attentive to my needs and makes sure everything is running smoothly. I truly appreciate the peace of mind!", by: "jenn2027", from: "United States" },
+  keldan: { text: "This is my 3rd project with Jehan. I keep coming back because I am always amazed at how fast he works and the quality of the workmanship.", by: "keldan", from: "United States" },
+  kutner: { text: "This is the fifth website I have built with Jehan, and he continues to exceed my expectations every single time.", by: "jmkutner", from: "United States" },
+  koota: { text: "The only reason I would ever give Jehan a one star is so nobody else uses him and I can keep him to myself.", by: "kootabang24", from: "United States" },
+};
+
+export type Service = {
+  slug: string;
+  name: string;
+  hook: string; // what the client would say, in their own voice
+  teaser: string;
+  title: string;
+  lead: string;
+  project?: string;
+  signsTitle: string;
+  signs: [string, string][];
+  getTitle: string;
+  get: string[];
+  price: string;
+  priceNote: string;
+  review: string;
+  message: string; // a first message the visitor can copy
+  faqs: [string, string][];
+};
+
+export const services: Service[] = [
+  {
+    slug: "redesign",
+    name: "Website redesign",
+    hook: "I'm embarrassed to share my website.",
+    teaser: "A new design that matches how good you are now. Your old site stays up until the new one is ready.",
+    title: "You've outgrown your website",
+    lead: "It did the job when you started. Now it looks older than the business it belongs to. I redesign it, keep what still works and leave your web address alone.",
+    project: "blissthaispa",
+    signsTitle: "You probably need this if",
+    signs: [
+      ["You apologise before sharing the link", "If you say \"ignore the website, it's old\", customers are thinking it too."],
+      ["It's awkward on a phone", "Text too small to read, buttons too close together, or a menu that hides behind things."],
+      ["It describes the business you used to be", "Old services, old prices, old photos. New customers can't tell what you do now."],
+    ],
+    getTitle: "What happens to your old site",
+    get: ["It stays online while I build the new one", "Your web address stays the same", "Good words and photos are carried across", "Old page links are pointed to the new pages", "You approve the new site before anything switches"],
+    price: "From $500",
+    priceNote: "For up to five pages. Up to eight pages starts from $750. The price is fixed before I start.",
+    review: "jimetling",
+    message: "Hi Jehan. My website is [address]. I run a [type of business] and the site looks out of date. I'd like a new design. What would you suggest, and what would it cost?",
+    faqs: [
+      ["Will I lose my place on Google?", "Any redesign can move rankings a little. I keep your address, carry over the pages that matter and redirect old links, which protects most of what you've built up."],
+      ["Can you keep my logo and colours?", "Yes. If they still suit you, we build around them. If the logo is only a small blurry file, tell me and we'll work out the best option."],
+      ["My site is on Wix or Squarespace. Can you help?", "Yes. Send me the link. I'll tell you honestly whether to improve it where it is or move it."],
+    ],
+  },
+  {
+    slug: "new-website",
+    name: "First website",
+    hook: "People look me up and find nothing.",
+    teaser: "Your first proper website, planned, designed and put online with you.",
+    title: "Your first proper website",
+    lead: "You don't need a plan, a designer's vocabulary or finished text. Tell me what you do and who you do it for. I'll work out the rest with you.",
+    project: "fashionablyfab",
+    signsTitle: "Where most people start",
+    signs: [
+      ["You have a name and a logo", "Plenty. I'll suggest the pages, the order and what each one should say."],
+      ["You only have a Facebook page", "We can start from your posts, photos and reviews there."],
+      ["You have nothing at all", "That's fine too. I'll ask a few simple questions and you answer in your own words."],
+    ],
+    getTitle: "What you'll have at the end",
+    get: ["Up to five pages, such as Home, About, Services and Contact", "A design made for your business", "Your domain, hosting and security certificate set up with you", "A contact form that has been tested", "A layout that works properly on phones", "Full access, so you can change things yourself"],
+    price: "From $500",
+    priceNote: "For up to five pages. If one page is enough for now, that starts from $250, and you can add more later.",
+    review: "ez",
+    message: "Hi Jehan. I run a [type of business] in [place] and I don't have a website yet. I need people to be able to [call, book or ask for a quote]. What would you suggest, and what would it cost?",
+    faqs: [
+      ["What do I need to buy first?", "Nothing. If you already own a domain or hosting, we'll use it. If not, I'll tell you what to get and help you set it up in your own name."],
+      ["I'm bad at writing. Is that a problem?", "No. Send notes, voice-to-text or half-finished sentences. I'll shape them and you check they still sound like you."],
+      ["How long does it take?", "You usually see a first draft within five days of sending me what I need. After that it depends on how many changes you'd like."],
+    ],
+  },
+  {
+    slug: "landing-page",
+    name: "Landing page",
+    hook: "I have one thing to sell, and I need a page for it.",
+    teaser: "One focused page for an offer, an event, a book or an advert, with one clear next step.",
+    title: "One page that does one job",
+    lead: "You don't always need a whole website. If you're launching something, running an advert or testing an idea, one good page is quicker, cheaper and easier for people to act on.",
+    project: "neptune",
+    signsTitle: "When one page is enough",
+    signs: [
+      ["You're about to pay for adverts", "Sending people to a busy homepage wastes the click. Send them to a page about the thing they clicked on."],
+      ["You're launching something", "A course, a book, an event, a new service. One page, one date, one button."],
+      ["You need to be online this month", "Start with one page now. It can grow into a full website later without starting again."],
+    ],
+    getTitle: "What's on the page",
+    get: ["Up to five sections, in an order that makes sense", "A headline that says what you offer", "A form, a booking link or a payment button", "A layout that works properly on phones", "Your own domain connected"],
+    price: "From $250",
+    priceNote: "For one page. Two or three pages usually come to about $450. You'll have the exact price before I start.",
+    review: "unipro",
+    message: "Hi Jehan. I need one page for [the offer, event or book]. I want people to [sign up, buy or book]. I'd like it online by [date]. What would it cost?",
+    faqs: [
+      ["Can you write the words?", "I can shape a first version from your notes, and you check that it's right. If you need a professional copywriter, I'll say so."],
+      ["Will you run the adverts too?", "No. Adverts are a specialist's job. I build the page they send people to, and work with whoever runs them."],
+      ["Can it become a full website later?", "Yes. I build it so that more pages can be added when you're ready."],
+    ],
+  },
+  {
+    slug: "online-store",
+    name: "Online store",
+    hook: "I want to sell online, but it looks complicated.",
+    teaser: "A Shopify or WooCommerce store with products, payments and delivery ready to go.",
+    title: "A shop that's easy to buy from",
+    lead: "Clear products, simple checkout, payments and delivery set up. I build stores with Shopify and WooCommerce, and help you choose the one that suits you.",
+    project: "penguinkeys",
+    signsTitle: "Which one suits you?",
+    signs: [
+      ["Shopify, if you want it simple", "You pay a monthly fee and most of the technical side is handled for you."],
+      ["WooCommerce, if you want control", "It runs on WordPress, with no monthly platform fee, but it does need looking after."],
+      ["Not sure? Tell me what you sell", "How many products, where you deliver and how you take payment today. That's enough for me to suggest one."],
+    ],
+    getTitle: "What gets set up",
+    get: ["Your products, sorted so people can find them", "Payments, connected to your own account", "Delivery areas and prices", "Order emails to you and your customers", "A test order from start to finish", "A short lesson on adding products yourself"],
+    price: "From $650",
+    priceNote: "For a Shopify or WooCommerce store. The number of products, delivery rules and anything custom decide the final price, and it's fixed before I start.",
+    review: "clay",
+    message: "Hi Jehan. I want to sell [products] online. I have about [number] products and I deliver to [places]. Would you suggest Shopify or WooCommerce, and what would it cost?",
+    faqs: [
+      ["Can you add my products for me?", "Yes. Send a spreadsheet or your current store. The number of products is part of the quote."],
+      ["Can you improve the store I already have?", "Yes. I can redesign it, fix checkout problems or add features without starting again."],
+      ["Do you take a share of sales?", "No. You pay for the work. Your payment company will charge its own fee on each sale."],
+    ],
+  },
+  {
+    slug: "booking-and-follow-up",
+    name: "Booking and follow-up",
+    hook: "I lose customers because I can't reply fast enough.",
+    teaser: "Online booking, reminders and automatic replies, so nobody is left waiting while you work.",
+    title: "Stop losing people while you're busy",
+    lead: "Someone fills in your form at nine at night. By the time you reply, they've booked someone else. I set up your website to answer, book and follow up by itself.",
+    project: "blissthaispa",
+    signsTitle: "What it can do for you",
+    signs: [
+      ["Answer straight away", "Every enquiry gets a message back in moments, in your words, even when you're on a job."],
+      ["Let people book themselves", "They choose a time that's free in your calendar. Reminders go out before the appointment."],
+      ["Follow up when you forget", "If someone goes quiet, they get a friendly message a few days later. You see everyone in one list."],
+      ["Reply to common questions", "A chat assistant that answers from your own information and passes the rest to you."],
+    ],
+    getTitle: "What gets set up",
+    get: ["A page or funnel that collects enquiries", "Your calendar and booking link", "Automatic replies and reminders", "One list showing where each customer is up to", "A full test with a pretend customer"],
+    price: "From $250",
+    priceNote: "For one page with a form and an automatic reply. With booking, reminders and follow-up messages, expect about $450 or more. Tools such as GoHighLevel charge their own monthly fee, and I'll tell you what it is first.",
+    review: "clay",
+    message: "Hi Jehan. I run a [type of business] and I'm losing people because I can't reply fast enough. My website is [address]. Can you set up booking and automatic replies? What would it cost?",
+    faqs: [
+      ["What is GoHighLevel?", "It's one tool that holds your pages, calendar, customer list and automatic messages. It suits some businesses very well. If you only need a booking link, I'll tell you to use something simpler."],
+      ["I already use a booking app. Can I keep it?", "Usually, yes. Tell me which one, and I'll check how it can connect to your website."],
+      ["Will it sound like a robot?", "Not if we write it properly. You approve every message before it's switched on."],
+    ],
+  },
+  {
+    slug: "wix-and-squarespace",
+    name: "Wix and Squarespace",
+    hook: "I made it myself, and it looks like it.",
+    teaser: "Your Wix or Squarespace site, redesigned properly and still easy for you to edit.",
+    title: "Keep Wix or Squarespace. Lose the homemade look.",
+    lead: "You don't have to move to get a better website. I design new sites and redo existing ones on the tool you already pay for and know how to use.",
+    signsTitle: "This suits you if",
+    signs: [
+      ["You like editing it yourself", "You keep the same editor. I leave you a site that's tidy inside, so small changes don't break it."],
+      ["The template never quite fitted", "I arrange the pages around your business, not around what the template came with."],
+      ["You ran out of evenings", "Send me the half-finished version. I'll take it from there."],
+    ],
+    getTitle: "What you'll get",
+    get: ["A new design on Wix, Wix Studio or Squarespace", "Phone layout checked page by page", "Contact form and newsletter sign-up", "Page titles and descriptions for Google", "Your domain connected", "A short guide to editing it"],
+    price: "From $250",
+    priceNote: "For one page. Up to five pages starts from $500, the same as my other websites. You pay Wix or Squarespace directly for your plan.",
+    review: "ez",
+    message: "Hi Jehan. I made my own website on [Wix or Squarespace]. It's [address]. I'd like to keep using it, but it needs to look professional. What would you change, and what would it cost?",
+    faqs: [
+      ["Should I move to WordPress instead?", "Only if you've hit a limit. If Wix or Squarespace does what you need, staying is simpler. If it doesn't, I'll explain what you'd gain and what it costs."],
+      ["Can you work inside my account?", "Yes. You invite me as a contributor, so you never have to share your password, and you can remove me when we finish."],
+      ["Do you add bookings or a shop?", "Yes. Both tools have their own, and I set them up with your services, prices and payment account."],
+    ],
+  },
+  {
+    slug: "web-app",
+    name: "Web apps",
+    hook: "I have an app idea and no developer.",
+    teaser: "A working first version with logins, payments and a dashboard, ready for real people to try.",
+    title: "Get your idea working, then make it bigger",
+    lead: "Client portals, members' areas, marketplaces and small software products. I build a first version people can really use, so you find out if the idea works before spending a fortune on it.",
+    project: "landbeagle",
+    signsTitle: "What people ask me to build",
+    signs: [
+      ["A first version of a new product", "The few screens that prove the idea, live on your own domain."],
+      ["A portal for your clients", "Somewhere to log in, see their files and progress, and stop emailing you for them."],
+      ["Something to replace a spreadsheet", "Orders, jobs or stock in one simple dashboard your team can share."],
+    ],
+    getTitle: "How it's built",
+    get: ["We agree the screens and features first", "You see a working preview while I build", "Logins, payments and data access are tested before launch", "It runs on your own domain and accounts", "You get support after it goes live"],
+    price: "From $1,000",
+    priceNote: "For a small first version of up to three screens. Logins, a database and more screens usually take it to $2,000 or more, split into stages.",
+    review: "unit",
+    message: "Hi Jehan. I have an idea for an app that helps [who] to [do what]. People would need to [log in, pay or upload things]. What would a first version cost?",
+    faqs: [
+      ["Is it an app for the App Store?", "It's a web app, so it opens in the browser on any phone or computer. If you really need an App Store app, tell me first, because that's a different job."],
+      ["What do you build it with?", "Modern AI-assisted tools such as Lovable, Replit and Cursor, with proven services for data and payments. That keeps the cost down. I still test the important parts by hand."],
+      ["Who owns it?", "You do. The accounts are in your name, and another developer can carry on from where I stop."],
+    ],
+  },
+  {
+    slug: "repair",
+    name: "Website repairs",
+    hook: "My website is broken and I don't know why.",
+    teaser: "Errors, hacks, missing emails and slow pages. If I can't fix it, you don't pay.",
+    title: "Something's wrong with your website",
+    lead: "Send me the link and tell me what you're seeing. I'll find the cause, explain it in normal words and tell you the cost before I touch anything.",
+    signsTitle: "What I'm asked to fix",
+    signs: [
+      ["\"It just stopped working\"", "White screens, security warnings, error messages, or a site that vanished after an update."],
+      ["\"I think I've been hacked\"", "Strange pages, fake accounts or visitors sent somewhere else. I clean it up and close the way in."],
+      ["\"It takes forever to load\"", "Usually oversized pictures, too many add-ons or weak hosting. I find out which, then fix that."],
+      ["\"My form emails never arrive\"", "The form looks fine, but enquiries go missing. This one can cost you work for months."],
+    ],
+    getTitle: "How I handle it",
+    get: ["I look before I quote", "I take a backup before changing anything", "I tell you what caused it", "I test the fix with you", "I tell you how to stop it happening again"],
+    price: "From $50",
+    priceNote: "For one small fix. Several problems together, or a more serious one, are usually about $100. If I can't fix it, you don't pay.",
+    review: "jessica",
+    message: "Hi Jehan. Something is wrong with my website, [address]. What happens is [describe it]. It started [when]. Can you fix it, and what would it cost?",
+    faqs: [
+      ["I don't have my passwords. Can you still help?", "Often, yes. If the domain or hosting is in your name, the company can usually help you back in. I'll tell you exactly what to ask them for."],
+      ["Do you fix sites you didn't build?", "Yes. Send me the link and I'll look at how it was made before I quote."],
+      ["Can you stop it happening again?", "Nobody can promise that, but regular updates, backups and checks prevent many of the usual problems. That's what a care plan is for."],
+    ],
+  },
+  {
+    slug: "moves-and-email",
+    name: "Moves, domains and email",
+    hook: "I'm stuck with the wrong host, and I can't get out.",
+    teaser: "Your website, domain and business email moved and set up properly, in your own name.",
+    title: "Move your website without the panic",
+    lead: "Domains, hosting, security certificates, email. It's the part everyone dreads, and it's a normal day for me. I plan the move, do it with you and check that everything works afterwards.",
+    signsTitle: "Does this sound familiar?",
+    signs: [
+      ["Your web person has disappeared", "I'll help you work out what you own and what to ask for, so you can get control back."],
+      ["You're paying too much for hosting", "Send me the bill. I'll tell you whether it's fair and what moving would involve."],
+      ["You're still using a Gmail address", "An address at your own domain looks more serious. I set it up on your phone and computer with you."],
+      ["Your emails land in spam", "Often it's a few missing settings on your domain. I check them and put them right."],
+    ],
+    getTitle: "How the move goes",
+    get: ["A full copy of your site before anything changes", "The new home is set up and tested first", "The switch happens at a quiet time for you", "Email, forms and the security padlock are checked", "Every login ends up in your name"],
+    price: "From $100",
+    priceNote: "For a simple move or setting up business email. Bigger sites get a fixed quote. Send me the link and I'll give you a price.",
+    review: "johnny",
+    message: "Hi Jehan. I need help moving my [website, domain or email]. My website is [address] and it's with [company, if you know]. What would you need from me, and what would it cost?",
+    faqs: [
+      ["Will my website go offline?", "I set the new one up first and then switch, so most visitors never notice. Some may see the old version for a few hours while the internet catches up."],
+      ["Will I lose old emails?", "Not if we copy them first. Tell me early if your email is with the same company, because it changes the plan."],
+      ["I don't have any of the passwords.", "That's common. Start by telling me the web address, and I'll show you how to find out who holds it."],
+    ],
+  },
+];
+
+export const care = {
+  slug: "care",
+  name: "Monthly care",
+  hook: "I never want to think about updates again.",
+  teaser: "Updates, backups, checks and small changes, done for you every month.",
+  price: "From $75 a month",
+  project: undefined as string | undefined,
+  review: "jenn",
+  message: "Hi Jehan. My website is [address] and it runs on [WordPress, if you know]. I'd like someone to look after the updates, backups and small changes. Which plan would suit me?",
+};
+export const hello = "Hi Jehan. I run a [type of business] in [place]. My website is [address, or I don't have one yet]. What's bothering me is [one sentence]. What would you suggest?";
+
+// Small jobs that go with a website. Prices are ones already quoted to clients.
+export const extras: [string, string, string?][] = [
+  ["Logo", "A simple, clean logo if you don't have one, in files you can use anywhere.", "$100"],
+  ["Second language", "An automatic translation button for visitors who don't read English.", "$100"],
+  ["Google Business Profile", "Set up so you can appear on Google Maps and collect reviews.", "$80"],
+  ["Google reviews on your site", "Your real reviews, shown where people decide."],
+  ["Newsletter sign-up", "Connected to Mailchimp or the tool you use."],
+  ["Blog or news", "Easy to add to yourself, with categories."],
+  ["Chat assistant", "Answers common questions from your own information."],
+  ["Visitor numbers", "Google Analytics and Search Console, set up in your account."],
+  ["Figma to website", "Already have a design? I build it to match."],
+  ["How-to video", "A recording that shows you how to edit your own site.", "$50"],
+];
+
+export type Audience = {
+  slug: string;
+  name: string;
+  title: string;
+  lead: string;
+  project: string;
+  also?: string;
+  asksTitle: string;
+  asks: [string, string][];
+  pages: [string, string][];
+  tip: string;
+  review: string;
+};
+
+export const audiences: Audience[] = [
+  {
+    slug: "trades",
+    name: "Trades and home services",
+    title: "Websites for people who fix, build and install things",
+    lead: "Your next customer has a problem at home and three names on their phone. Your website has about a minute to show you're real, nearby and good at this.",
+    project: "panelparamedics",
+    asksTitle: "What a homeowner checks before calling",
+    asks: [
+      ["Do they do my kind of job?", "One page for each service, named the way customers say it. \"Leaking roof\", not \"roofing solutions\"."],
+      ["Do they come to my town?", "Your service area in plain sight, with the towns written out so people and Google can both read them."],
+      ["Are they any good?", "Real photos of your own jobs, licences and insurance if you have them, and reviews near the button."],
+      ["How do I reach them?", "Your number at the top of every page, tappable on a phone, and a short quote form for evenings."],
+    ],
+    pages: [["Home", "What you do, where you do it and how to get a quote"], ["Services", "A page for each main job"], ["Recent work", "Photos of finished jobs"], ["Areas", "The towns you cover"], ["Contact", "Phone, form and hours"]],
+    tip: "Take photos on every job this week, before and after. Ordinary phone pictures of your real work beat perfect stock photos.",
+    review: "johnny",
+  },
+  {
+    slug: "wellness",
+    name: "Spas, salons and clinics",
+    title: "Websites that feel like walking through your door",
+    lead: "People are choosing somewhere to be looked after. They want to know what will happen, what it costs and whether they'll feel comfortable. Then they want to book.",
+    project: "blissthaispa",
+    also: "skinechtstudio",
+    asksTitle: "What a new client wants to know",
+    asks: [
+      ["Which treatment is right for me?", "A clear page for each one: what it is, how long it takes and who it suits."],
+      ["What does it cost?", "Prices, or an honest starting price. Hiding it makes people leave quietly."],
+      ["Who will be looking after me?", "Faces, names and training. This matters more here than almost anywhere."],
+      ["Can I book now?", "Your booking system one tap away on every page, including late at night."],
+    ],
+    pages: [["Home", "The feeling, the main treatments and a way to book"], ["Treatments", "A page or section for each"], ["About", "You, your team and your space"], ["Gift cards", "If you sell them"], ["Visit", "Address, parking and hours"]],
+    tip: "Already use a booking app? Keep it. Your website can link to it or show it on the page, so you don't have to change how you work.",
+    review: "clay",
+  },
+  {
+    slug: "coaches-and-authors",
+    name: "Coaches, authors and speakers",
+    title: "Websites for people who are the business",
+    lead: "When you are what people are buying, a template with your photo dropped in won't do. It should sound like you, and make the next step obvious.",
+    project: "fashionablyfab",
+    also: "cognitrex",
+    asksTitle: "What people want from your website",
+    asks: [
+      ["Who is this person?", "A strong photo and one honest sentence about who you help. Your life story can wait for the about page."],
+      ["Do they understand my problem?", "Your ideas, in your words: a few good articles, a talk, or a chapter of the book."],
+      ["Do other people trust them?", "Clients, press and events you've really worked with, shown with permission."],
+      ["What do I do next?", "One main step. Book a call, buy the book or join the list, but not all three at once."],
+    ],
+    pages: [["Home", "Who you help and the main next step"], ["About", "Your story and a good photo"], ["Work with me", "Coaching, speaking or services"], ["Books or articles", "Easy to update yourself"], ["Contact", "For clients, press and events"]],
+    tip: "One good portrait changes everything. If your budget only stretches to one extra, spend it on a photographer.",
+    review: "kathy",
+  },
+  {
+    slug: "property",
+    name: "Property and real estate",
+    title: "Websites that get people through the front door",
+    lead: "Whether it's one building or a list of properties, people want to see the place, understand where it is and arrange a visit.",
+    project: "neptune",
+    also: "landbeagle",
+    asksTitle: "What a buyer or renter looks for",
+    asks: [
+      ["What does it really look like?", "Large, honest photos that load quickly. Rooms first, then the building."],
+      ["Where is it?", "A map, and what's nearby in words: the station, the school, the shops."],
+      ["What's included?", "Parking, storage, laundry, pets. Answer it on the page and save yourself the emails."],
+      ["When can I see it?", "A tour button that stays close by, and a form that reaches the right person."],
+    ],
+    pages: [["Home", "The property at its best"], ["Homes or listings", "What's available"], ["Features", "What's included"], ["Area", "What living there is like"], ["Book a tour", "One short form"]],
+    tip: "Start with one property and one page if that's all you need. It can grow into full listings with search later.",
+    review: "ez",
+  },
+];
+
+export const steps: { name: string; title: string; body: string; you: string }[] = [
+  { name: "Say hello", title: "Send me a few lines", body: "Tell me about the business and send your current website if you have one. I usually reply within the hour and ask anything I need to know in plain English.", you: "A few sentences. Rough is fine." },
+  { name: "Agree the price", title: "You get one clear price", body: "I tell you what's included, what it costs and what you'll pay other companies, such as hosting. Your order and payment go through Fiverr.", you: "Say yes, or ask for changes." },
+  { name: "First draft", title: "You see something real", body: "Usually within five days of getting what I need, you'll have a working draft to open on your own phone and computer.", you: "Your logo, photos and any text you have." },
+  { name: "Changes", title: "We get it right", body: "Tell me what feels wrong, even if you can't explain why. I work through your list and send it back.", you: "One list of changes at a time helps most." },
+  { name: "Launch", title: "It goes live", body: "I set up the domain, hosting, security certificate and email with you, then test the forms and check it on phones.", you: "Access to your domain and hosting. I'll show you how." },
+  { name: "Afterwards", title: "You're not left alone", body: "You get 14 days of support for minor changes and full access to your site. After that, message me when you need something, or choose monthly care.", you: "Nothing, unless you want to." },
+];
+
+export const faqs: [string, string][] = [
+  ["Can I change things myself afterwards?", "Yes. You get full access, and I build most sites with Elementor, which lets you click on words, prices and photos to change them. The website is yours."],
+  ["Will people find me on Google?", "Every site includes the basics: clear page titles, sensible structure and pages that load properly on phones. Ongoing SEO is a separate job, and nobody can honestly promise a ranking."],
+  ["What will I pay each year to run it?", "Your domain and hosting, paid directly to those companies. As a guide, a domain is about $10 a year and hosting about $10 a month. If a paid tool is needed, I'll tell you before we start."],
+  ["I don't have my words or photos ready. Is that a problem?", "No. We can start from your current website or a few notes. I'll pick your best photos and use good stock images where there are gaps."],
+  ["Can we talk first?", "Yes. Message me on Fiverr with a little about your business, and we can arrange a video call there if it helps."],
+];

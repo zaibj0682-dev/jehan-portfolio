@@ -1,59 +1,46 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
-import CustomCursor from "@/components/ui/CustomCursor";
-import FilmGrain from "@/components/ui/FilmGrain";
-import { PreloaderProvider } from "@/context/PreloaderContext";
 
-import { SoundProvider } from "@/context/SoundContext";
 
-const inter = Inter({
+const face = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-face",
   display: "swap",
-  weight: ["400", "500", "600"],
-  adjustFontFallback: false,
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jehanzaib007.com"),
-  title: "Jehan Zaib — Elite Digital Platform Architect & Brand Strategist",
+  title: "Jehan Zaib | Website design for small businesses",
   description:
-    "High-converting bespoke digital platforms engineered for industry leaders. Top Rated full-stack architect with over 3,300+ successful deployments globally.",
-  keywords: [
-    "Digital platform architect",
-    "Full-stack web developer",
-    "Fiverr Top Rated",
-    "Enterprise web design",
-    "Shopify developer",
-    "Brand identity design",
-    "Custom software development",
-  ],
+    "Websites designed, built and looked after for people who run their own business. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
+  keywords: ["small business website design", "website redesign", "WordPress designer", "Elementor designer", "Shopify store design", "website maintenance", "website repair"],
   authors: [{ name: "Jehan Zaib" }],
   creator: "Jehan Zaib",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://jehanzaib007.com",
-    title: "Jehan Zaib — Elite Digital Platform Architect",
+    title: "Jehan Zaib | Website design for small businesses",
     description:
-      "High-converting bespoke digital platforms engineered for industry leaders. Over 3,300+ successful deployments globally.",
+      "Websites designed, built and looked after for people who run their own business. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
     siteName: "Jehan Zaib Portfolio",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Jehan Zaib — Elite Digital Platform Architect",
+        alt: "Jehan Zaib | Website design for small businesses",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jehan Zaib — Elite Digital Platform Architect",
+    title: "Jehan Zaib | Website design for small businesses",
     description:
-      "High-converting bespoke digital platforms engineered for industry leaders.",
+      "Websites designed, built and looked after for people who run their own business. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
     images: ["/opengraph-image.png"],
   },
   robots: {
@@ -81,62 +68,34 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://jehanzaib007.com/#person",
         name: "Jehan Zaib",
-        jobTitle: "Elite Digital Platform Architect",
+        jobTitle: "Website designer and developer",
         description:
-          "Top Rated digital platform architect on Fiverr with a 5.0 rating and over 2,277 reviews.",
+          "Fiverr Pro and Top Rated website designer with a 5.0 rating from more than 2,400 reviews.",
         url: "https://jehanzaib007.com",
         sameAs: ["https://www.fiverr.com/jehanzaib_007"],
-        knowsAbout: [
-          "Full-Stack Web Development",
-          "Shopify & E-Commerce",
-          "Brand Identity & Graphics",
-          "Custom Software Engineering",
-          "Conversion Rate Optimization",
-          "Enterprise Web Architecture",
-        ],
+        knowsAbout: ["Website design", "Website redesign", "WordPress", "Elementor", "Shopify", "WooCommerce", "Website maintenance"],
       },
       {
         "@type": "ProfessionalService",
         "@id": "https://jehanzaib007.com/#service",
-        name: "Jehan Zaib — Bespoke Digital Platforms",
+        name: "Jehan Zaib, website design and care",
         url: "https://jehanzaib007.com",
         provider: { "@id": "https://jehanzaib007.com/#person" },
         areaServed: "Worldwide",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Digital Architecture Services",
+          name: "Website services",
           itemListElement: [
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "The Standard",
-              },
-              price: "800",
-              priceCurrency: "USD",
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "The Premium",
-              },
-              price: "2000",
-              priceCurrency: "USD",
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "The Enterprise",
-              },
-            },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "One-page website" }, price: "250", priceCurrency: "USD" },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business website, up to five pages" }, price: "500", priceCurrency: "USD" },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bigger website, up to eight pages" }, price: "750", priceCurrency: "USD" },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Online store" }, price: "650", priceCurrency: "USD" },
           ],
         },
         aggregateRating: {
           "@type": "AggregateRating",
           ratingValue: "5.0",
-          reviewCount: "2277",
+          reviewCount: "2433",
           bestRating: "5",
         },
       },
@@ -144,7 +103,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={face.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -152,21 +111,10 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <PreloaderProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:rounded-full focus:text-sm focus:font-medium"
-          >
-            Skip to main content
-          </a>
-          <SoundProvider>
-            <LenisProvider>
-              <FilmGrain />
-              <CustomCursor />
-              <main id="main">{children}</main>
-            </LenisProvider>
-          </SoundProvider>
-        </PreloaderProvider>
+        <a href="#main" className="skip-link">Skip to main content</a>
+        <LenisProvider>
+          <main id="main">{children}</main>
+        </LenisProvider>
       </body>
     </html>
   );

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import LotusLedgerClient from "./LotusLedgerClient";
+import Story from "@/components/site/Story";
 
-const title = "Lotus Ledger Case Study — WordPress to Next.js Rebuild | Jehan Zaib";
-const description =
-  "A SaaS marketing site that outgrew WordPress — rebuilt from scratch as a custom Next.js application deployed on the client's own Vercel infrastructure.";
+const title = "Lotus Ledger: a website for salon software | Jehan Zaib";
+const description = "A custom-coded product website for nail salon software, with words and graphics made from scratch.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description },
-  twitter: { title, description },
+  alternates: { canonical: "/work/lotusledger" },
+  openGraph: { title, description, url: "/work/lotusledger" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Page() {
-  return <LotusLedgerClient />;
+  return <Story slug="lotusledger" />;
 }

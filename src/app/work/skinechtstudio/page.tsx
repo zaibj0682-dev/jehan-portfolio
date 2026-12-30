@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import Skinecht from "./Skinecht";
+import Story from "@/components/site/Story";
 
-const title = "Skinecht Studio Case Study — Luxury Beauty & Aesthetics Website | Jehan Zaib";
-const description =
-  "A premium WordPress website for a luxury skincare and aesthetics studio — editorial layout, treatment showcases, and booking-focused UX that turns visitors into paying clients.";
+const title = "Skinecht Studio: a skincare studio website | Jehan Zaib";
+const description = "A calm, elegant website for a premium skincare studio, with a page for each treatment and easy booking.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description },
-  twitter: { title, description },
+  alternates: { canonical: "/work/skinechtstudio" },
+  openGraph: { title, description, url: "/work/skinechtstudio", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Page() {
-  return <Skinecht />;
+  return <Story slug="skinechtstudio" />;
 }

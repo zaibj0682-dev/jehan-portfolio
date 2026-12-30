@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import LandBeagleClient from "./LandBeagleClient";
+import Story from "@/components/site/Story";
 
-const title = "Land Beagle Case Study — Custom Two-Sided Marketplace | Jehan Zaib";
-const description =
-  "A full custom-coded land marketplace platform built from scratch — vetted seller onboarding, location-based search, APN-indexed listings, and a complete admin console.";
+const title = "Land Beagle: a land marketplace | Jehan Zaib";
+const description = "A land marketplace with search, seller approval, messaging and one control panel for the owner.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description },
-  twitter: { title, description },
+  alternates: { canonical: "/work/landbeagle" },
+  openGraph: { title, description, url: "/work/landbeagle" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function Page() {
-  return <LandBeagleClient />;
+  return <Story slug="landbeagle" />;
 }

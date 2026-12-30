@@ -1,0 +1,229 @@
+import Link from "next/link";
+import { audiences, care, extras, FIVERR, hello, reviews, services } from "@/lib/content";
+import type { Project } from "@/lib/projects";
+import Nav from "./Nav";
+import Lit from "./Lit";
+import Shot from "./Shot";
+import Starter from "./Starter";
+import "./site.css";
+
+export function Fiverr({ children = "Message me on Fiverr" }: { children?: React.ReactNode }) {
+  return <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="btn">{children}</a>;
+}
+
+export function Page({ children, title = "Tell me about your business.", body = "Send your website, or a few lines about what you do. I'll tell you what I'd do and what it would cost.", message = hello }: { children: React.ReactNode; title?: string; body?: string; message?: string }) {
+  return (
+    <>
+      <Nav />
+      {children}
+      <section className="close on-night" id="contact">
+        <div className="wrap split">
+          <div>
+            <h2 className="d1">{title}</h2>
+            <p className="t1 measure soft" style={{ marginTop: 28 }}>{body}</p>
+          </div>
+          <div className="close-card"><Starter message={message} /></div>
+        </div>
+      </section>
+      <footer className="foot on-night">
+        <div className="wrap">
+          <div className="foot-grid small">
+            <div>
+              <p className="nav-name">Jehan Zaib</p>
+              <p className="soft measure">Websites designed, built and looked after for small businesses. Fiverr Pro and Top Rated.</p>
+            </div>
+            <ul>
+              {services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}
+              <li><Link href="/care-plans">Care plans</Link></li>
+            </ul>
+            <ul>
+              {audiences.map((a) => <li key={a.slug}><Link href={`/for/${a.slug}`}>{a.name}</Link></li>)}
+            </ul>
+            <ul>
+              <li><Link href="/work">Work</Link></li>
+              <li><Link href="/pricing">Pricing</Link></li>
+              <li><Link href="/how-it-works">How it works</Link></li>
+              <li><Link href="/reviews">Reviews</Link></li>
+              <li><Link href="/about">About</Link></li>
+              <li><a href={FIVERR} target="_blank" rel="noopener noreferrer">Fiverr profile</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export function Opening({ title, lead, children }: { title: string; lead: string; children?: React.ReactNode }) {
+  return (
+    <section className="open">
+      <div className="wrap">
+        <h1 className="d1">{title}</h1>
+        <p className="t1">{lead}</p>
+        {children && <div className="row">{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+/** Where you are, with a way back up. */
+export function Crumb({ up, label, here }: { up: string; label: string; here: string }) {
+  return (
+    <nav aria-label="Breadcrumb" className="crumb wrap">
+      <Link href={up}>{label}</Link> <span aria-hidden>/</span> <span aria-current="page">{here}</span>
+    </nav>
+  );
+}
+
+/** The next sensible pages to read, so nobody reaches a dead end. */
+export function Onward({ to }: { to: [href: string, title: string, body: string][] }) {
+  return (
+    <nav aria-label="Where to next" className="onward">
+      {to.map(([href, title, body]) => (
+        <Link key={href} href={href}><span className="d3">{title}</span><span className="soft">{body}</span></Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Full-width field in the client's own colour, with their site in it. */
+export function Stage({ p }: { p: Project }) {
+  return (
+    <div className="stagebox" style={{ background: p.field }}>
+      <Shot shot={p.shot} eager />
+    </div>
+  );
+}
+
+export function Piece({ p }: { p: Project }) {
+  const inner = (
+    <>
+      <div className="piece-field" style={{ background: p.field }}><Shot shot={p.shot} /></div>
+      <div className="piece-words">
+        <h3 className="d3">{p.name}</h3>
+        <p className="soft">{p.kind}</p>
+        <p className="measure" style={{ marginTop: 6 }}>{p.line}</p>
+        {(p.story || p.live) && <span><span className="link">{p.story ? "Read the story" : "Visit the website"}</span></span>}
+      </div>
+    </>
+  );
+  if (!p.story && !p.live) return <div className="piece">{inner}</div>;
+  return p.story
+    ? <Link href={`/work/${p.slug}`} className="piece">{inner}</Link>
+    : <a href={p.live} target="_blank" rel="noopener noreferrer" className="piece">{inner}</a>;
+}
+
+export function Asks({ title, items }: { title: string; items: [string, string][] }) {
+  return (
+    <section className="band">
+      <div className="wrap split">
+        <h2 className="d2 stick">{title}</h2>
+        <div className="asks">
+          {items.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p className="soft">{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function BigQuote({ id, children }: { id: string; children?: React.ReactNode }) {
+  const r = reviews[id];
+  return (
+    <section className="band on-panel">
+      <div className="wrap">
+        <figure>
+          <Lit text={r.text} />
+          <figcaption className="soft" style={{ marginTop: 26 }}>{r.by}, {r.from}. Fiverr review.</figcaption>
+        </figure>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function Ticks({ items }: { items: string[] }) {
+  return <ul className="ticks">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
+}
+
+export function Doors() {
+  return (
+    <div className="doors">
+      {[...services, care].map((s) => (
+        <Link key={s.name} href={s === care ? "/care-plans" : `/services/${s.slug}`} className="door">
+          <span className="door-hook">{s.hook}</span>
+          <span>
+            <strong className="t1">{s.name}</strong>
+            <span className="soft door-body">{s.teaser}</span>
+          </span>
+          <span className="door-price">{s.price}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function Extras() {
+  return (
+    <dl className="extras">
+      {extras.map(([name, body, price]) => (
+        <div key={name}>
+          <dt className="t1"><strong>{name}</strong>{price && <span>{price}</span>}</dt>
+          <dd className="soft">{body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Prices() {
+  const list = [
+    { name: "One page", price: "$250", body: "For one offer, or a first step online.", items: ["Up to five sections", "One clear next step", "Works properly on phones", "Can grow into a full website"] },
+    { name: "Business website", price: "$500", body: "What most small businesses need.", items: ["Up to five pages", "Designed for your business", "Works properly on phones", "Basic Google setup"] },
+    { name: "Bigger website", price: "$750", body: "When you have more to explain.", items: ["Up to eight pages", "A page for each service", "Booking or email list connected", "Basic Google setup"] },
+  ];
+  return (
+    <div className="prices">
+      {list.map((p) => (
+        <div key={p.name} className="price">
+          <h3 className="t2">{p.name}</h3>
+          <p className="price-figure"><span className="t1">From </span>{p.price}</p>
+          <p className="soft">{p.body}</p>
+          <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          <Fiverr>Ask about this</Fiverr>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Figures() {
+  return (
+    <div className="figures">
+      {[["5.0", "average on Fiverr"], ["2,400+", "reviews"], ["3,300+", "projects delivered"], ["2020", "the year I joined Fiverr"]].map(([n, l]) => (
+        <p key={l}><strong>{n}</strong><span className="soft">{l}</span></p>
+      ))}
+    </div>
+  );
+}
+
+export function Portrait({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="portrait on-night">
+      <div className="portrait-img">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/profile.webp" width={1100} height={1723} alt="Jehan Zaib" loading="lazy" />
+      </div>
+      <div className="wrap band-tight" style={{ position: "relative" }}>
+        <div className="portrait-words">
+          {title}
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}

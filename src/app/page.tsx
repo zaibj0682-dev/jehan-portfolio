@@ -1,64 +1,66 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Intro from "@/components/Intro";
-import Services from "@/components/Services";
-import SelectedWork from "@/components/SelectedWork";
-import Process from "@/components/Process";
-import Reviews from "@/components/Reviews";
-import About from "@/components/About";
-import Packages from "@/components/Packages";
-import FAQ from "@/components/FAQ";
-import CTA from "@/components/CTA";
-import Footer from "@/components/Footer";
+import Link from "next/link";
+import Film from "@/components/site/Film";
+import Guide from "@/components/site/Guide";
+import Make from "@/components/site/Make";
+import Tale from "@/components/site/Tale";
+import { Asks, BigQuote, Figures, Fiverr, Page, Piece, Portrait, Prices } from "@/components/site/ui";
+import { audiences, faqs } from "@/lib/content";
+import { project } from "@/lib/projects";
 
-import Image from "next/image";
-import DynamicBackground from "@/components/ui/DynamicBackground";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import Marquee from "@/components/ui/Marquee";
+const shown = ["blissthaispa", "fashionablyfab", "lotusledger", "penguinkeys"];
 
 export default function Home() {
   return (
-    <>
-      <DynamicBackground />
-      <Nav />
-      <Hero />
-      <Intro />
-      <Services />
-      <Marquee />
-      <SelectedWork />
-      <Process />
-      <Reviews />
-      <About />
-      <Packages />
-      <FAQ />
-      
-      {/* Immersive CTA & Footer Wrapper */}
-      <div style={{ position: "relative" }}>
-        {/* Absolute Background image */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <Image
-            src="/images/new-cta-bg.jpg"
-            alt="Colorful abstract background"
-            fill
-            className="object-cover"
-            style={{ opacity: 0.45, filter: "saturate(1.5) contrast(1.2)" }}
-          />
-          {/* Gradient to blend smoothly from the dark page background into the image */}
-          <div 
-            style={{ 
-              position: "absolute", 
-              inset: 0, 
-              background: "linear-gradient(to bottom, var(--color-bg) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.8) 100%)",
-            }} 
-          />
+    <Page>
+      <Film />
+      <Tale />
+
+      <section className="band" id="guide">
+        <div className="wrap">
+          <h2 className="d2">What&apos;s stopping your website from bringing you work?</h2>
+          <p className="t1 soft measure" style={{ marginTop: 22 }}>Pick the one that sounds like you. You&apos;ll get the fix, the price and a message ready to send.</p>
+          <Guide />
+          <div className="guide-who">
+            <h3 className="t2">Or start with what you do</h3>
+            <div className="chips">
+              {audiences.map((a) => <Link key={a.slug} href={`/for/${a.slug}`} className="chip">{a.name}</Link>)}
+            </div>
+          </div>
         </div>
-        
-        {/* Content */}
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <CTA />
-          <Footer />
+      </section>
+
+      <Make />
+
+      <section className="band" id="work">
+        <div className="wrap">
+          <h2 className="d2">Now meet the people who already did it.</h2>
+          <div className="work-grid">
+            {shown.map((slug) => <Piece key={slug} p={project(slug)} />)}
+          </div>
+          <p style={{ marginTop: 64 }}><Link href="/work" className="link t1">See all the work</Link></p>
         </div>
-      </div>
-    <ScrollProgress /></>
+      </section>
+
+      <BigQuote id="kathy">
+        <div style={{ marginTop: "clamp(56px, 8vw, 120px)" }}><Figures /></div>
+        <p style={{ marginTop: 40 }}><Link href="/reviews" className="link">Read more reviews</Link></p>
+      </BigQuote>
+
+      <Portrait title={<h2 className="d2">You message me.<br />I answer.</h2>}>
+        <p className="t1" style={{ margin: "24px 0 16px" }}>No sales team and no ticket number. I read what you send, usually reply within the hour, and tell you honestly what your website needs and what it doesn&apos;t.</p>
+        <p className="t1 soft">You don&apos;t need the right words or a finished plan. Send me a link and one sentence about what&apos;s bothering you.</p>
+        <div className="row" style={{ marginTop: 32 }}><Fiverr>Tell me what&apos;s bothering you</Fiverr><Link href="/about" className="link">More about me</Link></div>
+      </Portrait>
+
+      <section className="band" id="pricing">
+        <div className="wrap">
+          <h2 className="d2">You know the price before we start.</h2>
+          <Prices />
+          <p style={{ marginTop: 40 }}><Link href="/pricing" className="link">What it costs to build and to run</Link></p>
+        </div>
+      </section>
+
+      <div className="on-panel"><Asks title="What people ask me first" items={faqs} /></div>
+    </Page>
   );
 }
