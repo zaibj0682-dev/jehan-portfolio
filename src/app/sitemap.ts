@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/care-plans",
     "/pricing",
     "/how-it-works",
+    "/roadmap",
     "/work",
     "/reviews",
     "/about",

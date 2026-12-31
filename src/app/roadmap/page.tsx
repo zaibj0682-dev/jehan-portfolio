@@ -1,0 +1,58 @@
+import { Opening, Onward, Page } from "@/components/site/ui";
+import { Road, RoadMaths, RoadStart, RoadStarter, RoadWays } from "@/components/site/Road";
+import { meta } from "@/lib/meta";
+import { hiring, times } from "@/lib/roadmap";
+
+export const metadata = meta("/roadmap", "Your website is live. What's next?", "A plain roadmap for small business owners, from a new website to $1 million in sales: what to do at each stage, which marketing suits you, and what to check before you pay anyone.");
+
+export default function Roadmap() {
+  return (
+    <Page title="Not sure where you are?" body="Tell me what's going on and I'll tell you what I'd do first, even if it's something you can do yourself." starter={<RoadStarter />}>
+      <Opening title="Your website is live. Now what?" lead="A website on its own doesn't build a business. Here's the road from your first customer to $1 million in sales, one stage at a time. Do what you can yourself, and skip what you don't need yet.">
+        <RoadStart />
+      </Opening>
+      <section className="road-wrap"><div className="wrap"><Road /></div></section>
+      <section className="band on-panel" id="ways">
+        <div className="wrap">
+          <h2 className="d2">Six ways to be found.<br />You need two.</h2>
+          <RoadWays />
+        </div>
+      </section>
+      <section className="band" id="maths">
+        <div className="wrap">
+          <h2 className="d2">What a million is made of</h2>
+          <p className="t1 measure road-under">Only three things: how many people buy, what they pay and how often they come back. Move them and see which one you&apos;d rather work on.</p>
+          <RoadMaths />
+          <p className="small soft measure road-under">This is a map, not a promise. The stages are rough markers, every business is different, and plenty of good ones are happy long before a million. For tax and legal questions, ask a local accountant or lawyer.</p>
+        </div>
+      </section>
+      <section className="band on-night" id="hiring">
+        <div className="wrap">
+          <h2 className="d2">Before you pay anyone.<br />Me included.</h2>
+          <p className="t1 soft measure road-under">Six questions to ask a freelancer or an agency, and how to read the answer.</p>
+          <div className="hire">
+            {hiring.map(([ask, good, bad]) => (
+              <div key={ask}>
+                <h3 className="d3">{ask}</h3>
+                <p><strong>Good sign</strong>{good}</p>
+                <p className="soft"><strong>Walk away</strong>{bad}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap split">
+          <h2 className="d2 stick">How long things really take</h2>
+          <dl className="road-times">
+            {times.map(([job, time]) => <div key={job}><dt className="t2">{job}</dt><dd className="soft">{time}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+      <Onward to={[
+        ["/services", "All services", "What I can do at each stage, with prices."],
+        ["/care-plans", "Monthly care", "Someone to look after the website while you grow."],
+      ]} />
+    </Page>
+  );
+}

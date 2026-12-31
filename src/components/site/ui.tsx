@@ -12,7 +12,7 @@ export function Fiverr({ children = "Message me on Fiverr" }: { children?: React
   return <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="btn">{children}</a>;
 }
 
-export function Page({ children, title = "Tell me about your business.", body = "Send your website, or a few lines about what you do. I'll tell you what I'd do and what it would cost.", message = hello }: { children: React.ReactNode; title?: string; body?: string; message?: string }) {
+export function Page({ children, title = "Tell me about your business.", body = "Send your website, or a few lines about what you do. I'll tell you what I'd do and what it would cost.", message = hello, starter }: { children: React.ReactNode; title?: string; body?: string; message?: string; starter?: React.ReactNode }) {
   return (
     <>
       <Nav />
@@ -23,7 +23,7 @@ export function Page({ children, title = "Tell me about your business.", body = 
             <h2 className="d1">{title}</h2>
             <p className="t1 soft">{body}</p>
           </div>
-          <Starter message={message} />
+          {starter ?? <Starter message={message} />}
         </div>
       </section>
       <footer className="foot on-night">
@@ -49,6 +49,7 @@ export function Page({ children, title = "Tell me about your business.", body = 
               <li><Link href="/work">Work</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/how-it-works">How it works</Link></li>
+              <li><Link href="/roadmap">Business roadmap</Link></li>
               <li><Link href="/reviews">Reviews</Link></li>
               <li><Link href="/about">About</Link></li>
               <li><a href={FIVERR} target="_blank" rel="noopener noreferrer">Fiverr profile</a></li>
