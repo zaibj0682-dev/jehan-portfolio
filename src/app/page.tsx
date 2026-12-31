@@ -27,9 +27,9 @@ export default function Home() {
           <Guide />
           <div className="guide-who">
             <h3 className="t2">Or start with what you do</h3>
-            <div className="chips">
-              {audiences.map((a) => <Link key={a.slug} href={`/for/${a.slug}`} className="chip">{a.name}</Link>)}
-            </div>
+            <ul className="fields">
+              {audiences.map((a) => <li key={a.slug}><Link href={`/for/${a.slug}`}><strong><span>{a.name}</span></strong><small>{a.who}</small></Link></li>)}
+            </ul>
           </div>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function Home() {
         <div className="wrap">
           <h2 className="d2">You know the price before we start.</h2>
           <Prices />
-          <p style={{ marginTop: 40 }}><Link href="/pricing" className="link">What it costs to build and to run</Link></p>
+          <p className="row" style={{ marginTop: 40 }}><Link href="/pricing#together" className="link">Put your own package together</Link><Link href="/pricing" className="link">What it costs to build and to run</Link></p>
         </div>
       </section>
 

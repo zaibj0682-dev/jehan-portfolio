@@ -174,8 +174,8 @@ export function Doors() {
   return (
     <>
       <nav className="jump" aria-label="Services on this page">
-        {serviceGroups.map((g) => <a key={g.id} href={`#${g.id}`} className="chip">{g.name}</a>)}
-        <a href="#your-business" className="chip">Your kind of business</a>
+        {serviceGroups.map((g) => <a key={g.id} href={`#${g.id}`} className="jump-link"><span>{g.name}</span></a>)}
+        <a href="#your-business" className="jump-link"><span>Your kind of business</span></a>
       </nav>
       {serviceGroups.map((g) => (
         <section key={g.id} id={g.id} className="door-group">

@@ -30,12 +30,21 @@ export default function Roadmap() {
       <section className="band on-night" id="agents">
         <div className="wrap">
           <h2 className="d2">When you can&apos;t answer,<br />an agent can.</h2>
-          <p className="t1 soft measure road-under">An AI agent is an assistant with one job. It isn&apos;t where you start. It helps once people are already contacting you and you&apos;re missing some of them.</p>
+          <p className="t1 soft measure road-under">An AI agent is an assistant with one job. Most businesses don&apos;t need one on day one. It helps once people are already contacting you and you&apos;re missing some of them.</p>
           <RoadAgents />
           <div className="agents-rule">
             <p className="t1"><strong>Three rules before you switch one on.</strong> It says it&apos;s an AI. It never invents a price or a promise. It always offers a person.</p>
             <Link href="/services/ai-agents" className="btn">How I set one up</Link>
           </div>
+        </div>
+      </section>
+      <section className="road-ready">
+        <div className="wrap">
+          <div>
+            <h2 className="d2">Already busy? Don&apos;t wait for stage five.</h2>
+            <p className="t1 measure">If people already call and message you, analytics, AI answers and an agent can start together. Choose what you need and see what it comes to.</p>
+          </div>
+          <Link href="/pricing#together" className="btn">Put it together</Link>
         </div>
       </section>
       <section className="band" id="maths">

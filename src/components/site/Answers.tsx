@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { bases as sizes } from "@/lib/packages";
 import CopyMessage from "./CopyMessage";
 
 /** Every question on one page, with a box that narrows them as you type. The full list is in the page without it. */
@@ -68,13 +69,7 @@ const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 const span = (a: number, b: number) => (a === b ? money(a) : `${money(a)} to ${money(b)}`);
 type Item = [name: string, low: number, high: number];
 
-const bases: Item[] = [
-  ["One page", 250, 400],
-  ["Up to five pages", 500, 800],
-  ["Six to eight pages", 650, 900],
-  ["Nine to twelve pages", 900, 1800],
-  ["Small online store", 650, 850],
-];
+const bases: Item[] = sizes.map((b) => [b.name, b.low, b.high]);
 const adds: Item[] = [
   ["A simple logo", 100, 100],
   ["Automatic translation button", 50, 50],

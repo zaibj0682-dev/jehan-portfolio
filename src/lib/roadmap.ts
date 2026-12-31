@@ -160,7 +160,8 @@ export const stages: Stage[] = [
     ],
     trap: "Changing the plan every two weeks because nothing has happened yet.",
     add: [
-      ["Call and form tracking", "Shows which page or advert each enquiry came from."],
+      ["Ready for AI answers", "SEO, AEO and GEO. Your services, area and hours made clear, so Google and tools like ChatGPT can understand them."],
+      ["Advanced analytics", "Counts calls, forms and clicks, and shows which page or advert each one came from."],
       ["Newsletter sign-up", "Keeps the people who aren't ready yet. Connected to Mailchimp or the tool you use."],
       ["Advert tracking", "The Google or Facebook tag that tells you which adverts led to a customer."],
     ],
