@@ -1,4 +1,5 @@
 import { LiveExamples, Opening, Onward, Page } from "@/components/site/ui";
+import Make from "@/components/site/Make";
 import WorkList from "@/components/site/WorkList";
 import { meta } from "@/lib/meta";
 
@@ -14,10 +15,11 @@ export default function Work() {
           <WorkList />
         </div>
       </section>
+      <Make />
       <Onward to={[
         ["/case-study", "One client's story", "From a first website to a growth plan, one step at a time."],
-        ["/pricing", "What one costs", "Prices for building it and for running it."],
-        ["/#guide", "Help me choose", "Start with what's bothering you."],
+        ["/pricing#websites", "What one costs", "Four sizes, with what most people pay."],
+        ["/plan", "Already have yours?", "Six questions, and a plan for what comes next."],
       ]} />
     </Page>
   );

@@ -1,12 +1,24 @@
 import Link from "next/link";
 import Package from "@/components/site/Package";
 import { Asks, Opening, Onward, Page, Prices } from "@/components/site/ui";
-import { services } from "@/lib/content";
+import { serviceGroups } from "@/lib/content";
 import { meta } from "@/lib/meta";
 
-export const metadata = meta("/pricing", "Website prices", "One page from $250, business websites from $500, stores from $650, fixes from $50 and care from $100 a month. What changes the price and what it costs to run.");
+export const metadata = meta("/pricing", "Prices", "Email and care from $100 a month, Google visibility from $400, adverts from $900, fixes from $50 and websites from $250. What changes the price and what it costs to run.");
 
-const other = services.filter((s) => ["online-store", "google-visibility", "google-ads", "instagram-and-facebook-ads", "social-media", "email-and-leads", "booking-and-follow-up", "ai-agents", "web-app", "repair", "moves-and-email"].includes(s.slug));
+const [grow, keep, build] = serviceGroups.map((g) => g.items);
+const monthly = [...grow, ...keep];
+const other = build.filter((s) => ["online-store", "web-app"].includes(s.slug));
+const Lines = ({ items }: { items: typeof monthly }) => (
+  <div className="lines">
+    {items.map((s) => (
+      <div key={s.slug}>
+        <div className="row" style={{ justifyContent: "space-between" }}><h3 className="t2"><Link href={s.href}>{s.name}</Link></h3><p className="d3">{s.price}</p></div>
+        <p className="soft" style={{ marginTop: 6 }}>{s.teaser}</p>
+      </div>
+    ))}
+  </div>
+);
 const running: [string, string, string][] = [
   ["Your web address", "About $10 a year", "Paid to the company you register it with. It stays in your name."],
   ["Hosting", "About $10 a month", "Paid to the hosting company. This keeps your site online."],
@@ -23,9 +35,26 @@ const changes: [string, string][] = [
 
 export default function Pricing() {
   return (
-    <Page title="Want an exact price?" body="Tell me what you do and roughly what you need. I'll send you a figure, not a sales call.">
+    <Page title="Want an exact price?" body="Tell me what you do and what you'd like more of. I'll send you a figure, not a sales call.">
       <Opening title="What it costs" lead="One price, agreed before I start. If you ask for something extra later, I tell you what it costs before I do it." />
-      <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}><div className="wrap" style={{ marginTop: "-40px" }}><Prices /><p className="t1 measure" style={{ marginTop: 40 }}>&ldquo;Most pay&rdquo; is what clients with websites that size paid me in 2026. You get your exact figure before you order.</p></div></section>
+      <section className="band on-panel" id="monthly">
+        <div className="wrap split">
+          <div className="stick">
+            <h2 className="d2">For the website you have</h2>
+            <p className="t1 soft measure" style={{ margin: "24px 0" }}>Most people start with one or two of these. Tell the planner what you can spend and it chooses for you.</p>
+            <Link href="/plan" className="btn">Make my plan</Link>
+          </div>
+          <Lines items={monthly} />
+        </div>
+      </section>
+      <section className="band" id="websites">
+        <div className="wrap">
+          <h2 className="d2">If you need a website</h2>
+          <Prices />
+          <p className="t1 measure" style={{ marginTop: 40 }}>&ldquo;Most pay&rdquo; is what clients with websites that size paid me in 2026. You get your exact figure before you order.</p>
+          <div style={{ marginTop: "clamp(48px, 6vw, 96px)" }}><Lines items={other} /></div>
+        </div>
+      </section>
       <section className="band pack-band" id="together">
         <div className="wrap">
           <h2 className="d2">Start with everything<br />you need. Nothing you don&apos;t.</h2>
@@ -33,23 +62,10 @@ export default function Pricing() {
           <Package />
         </div>
       </section>
-      <section className="band on-panel">
-        <div className="wrap split">
-          <h2 className="d2 stick">Everything else</h2>
-          <div className="lines">
-            {other.map((s) => (
-              <div key={s.slug}>
-                <div className="row" style={{ justifyContent: "space-between" }}><h3 className="t2"><Link href={`/services/${s.slug}`}>{s.name}</Link></h3><p className="d3">{s.price}</p></div>
-                <p className="soft" style={{ marginTop: 6 }}>{s.teaser}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
       <section className="band on-night">
         <div className="wrap split">
           <div className="stick">
-            <h2 className="d2">What it costs to run</h2>
+            <h2 className="d2">What a website costs to run</h2>
             <p className="t1 soft measure" style={{ marginTop: 24 }}>Nobody should find this out after launch. These are typical figures. The exact ones depend on who you choose.</p>
           </div>
           <div className="lines">
@@ -65,7 +81,7 @@ export default function Pricing() {
       </section>
       <section className="band">
         <div className="wrap split">
-          <h2 className="d2 stick">What makes it cost more</h2>
+          <h2 className="d2 stick">What makes a website cost more</h2>
           <div className="lines">{changes.map(([t, b]) => <div key={t}><h3 className="d3">{t}</h3><p className="t1 soft">{b}</p></div>)}</div>
         </div>
       </section>
@@ -78,7 +94,7 @@ export default function Pricing() {
         ]} />
       </div>
       <Onward to={[
-        ["/how-it-works", "How it works", "What happens from your first message to launch day."],
+        ["/how-it-works", "How it works", "What happens from your first message to your first report."],
         ["/reviews", "What clients say", "In their own words, from Fiverr."],
       ]} />
     </Page>

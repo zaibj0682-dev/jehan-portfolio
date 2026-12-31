@@ -26,12 +26,14 @@ export const reviews: Record<string, Review> = {
 
 /** The worry a visitor might have, and the reviews that answer it. */
 export const worries: [string, string[]][] = [
+  ["Will you still be there next year?", ["koota", "jenn", "keldan", "kutner"]],
   ["I'm not technical", ["kathy", "unit", "bowser"]],
   ["I'm very particular", ["vitalis", "alaric", "unipro", "ez"]],
   ["It has to look professional", ["jimetling", "clay", "johnny"]],
   ["Something has broken", ["jessica", "jfalcao"]],
-  ["What happens afterwards?", ["koota", "jenn", "keldan", "kutner"]],
 ];
+
+export type Step = { name: string; title: string; body: string; you: string };
 
 export type Service = {
   slug: string;
@@ -463,14 +465,16 @@ export const care = {
 };
 
 /** Every service with its address, sorted by what the client is after. Used by the menu, the footer and the services page. */
-export const needs = [...services.map((s) => ({ href: `/services/${s.slug}`, ...s })), { href: "/care-plans", ...care }];
-const pick = (...slugs: string[]) => slugs.map((slug) => needs.find((n) => n.slug === slug)!);
+const every = [...services.map((s) => ({ href: `/services/${s.slug}`, ...s })), { href: "/care-plans", ...care }];
+const pick = (...slugs: string[]) => slugs.map((slug) => every.find((n) => n.slug === slug)!);
+// What comes after a finished website is first: that is who the site is for.
 export const serviceGroups = [
-  { id: "get-a-website", name: "Get a website", lead: "Your first one, a better one, or one good page.", items: pick("new-website", "redesign", "landing-page", "online-store", "wix-and-squarespace", "web-app") },
   { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "instagram-and-facebook-ads", "social-media", "email-and-leads", "booking-and-follow-up", "ai-agents") },
-  { id: "keep-it-working", name: "Keep it working", lead: "Something broke, needs moving, or needs looking after.", items: pick("repair", "moves-and-email", "care") },
+  { id: "keep-it-working", name: "Keep it working", lead: "Looked after every month, or fixed when something breaks.", items: pick("care", "repair", "moves-and-email") },
+  { id: "get-a-website", name: "Build something new", lead: "A shop, an app, one good page or a whole website.", items: pick("online-store", "web-app", "landing-page", "redesign", "new-website", "wix-and-squarespace") },
 ];
-export const hello = "Hi Jehan. I run a [type of business] in [place]. My website: [address, or none yet]. What's bothering me is [one sentence]. What would you suggest?";
+export const needs = serviceGroups.flatMap((g) => g.items);
+export const hello = "Hi Jehan. I run a [type of business] in [place]. My website is [address, or none yet]. I'd like more [calls, bookings, sales, free time], and I could spend about [amount] a month. What would you do first?";
 
 // Small jobs that go with a website. Prices come from past orders and quotes.
 export const extras: [string, string, string?][] = [
@@ -503,6 +507,7 @@ export type Audience = {
   asksTitle: string;
   asks: [string, string][];
   pages: [string, string][];
+  next: [slug: string, title: string, why: string][]; // what helps once the website is live
   tip: string;
   review: string;
 };
@@ -513,7 +518,7 @@ export const audiences: Audience[] = [
     name: "Trades and home services",
     who: "Roofers, landscapers, cleaners, builders, movers",
     message: "Hi Jehan. I run a [roofing, landscaping, cleaning] business in [place]. My website: [address, or none yet]. I want more people to call or ask for a quote. What would you suggest, and what would it cost?",
-    title: "Websites for people who fix, build and install things",
+    title: "More calls for people who fix, build and install things",
     lead: "Your next customer has a problem at home and three names on their phone. Your website has about a minute to show you're real, nearby and good at this.",
     project: "panelparamedics",
     also: ["maxstone", "quality-value-roofing", "craftsmans-vault"],
@@ -525,6 +530,11 @@ export const audiences: Audience[] = [
       ["How do I reach them?", "Your number at the top of every page, tappable on a phone, and a short quote form for evenings."],
     ],
     pages: [["Home", "What you do, where you do it and how to get a quote"], ["Services", "A page for each main job"], ["Recent work", "Photos of finished jobs"], ["Areas", "The towns you cover"], ["Contact", "Phone, form and hours"]],
+    next: [
+      ["google-visibility", "Be there when they search", "Someone types “roofer near me”. Your Google profile, your reviews and your website should all give them the same clear answer."],
+      ["booking-and-follow-up", "Reply while you're on the roof", "Every quote request gets an answer straight away, and a reminder goes out if they go quiet."],
+      ["google-ads", "Fill the quiet weeks", "Adverts for the jobs you want, in the towns you cover. Switch them off when you're full."],
+    ],
     tip: "Take photos on every job this week, before and after. Ordinary phone pictures of your real work beat perfect stock photos.",
     review: "johnny",
   },
@@ -533,7 +543,7 @@ export const audiences: Audience[] = [
     name: "Spas, salons and clinics",
     who: "Spas, dentists, therapists, skincare, massage",
     message: "Hi Jehan. I run a [spa, salon, clinic] in [place]. My website: [address, or none yet]. I want people to see my treatments and book online. I take bookings with [app, phone or nothing yet]. What would you suggest, and what would it cost?",
-    title: "Websites that feel like walking through your door",
+    title: "A fuller diary, without living on the phone",
     lead: "People are choosing somewhere to be looked after. They want to know what will happen, what it costs and whether they'll feel comfortable. Then they want to book.",
     project: "blissthaispa",
     also: ["baltimore-smile-studio", "nature-connections"],
@@ -545,6 +555,11 @@ export const audiences: Audience[] = [
       ["Can I book now?", "Your booking system one tap away on every page, including late at night."],
     ],
     pages: [["Home", "The feeling, the main treatments and a way to book"], ["Treatments", "A page or section for each"], ["About", "You, your team and your space"], ["Gift cards", "If you sell them"], ["Visit", "Address, parking and hours"]],
+    next: [
+      ["booking-and-follow-up", "Let people book at midnight", "They choose a free time and get a reminder, so fewer people forget to turn up."],
+      ["instagram-and-facebook-ads", "Show the treatment, not just the price", "A short video of your room and your work reaches people nearby who weren't searching yet."],
+      ["email-and-leads", "Bring people back", "A friendly email when it's been a while. They already know you, so it's the easiest booking you'll get."],
+    ],
     tip: "Already use a booking app? Keep it. Your website can link to it or show it on the page, so you don't have to change how you work.",
     review: "clay",
   },
@@ -553,7 +568,7 @@ export const audiences: Audience[] = [
     name: "Law, finance and consulting",
     who: "Lawyers, accountants, advisers, consultants, HR",
     message: "Hi Jehan. I run a [law firm, accounting practice, consultancy] in [place]. My website: [address, or none yet]. I want people to trust us and ask for a consultation. What would you suggest, and what would it cost?",
-    title: "Websites for people who are paid for good advice",
+    title: "Be the one careful clients call first",
     lead: "Someone is about to trust you with their money, their company or their case. Before they call, they want to know who you are and whether you've handled this before.",
     project: "elite-court-martial-defense",
     also: ["lombardo-business-partners", "grow-accounting"],
@@ -565,6 +580,11 @@ export const audiences: Audience[] = [
       ["What happens if I get in touch?", "One clear way to ask for a consultation, and a line about what happens next."],
     ],
     pages: [["Home", "Who you help and how to start"], ["Services", "A page for each main one"], ["About", "The people and their experience"], ["Questions", "What clients always ask, answered plainly"], ["Contact", "Phone, form and office"]],
+    next: [
+      ["google-visibility", "Answer the question before they call", "Useful pages and articles about the problems you solve help careful people find you and trust you."],
+      ["google-ads", "Appear when it's urgent", "When someone needs advice this week, an advert can put you in front of them today."],
+      ["ai-agents", "Sort enquiries before they reach you", "An assistant asks the first few questions, books a call and passes on anything serious. It never gives advice."],
+    ],
     tip: "Write down the five questions every new client asks you. Your answers are the best pages your website could have.",
     review: "alaric",
   },
@@ -573,7 +593,7 @@ export const audiences: Audience[] = [
     name: "Coaches, authors and speakers",
     who: "Life and business coaches, writers, speakers, teachers",
     message: "Hi Jehan. I'm a [coach, author, speaker] and I help [who]. My website: [address, or none yet]. I want people to [book a call, buy my book, join my list]. What would you suggest, and what would it cost?",
-    title: "Websites for people who are the business",
+    title: "More of the right people, when the business is you",
     lead: "When you are what people are buying, a template with your photo dropped in won't do. It should sound like you, and make the next step obvious.",
     project: "fashionablyfab",
     also: ["cognitrex", "teja-anand", "two-steps-ahead"],
@@ -585,6 +605,11 @@ export const audiences: Audience[] = [
       ["What do I do next?", "One main step. Book a call, buy the book or join the list, but not all three at once."],
     ],
     pages: [["Home", "Who you help and the main next step"], ["About", "Your story and a good photo"], ["Work with me", "Coaching, speaking or services"], ["Books or articles", "Easy to update yourself"], ["Contact", "For clients, press and events"]],
+    next: [
+      ["email-and-leads", "Build a list that's yours", "Followers can disappear with an app. An email list stays with you, and it's where launches happen."],
+      ["social-media", "Keep showing up", "A month of posts and short videos planned ahead, made from things you've already said."],
+      ["booking-and-follow-up", "Turn interest into a call", "A free guide, a few helpful emails, then an easy way to book."],
+    ],
     tip: "One good portrait changes everything. If your budget only stretches to one extra, spend it on a photographer.",
     review: "kathy",
   },
@@ -592,8 +617,8 @@ export const audiences: Audience[] = [
     slug: "property",
     name: "Property and real estate",
     who: "Apartments, agents, home designers, land",
-    message: "Hi Jehan. I need a website for [one building, my listings, my design business] in [place]. My website: [address, or none yet]. I want people to [book a tour, ask about a property]. What would you suggest, and what would it cost?",
-    title: "Websites that get people through the front door",
+    message: "Hi Jehan. I look after [one building, my listings, my design business] in [place]. My website: [address, or none yet]. I want people to [book a tour, ask about a property]. What would you suggest, and what would it cost?",
+    title: "Get more people through the front door",
     lead: "Whether it's one building or a list of properties, people want to see the place, understand where it is and arrange a visit.",
     project: "neptune",
     also: ["ck-luxe-design", "landbeagle"],
@@ -605,6 +630,11 @@ export const audiences: Audience[] = [
       ["When can I see it?", "A tour button that stays close by, and a form that reaches the right person."],
     ],
     pages: [["Home", "The property at its best"], ["Homes or listings", "What's available"], ["Features", "What's included"], ["Area", "What living there is like"], ["Book a tour", "One short form"]],
+    next: [
+      ["instagram-and-facebook-ads", "Put the place in front of people", "Good photos and a short walk through, shown to people in the area you choose."],
+      ["booking-and-follow-up", "Fill the viewing diary", "People pick a time, get a reminder, and hear back if they miss it."],
+      ["ai-agents", "Answer the same ten questions", "Parking, pets, deposit, move-in date. An assistant answers from your own information and passes on serious enquiries."],
+    ],
     tip: "Start with one property and one page if that's all you need. It can grow into full listings with search later.",
     review: "ez",
   },
@@ -613,7 +643,7 @@ export const audiences: Audience[] = [
     name: "Nonprofits and churches",
     who: "Charities, foundations, churches, community groups",
     message: "Hi Jehan. I help run [name], a [nonprofit, church, community group] in [place]. Our website: [address, or none yet]. We want people to [donate, volunteer, come to events]. What would you suggest, and what would it cost?",
-    title: "Websites that help people help you",
+    title: "Make it easy for people to help you",
     lead: "People who care about your cause want to see the work, know their gift is in good hands and find an easy way to join in.",
     project: "stories",
     also: ["being-egypt-cares"],
@@ -625,12 +655,26 @@ export const audiences: Audience[] = [
       ["Can I help in another way?", "Volunteering, events and partnerships, each with a simple next step."],
     ],
     pages: [["Home", "The cause, the work and how to help"], ["What we do", "Your programmes in plain words"], ["Get involved", "Volunteer, partner or attend"], ["News and events", "Easy for your team to update"], ["Donate", "Short, clear and safe"]],
+    next: [
+      ["email-and-leads", "Stay close to your supporters", "Thank people, show what their gift did, and tell them what's next. Without an email like that, people drift away."],
+      ["social-media", "Show the work", "Regular posts and short videos of real days, ready even when everyone is busy."],
+      ["care", "Keep the donate button working", "Updates, backups and checks every month, so nobody has to be the technical volunteer."],
+    ],
     tip: "Ask one person you've helped if you can tell their story. It will do more than a page of statistics.",
     review: "keldan",
   },
 ];
 
-export const steps: { name: string; title: string; body: string; you: string }[] = [
+export const nextSteps: Step[] = [
+  { name: "Say hello", title: "Tell me what you want more of", body: "More calls, more bookings, or more time. Answer six questions in the planner and send me the result, or write a few lines in your own words.", you: "Your website address and a rough monthly budget." },
+  { name: "Choose", title: "We pick one or two things", body: "Not ten. I tell you what I'd do first, what can wait, what it costs and what you'd pay other companies, such as Google. Your order and payment go through Fiverr.", you: "Say yes, or ask for changes." },
+  { name: "Set up", title: "It's all in your name", body: "Your Google profile, advert account, email list and booking calendar belong to you. I get access to do the work.", you: "Access to what you already have. I'll show you how." },
+  { name: "Check", title: "You see it first", body: "Adverts, emails, posts and automatic replies come to you before anyone else sees them. If something doesn't sound like you, we change it.", you: "A quick look, and an honest answer." },
+  { name: "Run", title: "You get on with your work", body: "I look after what we agreed and keep an eye on calls, forms and bookings, so we can tell what's helping.", you: "Reply to the people who get in touch." },
+  { name: "Each month", title: "You see what changed", body: "A short report in plain English: what was done, what happened and what I'd do next. Then you decide whether to do more, less or something else.", you: "Ten minutes to read it." },
+];
+/** Having a website made. */
+export const steps: Step[] = [
   { name: "Say hello", title: "Send me a few lines", body: "Tell me about the business and send your current website if you have one. I usually reply within the hour and ask anything I need to know in plain English.", you: "A few sentences. Rough is fine." },
   { name: "Agree the price", title: "You get one clear price", body: "I tell you what's included, what it costs and what you'll pay other companies, such as hosting. Your order and payment go through Fiverr.", you: "Say yes, or ask for changes." },
   { name: "First draft", title: "You see something real", body: "Usually within five days of getting what I need, you'll have a working draft to open on your own phone and computer.", you: "Your logo, photos and any text you have." },
@@ -642,6 +686,18 @@ export const steps: { name: string; title: string; body: string; you: string }[]
 /** Ready-made request for private links. Client websites are never linked on the site itself. */
 export const examplesMessage = "Hi Jehan. I run a [type of business] in [place]. Could you send me two or three live websites you've made for businesses like mine, so I can try them on my phone?";
 
+export const nextFaqs: [string, string][] = [
+  ["I already have a website. What should I do first?", "It depends on where people are getting lost. If few people find you, work on that. If they find you and you reply late, fix that first, because it's cheaper. The planner asks six questions and gives you an order."],
+  ["Someone else made my website. Can you still help?", "Usually, yes. Send me the address and I'll look at it. I'll tell you if anything needs fixing before you spend money on bringing people to it."],
+  ["I can only spend about $100 a month. Is it worth starting?", "Yes, on one thing. Emails to your past customers or basic monthly care both fit. It isn't enough for adverts, and I'd rather tell you that than take it."],
+  ["How soon will I see a difference?", "Adverts can appear within days. Emails work when they're sent. Being found on Google and building a following usually take months."],
+  ["Can you guarantee more customers?", "No, and be careful with anyone who does. You'll see what was done, what changed and what I'd do next, in plain English."],
+  ["Do I have to pay every month?", "Not for everything. Booking, automatic replies and visitor numbers are set up once. Google, posts, emails and adverts only work if somebody keeps at them."],
+  ["Who owns the accounts and lists?", "You do. They're in your name, and you give me access."],
+  ["What if I still need a website?", "I make those too. One page starts from $250 and a business website from $500."],
+  ["Can we talk first?", "Yes. Message me on Fiverr with a little about your business, and we can arrange a video call there if it helps."],
+];
+/** Questions about having a website made. */
 export const faqs: [string, string][] = [
   ["Can I see websites you've made that are live?", "Yes. Tell me what kind of business you have, and I'll send you links to a few that are close to yours, so you can try them on your own phone."],
   ["How many changes can I ask for?", "As many as it takes to get what we agreed right. If you think of something new, such as an extra page, I'll tell you what it costs before I do it."],

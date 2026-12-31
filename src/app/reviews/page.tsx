@@ -31,8 +31,8 @@ export default function Reviews() {
         </div>
       </section>
       <Onward to={[
-        ["/work", "See the work", "Websites I've made, and the stories behind them."],
-        ["/about", "Who you'll be talking to", "One person, from first message to launch."],
+        ["/case-study", "One client's story", "What happened after their website went live."],
+        ["/about", "Who you'll be talking to", "One person, from the first message onwards."],
       ]} />
     </Page>
   );

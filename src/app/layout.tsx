@@ -14,34 +14,34 @@ const face = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jehanzaib007.com"),
-  title: "Jehan Zaib | Website design for small businesses",
+  title: "Jehan Zaib | Get more from your website",
   description:
-    "Websites designed, built and looked after for people who run their own business. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
-  keywords: ["small business website design", "website redesign", "WordPress designer", "Elementor designer", "Shopify store design", "website maintenance", "website repair"],
+    "Marketing, automation, AI and care for small businesses that already have a website. New websites too. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
+  keywords: ["small business marketing", "local SEO", "Google Ads management", "website maintenance plan", "AI agents for small business", "small business website design", "WordPress designer", "Elementor designer", "Shopify store design", "website repair"],
   authors: [{ name: "Jehan Zaib" }],
   creator: "Jehan Zaib",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://jehanzaib007.com",
-    title: "Jehan Zaib | Website design for small businesses",
+    title: "Jehan Zaib | Get more from your website",
     description:
-      "Websites designed, built and looked after for people who run their own business. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
+      "Marketing, automation, AI and care for small businesses that already have a website. New websites too. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
     siteName: "Jehan Zaib Portfolio",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Jehan Zaib | Website design for small businesses",
+        alt: "Jehan Zaib | Get more from your website",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jehan Zaib | Website design for small businesses",
+    title: "Jehan Zaib | Get more from your website",
     description:
-      "Websites designed, built and looked after for people who run their own business. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
+      "Marketing, automation, AI and care for small businesses that already have a website. New websites too. 5.0 from 2,400+ Fiverr reviews and 3,300+ projects delivered.",
     images: ["/opengraph-image.png"],
   },
   robots: {
@@ -69,17 +69,17 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://jehanzaib007.com/#person",
         name: "Jehan Zaib",
-        jobTitle: "Website designer and developer",
+        jobTitle: "Website designer and digital marketer",
         description:
           "Fiverr Pro and Top Rated website designer with a 5.0 rating from more than 2,400 reviews.",
         url: "https://jehanzaib007.com",
         sameAs: ["https://www.fiverr.com/jehanzaib_007"],
-        knowsAbout: ["Website design", "Website redesign", "WordPress", "Elementor", "Shopify", "WooCommerce", "Website maintenance"],
+        knowsAbout: ["Local SEO", "Google Ads", "Email marketing", "Marketing automation", "AI agents", "Website design", "Website redesign", "WordPress", "Elementor", "Shopify", "WooCommerce", "Website maintenance"],
       },
       {
         "@type": "ProfessionalService",
         "@id": "https://jehanzaib007.com/#service",
-        name: "Jehan Zaib, website design and care",
+        name: "Jehan Zaib, websites, marketing and care",
         url: "https://jehanzaib007.com",
         provider: { "@id": "https://jehanzaib007.com/#person" },
         areaServed: "Worldwide",

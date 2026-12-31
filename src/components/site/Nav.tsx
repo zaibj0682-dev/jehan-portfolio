@@ -7,18 +7,18 @@ import { projects } from "@/lib/projects";
 import CopyMessage from "./CopyMessage";
 
 const main = [
+  ["/plan", "Make a plan"],
   ["/work", "Work"],
   ["/pricing", "Pricing"],
   ["/how-it-works", "How it works"],
   ["/reviews", "Reviews"],
   ["/answers", "Answers"],
-  ["/about", "About"],
 ];
 /** Worth finding, but not worth a place in the bar. */
 const more = [
-  ["/plan", "Plan your next step"],
   ["/roadmap", "Business roadmap"],
   ["/case-study", "A client story"],
+  ["/about", "About"],
 ];
 const parts: [id: string, label: string, groups: [name: string, links: string[][]][]][] = [
   ["services", "Services", serviceGroups.map((g) => [g.name, g.items.map((n) => [n.href, n.name])])],

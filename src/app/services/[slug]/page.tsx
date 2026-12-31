@@ -56,7 +56,7 @@ export default async function ServicePage(props: Props) {
       </section>
       <BigQuote id={s.review} />
       <Asks title="Before you ask" items={s.faqs} />
-      <Onward to={[["/how-it-works", "How it works", "What happens from your first message to launch day."], [next.href, next.name, next.hook]]} />
+      <Onward to={[["/how-it-works", "How it works", group.id === "get-a-website" ? "What happens from your first message to launch day." : "What happens from your first message to your first report."], [next.href, next.name, next.hook]]} />
     </Page>
   );
 }

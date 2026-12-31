@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { FIVERR } from "@/lib/content";
@@ -52,12 +53,12 @@ export default function Film() {
       <motion.div className="film-stage" style={{ backgroundColor: field }}>
         <motion.div className="film-words" style={{ opacity: words, y: still ? 0 : lift }}>
           <div className="wrap">
-            <h1 className="d1"><span>Your work is good.</span> <span>Your website should show it.</span></h1>
+            <h1 className="d1"><span>Your website is live.</span> <span>Now let&apos;s bring people to it.</span></h1>
             <div className="film-foot">
-              <p className="t1">I&apos;m Jehan. I design, build and look after websites for people who are busy running a business.</p>
+              <p className="t1">I&apos;m Jehan. I help small businesses get found, reply faster and bring customers back, long after the website is finished.</p>
               <div className="row">
-                <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="btn">Message me on Fiverr</a>
-                <a href="#guide" className="link">Help me choose</a>
+                <Link href="/plan" className="btn">Make my plan</Link>
+                <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="link">Message me on Fiverr</a>
               </div>
             </div>
           </div>

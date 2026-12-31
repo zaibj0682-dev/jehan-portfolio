@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { audiences, examplesMessage, extras, FIVERR, hello, reviews, serviceGroups } from "@/lib/content";
+import { audiences, examplesMessage, extras, FIVERR, hello, needs, reviews, serviceGroups } from "@/lib/content";
 import type { Project } from "@/lib/projects";
 import Nav from "./Nav";
 import Lit from "./Lit";
@@ -12,7 +12,7 @@ export function Fiverr({ children = "Message me on Fiverr" }: { children?: React
   return <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="btn">{children}</a>;
 }
 
-export function Page({ children, title = "Tell me about your business.", body = "Send your website, or a few lines about what you do. I'll tell you what I'd do and what it would cost.", message = hello, starter }: { children: React.ReactNode; title?: string; body?: string; message?: string; starter?: React.ReactNode }) {
+export function Page({ children, title = "Tell me about your business.", body = "Send your website and what you'd like more of. I'll tell you what I'd do first and what it would cost.", message = hello, starter }: { children: React.ReactNode; title?: string; body?: string; message?: string; starter?: React.ReactNode }) {
   return (
     <>
       <Nav />
@@ -31,7 +31,7 @@ export function Page({ children, title = "Tell me about your business.", body = 
           <div className="foot-grid small">
             <div>
               <p className="nav-name">Jehan Zaib</p>
-              <p className="soft measure">Websites designed, built and looked after for small businesses. Fiverr Pro and Top Rated.</p>
+              <p className="soft measure">Marketing, automation, care and websites for small businesses. Fiverr Pro and Top Rated.</p>
             </div>
             {serviceGroups.map((g) => (
               <div key={g.id}>
@@ -50,7 +50,7 @@ export function Page({ children, title = "Tell me about your business.", body = 
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/how-it-works">How it works</Link></li>
               <li><Link href="/answers">Answers</Link></li>
-              <li><Link href="/plan">Plan your next step</Link></li>
+              <li><Link href="/plan">Make a plan</Link></li>
               <li><Link href="/roadmap">Business roadmap</Link></li>
               <li><Link href="/case-study">A client story</Link></li>
               <li><Link href="/reviews">Reviews</Link></li>
@@ -228,6 +228,33 @@ export function Extras() {
         </div>
       ))}
     </dl>
+  );
+}
+
+/** What a month of help costs, smallest first. Figures come from the services themselves. */
+export function Monthly() {
+  const list: [slug: string, body: string, items: string[]][] = [
+    ["email-and-leads", "For staying in touch with customers you already have.", ["Emails written in your voice", "You approve them first", "Sent to your own customers", "A report on who opened and replied"]],
+    ["care", "For keeping the website safe, current and working.", ["Updates done for you", "Backups", "Regular checks", "Small edits"]],
+    ["google-visibility", "For being found by people nearby, month after month.", ["Pages improved for local searches", "Your Google profile kept active", "Articles published on a schedule", "A report in plain English"]],
+    ["google-ads", "For enquiries sooner. Includes what Google charges.", ["A plan you approve first", "Adverts set up and looked after", "Calls and forms counted", "Reports in plain English"]],
+  ];
+  return (
+    <div className="prices prices-4">
+      {list.map(([slug, body, items]) => {
+        const s = needs.find((n) => n.slug === slug)!;
+        return (
+          <div key={slug} className="price">
+            <h3 className="t2">{s.name}</h3>
+            <p className="price-figure"><span className="t1">From </span>{s.price.match(/\$[\d,]+/)?.[0]}</p>
+            <p className="t1">a month</p>
+            <p className="soft">{body}</p>
+            <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+            <Link href={s.href} className="link" style={{ alignSelf: "flex-start" }}>See what you get</Link>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

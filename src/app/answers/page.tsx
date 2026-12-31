@@ -3,7 +3,7 @@ import { AnswerList } from "@/components/site/Answers";
 import { answerGroups } from "@/lib/answers";
 import { meta } from "@/lib/meta";
 
-export const metadata = meta("/answers", "Straight answers about websites", "Plain answers to the questions small business owners ask about websites: cost, time, domains, hosting, Google, broken forms and who owns what.");
+export const metadata = meta("/answers", "Straight answers", "Plain answers to the questions small business owners ask about websites: cost, time, domains, hosting, Google, broken forms and who owns what.");
 
 export default function Answers() {
   const groups = answerGroups.map((g) => ({ name: g.name, lead: g.lead, items: g.items.map(({ slug, q, short, words, about }) => ({ slug, q, short, find: `${q} ${words} ${about}`.toLowerCase() })) }));
@@ -13,7 +13,7 @@ export default function Answers() {
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}><div className="wrap"><AnswerList groups={groups} /></div></section>
       <Onward to={[
         ["/roadmap", "After your website is live", "The road from first customer to $1 million, one stage at a time."],
-        ["/pricing", "What it costs", "Prices for building it and for running it."],
+        ["/plan", "Make your own plan", "Six questions, and a plan that fits your budget."],
       ]} />
     </Page>
   );

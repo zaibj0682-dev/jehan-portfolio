@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Onward, Page } from "@/components/site/ui";
+import { story } from "@/lib/story";
 import { meta } from "@/lib/meta";
 
 // The client is never named here, and neither is their trade, town or figures. Keep it that way unless they agree in writing.
@@ -7,14 +8,7 @@ const title = "From a first website to a growth plan";
 const about = "A true client story, told without the name: a first website, a clearer second version, then search, articles and adverts, one step at a time.";
 export const metadata = meta("/case-study", title, about);
 
-const steps: { when: string; name: string; id: string; did: string; result: string }[] = [
-  { when: "Summer 2025", name: "Get the first website live", id: "first-website", did: "We began with a video call instead of a long form. The owner showed me what they had, picked one of the homepage ideas I made, and got help with hosting at the same time.", result: "The website was live in under two weeks." },
-  { when: "A year later", name: "Say it more clearly", id: "clearer", did: "The business had moved on and the website hadn't. We kept the look people knew and changed the menu, the service pages, the team pages and the words.", result: "The updated website was finished ten days after the order. They then asked for a page for a new service." },
-  { when: "The month after", name: "Prepare before paying for ads", id: "prepare", did: "They were keen to start advertising. I asked them to wait until the pages were clear, the search basics were done and visits could be counted.", result: "The owner told me people were already interacting more, before the new adverts had started." },
-  { when: "Autumn 2026", name: "Give people an easy first step", id: "first-step", did: "Not everyone is ready to book. The homepage now offers three choices: ask for help, choose a person, or call. A free guide gives everyone else a reason to stay in touch, and new articles go out on a schedule.", result: "Visitors have somewhere to go next, whether they're ready or still thinking." },
-  { when: "Late 2026", name: "Start the adverts, carefully", id: "adverts", did: "We agreed the budget, the towns and the services before the new adverts ran. Each service has its own advert and its own page. The owner gets a report in plain words, and we adjust from there.", result: "People searching nearby started clicking through in the first days." },
-];
-const contents = [["#start", "Where they started"], ...steps.map((s) => [`#${s.id}`, s.name]), ["#plan", "What the monthly plan covers"], ["#not-yet", "What I won't claim yet"]];
+const contents = [["#start", "Where they started"], ...story.map((s) => [`#${s.id}`, s.name]), ["#plan", "What the monthly plan covers"], ["#not-yet", "What I won't claim yet"]];
 
 export default function CaseStudy() {
   return (
@@ -35,7 +29,7 @@ export default function CaseStudy() {
           <div className="art-body">
             <h2 className="d3" id="start" style={{ marginTop: 0 }}>Where they started</h2>
             <p>They had a new business name, a brand guide and a domain. They were also worried about technical things going wrong, because an earlier host had lost some of their emails.</p>
-            {steps.map((s) => (
+            {story.map((s) => (
               <section key={s.id} className="story-step">
                 <p className="small soft">{s.when}</p>
                 <h2 className="d3" id={s.id}>{s.name}</h2>

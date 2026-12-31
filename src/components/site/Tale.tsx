@@ -5,13 +5,13 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 // `to` is how far down its own page the phone scrolls during the step, as a share of the page's height.
 const steps = [
   { site: "panel-m", h: 16011 / 585, to: 0.075, alt: "A solar repair website on a phone", field: "#e6f32b", ink: "#101204",
-    title: "Saturday, 7:10 pm. You're at dinner.", body: "Someone's solar panels have stopped working. They find a repair company and ask for a free quote." },
+    title: "Saturday, 7:10 pm. You're at dinner.", body: "Someone's solar panels have stopped working. They search on Google, find a repair company and ask for a free quote." },
   { site: "bliss-m", h: 3400 / 780, to: 0.4, alt: "A massage spa website on a phone", field: "#3a2616", ink: "#f8ead9",
-    title: "9:25 pm. You're watching a film.", body: "Someone's back has been hurting all week. They look around a local spa and tap Book Online." },
+    title: "9:25 pm. You're watching a film.", body: "Someone's back has been hurting all week. They saw a local spa on Instagram, so they look around and tap Book Online." },
   { site: "penguin-m", h: 4600 / 780, to: 0.42, alt: "An online gift card store on a phone", field: "#3b1fa8", ink: "#f1edff",
-    title: "11:50 pm. You're asleep.", body: "Someone has forgotten a birthday. They buy a gift card online, and it arrives by email." },
+    title: "11:50 pm. You're asleep.", body: "Someone has forgotten a birthday. They remember a shop that emailed last week, and buy a gift card." },
   { field: "#ffffff", ink: "#0e0f10",
-    title: "Sunday morning. Work came in while you were off.", body: "A quote request, a booking and a sale. That's what a good website does, and it's what I make." },
+    title: "Sunday morning. Work came in while you were off.", body: "A quote request, a booking and a sale. The website was ready. Google, Instagram and one email brought people to it." },
 ];
 const news = [
   ["New quote request", "Solar panels not working", "7:16 pm"],

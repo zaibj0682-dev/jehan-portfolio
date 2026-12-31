@@ -1,12 +1,12 @@
 import { Doors, Extras, Opening, Onward, Page, Whos } from "@/components/site/ui";
 import { meta } from "@/lib/meta";
 
-export const metadata = meta("/services", "Website services", "Websites, landing pages, online stores, booking and follow-up, web apps, repairs, monthly care, local Google visibility and Google Ads for small businesses.");
+export const metadata = meta("/services", "Services", "Google visibility, adverts, social media, email, booking, AI agents and monthly care for small businesses with a website. New websites, stores and apps too.");
 
 export default function Services() {
   return (
     <Page>
-      <Opening title="What do you need?" lead="Start with the closest one. Copy the message next to it, fill in the brackets and send it to me." />
+      <Opening title="What should your website do next?" lead="Bring people in, answer them faster or simply keep working. Start with the closest one, copy the message and send it to me." />
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}>
         <div className="wrap">
           <Doors />
@@ -21,12 +21,11 @@ export default function Services() {
         <div className="wrap">
           <h2 className="d2">Small things I can add</h2>
           <Extras />
-          <p className="t1 measure" style={{ marginTop: 40 }}>I don&apos;t edit videos, run social media accounts or manage Facebook adverts. Your website will be ready for whoever does.</p>
         </div>
       </section>
       <Onward to={[
-        ["/pricing", "What it costs", "Prices for building it and for running it."],
-        ["/work", "See the work", "Websites I've made for businesses like yours."],
+        ["/plan", "Not sure where to start?", "Six questions, and a plan that fits your budget."],
+        ["/pricing", "What it costs", "Every price in one place, by the month or by the job."],
       ]} />
     </Page>
   );
