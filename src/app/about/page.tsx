@@ -5,7 +5,7 @@ export const metadata = meta("/about", "About", "Jehan Zaib designs, builds and 
 
 const promises: [string, string][] = [
   ["I'll explain it in normal words", "If I use a term you don't know, stop me. Understanding your own website shouldn't take a course."],
-  ["I'll tell you when I'm not the right person", "Some jobs need a specialist, such as a full SEO campaign. I'd rather say so than learn on your budget."],
+  ["I'll tell you when I'm not the right person", "Some jobs need a specialist, such as video editing or running your social media. I'd rather say so than learn on your budget."],
   ["It belongs to you", "Your domain, hosting and website are in your name, with your own login. You can leave whenever you like."],
   ["I won't rush your changes", "It's your name on it. If something bothers you, say so, and we'll work on it."],
 ];

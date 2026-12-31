@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Asks, BigQuote, Crumb, Fiverr, Onward, Opening, Page, Stage, Ticks } from "@/components/site/ui";
-import { services } from "@/lib/content";
+import { serviceGroups, services } from "@/lib/content";
 import { meta } from "@/lib/meta";
 import { project } from "@/lib/projects";
 
@@ -19,11 +19,12 @@ export async function generateMetadata(props: Props) {
 
 export default async function ServicePage(props: Props) {
   const s = await find(props);
-  const next = services[(services.indexOf(s) + 1) % services.length];
+  const group = serviceGroups.find((g) => g.items.some((x) => x.slug === s.slug))!;
+  const next = group.items[(group.items.findIndex((x) => x.slug === s.slug) + 1) % group.items.length];
   const p = s.project ? project(s.project) : null;
   return (
     <Page message={s.message}>
-      <Crumb up="/services" label="Services" here={s.name} />
+      <Crumb up={`/services#${group.id}`} label={group.name} here={s.name} />
       <Opening title={s.title} lead={s.lead}>
         <Fiverr>Send me the details</Fiverr>
         <a href="#price" className="link">What it costs</a>
@@ -51,7 +52,7 @@ export default async function ServicePage(props: Props) {
       </section>
       <BigQuote id={s.review} />
       <Asks title="Before you ask" items={s.faqs} />
-      <Onward to={[["/how-it-works", "How it works", "What happens from your first message to launch day."], [`/services/${next.slug}`, next.hook, next.name]]} />
+      <Onward to={[["/how-it-works", "How it works", "What happens from your first message to launch day."], [next.href, next.name, next.hook]]} />
     </Page>
   );
 }

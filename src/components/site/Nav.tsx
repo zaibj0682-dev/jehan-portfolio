@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { audiences, care, FIVERR, services } from "@/lib/content";
+import { audiences, FIVERR, needs, serviceGroups } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import CopyMessage from "./CopyMessage";
 
@@ -13,7 +13,10 @@ const main = [
   ["/reviews", "Reviews"],
   ["/about", "About"],
 ];
-const needs = [...services.map((s) => ({ href: `/services/${s.slug}`, ...s })), { href: "/care-plans", ...care }];
+const parts: [id: string, label: string, groups: [name: string, links: string[][]][]][] = [
+  ["services", "Services", serviceGroups.map((g) => [g.name, g.items.map((n) => [n.href, n.name])])],
+  ["who", "Your kind of business", [["", audiences.map((a) => [`/for/${a.slug}`, a.name])]]],
+];
 
 /** The right-hand side of the menu: shows what the link under the pointer leads to. */
 function Preview({ href, onPointerEnter }: { href: string; onPointerEnter: () => void }) {
@@ -147,14 +150,20 @@ export default function Nav() {
         <>
           <div className="menu" id="services-menu">
             <div className="wrap">
-              <div className="menu-needs">
-                <p className="menu-title">What you need</p>
-                <ul>
-                  {needs.map((n) => (
-                    <li key={n.href}><Link href={n.href} onClick={close} aria-current={here(n.href)} {...hover(n.href)}>{n.name}</Link></li>
+              {[serviceGroups.slice(0, 1), serviceGroups.slice(1)].map((col) => (
+                <div key={col[0].id} className="menu-col">
+                  {col.map((g) => (
+                    <div key={g.id}>
+                      <p className="menu-title">{g.name}</p>
+                      <ul>
+                        {g.items.map((n) => (
+                          <li key={n.href}><Link href={n.href} onClick={close} aria-current={here(n.href)} {...hover(n.href)}>{n.name}</Link></li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
-              </div>
+                </div>
+              ))}
               <div>
                 <p className="menu-title">Your kind of business</p>
                 <ul>
@@ -177,13 +186,18 @@ export default function Nav() {
       {open === "sheet" && (
         <div className="sheet" data-lenis-prevent>
           <nav className="wrap" aria-label="Menu">
-            {([["services", "Services", needs.map((n) => [n.href, n.name])], ["who", "Your kind of business", audiences.map((a) => [`/for/${a.slug}`, a.name])]] as [string, string, string[][]][]).map(([id, label, links]) => (
+            {parts.map(([id, label, groups]) => (
               <div key={id} className="sheet-part">
                 <button type="button" aria-expanded={part === id} onClick={() => setPart(part === id ? "" : id)}>{label}</button>
                 {part === id && (
-                  <ul>
-                    {links.map(([href, name]) => <li key={href}><Link href={href} onClick={close} aria-current={here(href)}>{name}</Link></li>)}
-                  </ul>
+                  <div className="sheet-list">
+                    {groups.map(([title, links]) => (
+                      <div key={title}>
+                        {title && <p className="menu-title">{title}</p>}
+                        <ul>{links.map(([href, name]) => <li key={href}><Link href={href} onClick={close} aria-current={here(href)}>{name}</Link></li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
             ))}

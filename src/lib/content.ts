@@ -44,32 +44,6 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "redesign",
-    name: "Website redesign",
-    hook: "I'm embarrassed to share my website.",
-    teaser: "A new design that matches how good you are now. Your old site stays up until the new one is ready.",
-    title: "You've outgrown your website",
-    lead: "It did the job when you started. Now it looks older than the business it belongs to. I redesign it, keep what still works and leave your web address alone.",
-    project: "blissthaispa",
-    signsTitle: "You probably need this if",
-    signs: [
-      ["You apologise before sharing the link", "If you say \"ignore the website, it's old\", customers are thinking it too."],
-      ["It's awkward on a phone", "Text too small to read, buttons too close together, or a menu that hides behind things."],
-      ["It describes the business you used to be", "Old services, old prices, old photos. New customers can't tell what you do now."],
-    ],
-    getTitle: "What happens to your old site",
-    get: ["It stays online while I build the new one", "Your web address stays the same", "Good words and photos are carried across", "Old page links are pointed to the new pages", "You approve the new site before anything switches"],
-    price: "From $500",
-    priceNote: "For up to five pages. Most come to between $500 and $800. Six to eight pages usually cost $650 to $900. The price is fixed before I start.",
-    review: "jimetling",
-    message: "Hi Jehan. My website is [address]. I run a [type of business] and the site looks out of date. I'd like a new design. What would you suggest, and what would it cost?",
-    faqs: [
-      ["Will I lose my place on Google?", "Any redesign can move rankings a little. I keep your address, carry over the pages that matter and redirect old links, which protects most of what you've built up."],
-      ["Can you keep my logo and colours?", "Yes. If they still suit you, we build around them. If the logo is only a small blurry file, tell me and we'll work out the best option."],
-      ["My site is on Wix or Squarespace. Can you help?", "Yes. Send me the link. I'll tell you honestly whether to improve it where it is or move it."],
-    ],
-  },
-  {
     slug: "new-website",
     name: "First website",
     hook: "People look me up and find nothing.",
@@ -96,6 +70,32 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "redesign",
+    name: "Website redesign",
+    hook: "I'm embarrassed to share my website.",
+    teaser: "A new design that matches how good you are now. Your old site stays up until the new one is ready.",
+    title: "You've outgrown your website",
+    lead: "It did the job when you started. Now it looks older than the business it belongs to. I redesign it, keep what still works and leave your web address alone.",
+    project: "blissthaispa",
+    signsTitle: "You probably need this if",
+    signs: [
+      ["You apologise before sharing the link", "If you say \"ignore the website, it's old\", customers are thinking it too."],
+      ["It's awkward on a phone", "Text too small to read, buttons too close together, or a menu that hides behind things."],
+      ["It describes the business you used to be", "Old services, old prices, old photos. New customers can't tell what you do now."],
+    ],
+    getTitle: "What happens to your old site",
+    get: ["It stays online while I build the new one", "Your web address stays the same", "Good words and photos are carried across", "Old page links are pointed to the new pages", "You approve the new site before anything switches"],
+    price: "From $500",
+    priceNote: "For up to five pages. Most come to between $500 and $800. Six to eight pages usually cost $650 to $900. The price is fixed before I start.",
+    review: "jimetling",
+    message: "Hi Jehan. My website is [address]. I run a [type of business] and the site looks out of date. I'd like a new design. What would you suggest, and what would it cost?",
+    faqs: [
+      ["Will I lose my place on Google?", "Any redesign can move rankings a little. I keep your address, carry over the pages that matter and redirect old links, which protects most of what you've built up."],
+      ["Can you keep my logo and colours?", "Yes. If they still suit you, we build around them. If the logo is only a small blurry file, tell me and we'll work out the best option."],
+      ["My site is on Wix or Squarespace. Can you help?", "Yes. Send me the link. I'll tell you honestly whether to improve it where it is or move it."],
+    ],
+  },
+  {
     slug: "landing-page",
     name: "Landing page",
     hook: "I have one thing to sell, and I need a page for it.",
@@ -117,7 +117,7 @@ export const services: Service[] = [
     message: "Hi Jehan. I need one page for [the offer, event or book]. I want people to [sign up, buy or book]. I'd like it online by [date]. What would it cost?",
     faqs: [
       ["Can you write the words?", "I can shape a first version from your notes, and you check that it's right. If you need a professional copywriter, I'll say so."],
-      ["Will you run the adverts too?", "No. Adverts are a specialist's job. I build the page they send people to, and work with whoever runs them."],
+      ["Will you run the adverts too?", "Yes, if you'd like. I can set up and look after Google Ads for a monthly fee, or work with whoever already runs yours."],
       ["Can it become a full website later?", "Yes. I build it so that more pages can be added when you're ready."],
     ],
   },
@@ -145,33 +145,6 @@ export const services: Service[] = [
       ["Can you add my products for me?", "Yes. Send a spreadsheet or your current store. The number of products is part of the quote."],
       ["Can you improve the store I already have?", "Yes. I can redesign it, fix checkout problems or add features without starting again."],
       ["Do you take a share of sales?", "No. You pay for the work. Your payment company will charge its own fee on each sale."],
-    ],
-  },
-  {
-    slug: "booking-and-follow-up",
-    name: "Booking and follow-up",
-    hook: "I lose customers because I can't reply fast enough.",
-    teaser: "Online booking, reminders and automatic replies, so nobody is left waiting while you work.",
-    title: "Stop losing people while you're busy",
-    lead: "Someone fills in your form at nine at night. By the time you reply, they've booked someone else. I set up your website to answer, book and follow up by itself.",
-    project: "blissthaispa",
-    signsTitle: "What it can do for you",
-    signs: [
-      ["Answer straight away", "Every enquiry gets a message back in moments, in your words, even when you're on a job."],
-      ["Let people book themselves", "They choose a time that's free in your calendar. Reminders go out before the appointment."],
-      ["Follow up when you forget", "If someone goes quiet, they get a friendly message a few days later. You see everyone in one list."],
-      ["Reply to common questions", "A chat assistant that answers from your own information and passes the rest to you."],
-    ],
-    getTitle: "What gets set up",
-    get: ["A page or funnel that collects enquiries", "Your calendar and booking link", "Automatic replies and reminders", "One list showing where each customer is up to", "A full test with a pretend customer"],
-    price: "From $250",
-    priceNote: "For one page with a form and an automatic reply. Connecting a booking tool doesn't usually add to the price of a new website. Automatic reminders and follow-up messages usually take it to $450 or more. Tools such as GoHighLevel charge their own monthly fee, and I'll tell you what it is first.",
-    review: "clay",
-    message: "Hi Jehan. I run a [type of business] and I'm losing people because I can't reply fast enough. My website is [address]. Can you set up booking and automatic replies? What would it cost?",
-    faqs: [
-      ["What is GoHighLevel?", "It's one tool that holds your pages, calendar, customer list and automatic messages. It suits some businesses very well. If you only need a booking link, I'll tell you to use something simpler."],
-      ["I already use a booking app. Can I keep it?", "Usually, yes. Tell me which one, and I'll check how it can connect to your website."],
-      ["Will it sound like a robot?", "Not if we write it properly. You approve every message before it's switched on."],
     ],
   },
   {
@@ -223,6 +196,85 @@ export const services: Service[] = [
       ["Is it an app for the App Store?", "It's a web app, so it opens in the browser on any phone or computer. If you really need an App Store app, tell me first, because that's a different job."],
       ["What do you build it with?", "Modern AI-assisted tools such as Lovable, Replit and Cursor, with proven services for data and payments. That keeps the cost down. I still test the important parts by hand."],
       ["Who owns it?", "You do. The accounts are in your name, and another developer can carry on from where I stop."],
+    ],
+  },
+  {
+    slug: "google-visibility",
+    name: "Get found on Google",
+    hook: "People nearby search, and find someone else.",
+    teaser: "Monthly work on your website, your Google Business Profile and your articles, so local customers can find you.",
+    title: "Be there when people nearby are looking",
+    lead: "A good website still needs to be found. Each month I work on the pages, profile and articles that help Google understand what you do and where you do it.",
+    signsTitle: "This is for you if",
+    signs: [
+      ["You depend on local customers", "People search for what you do and a town name. Your website and your Google profile should both answer that clearly."],
+      ["Your website is good but quiet", "It looks right, and hardly anyone sees it. The next job is helping people reach it."],
+      ["You'd like to appear in AI answers too", "More people now ask ChatGPT where to go. I make your services, area and hours clear and consistent, which gives these tools better information about you."],
+    ],
+    getTitle: "What a month can include",
+    get: ["Page titles, headings and wording improved for local searches", "Your Google Business Profile kept accurate and active", "Articles prepared and published on a schedule", "A simple way to ask happy customers for a Google review", "Clear business details for Google and AI search tools", "A monthly report in plain English"],
+    price: "Ask for a price",
+    priceNote: "It's a monthly price, and it depends on how many places you serve and how much there is to do. Send me your website and I'll look at it before I quote. Setting up a Google Business Profile once is $80.",
+    review: "unit",
+    message: "Hi Jehan. I run a [type of business] in [place] and my website is [address]. I'd like more people nearby to find me on Google. The services I most want to be found for are [list them]. What would you do each month, and what would it cost?",
+    faqs: [
+      ["Can you get me to number one?", "Nobody can honestly promise that. I can promise steady work on the things that matter, and a report that shows what changed."],
+      ["How long does it take?", "Usually months, not weeks. If you need enquiries sooner, Google Ads can run while this builds up."],
+      ["Can you get ChatGPT to recommend me?", "I can't control what it says, and nobody else can either. I can make sure the information it may find about you is clear, correct and the same everywhere."],
+      ["Who writes the articles?", "You can send them and I'll prepare and publish them. If you need them written, tell me and I'll include that in the price."],
+    ],
+  },
+  {
+    slug: "google-ads",
+    name: "Google Ads",
+    hook: "I need enquiries sooner than Google will send them.",
+    teaser: "Adverts set up, looked after and reported on, with your calls and enquiries counted properly.",
+    title: "Adverts that lead somewhere useful",
+    lead: "I set up your Google Ads, send each advert to the right page and keep an eye on where the money goes. You get a report you can understand.",
+    signsTitle: "This is for you if",
+    signs: [
+      ["You want to be seen now", "Adverts can appear as soon as Google approves them. Climbing the normal results takes much longer."],
+      ["You tried it and the money vanished", "Often the searches were too broad, or every advert led to the homepage. Both can be fixed."],
+      ["You don't know which adverts work", "I track calls, forms and button clicks, so you can compare what you spent with what came in."],
+    ],
+    getTitle: "What I look after",
+    get: ["A plan you approve before anything is spent", "Your account, campaigns and adverts set up", "Each advert sent to a page that matches it", "Calls, forms and button clicks tracked and tested", "Unrelated searches blocked", "Regular reports in plain English"],
+    price: "Ask for a price",
+    priceNote: "You pay Google directly for the adverts, and pay me a separate monthly fee to look after them. Tell me your area and a rough budget, and I'll quote for the work.",
+    review: "bowser",
+    message: "Hi Jehan. I run a [type of business] in [place] and my website is [address]. I'd like to try Google Ads for [service]. I could spend about [amount] a month on adverts. I [have or haven't] used Google Ads before. What would you suggest, and what would you charge to look after it?",
+    faqs: [
+      ["How much should I spend?", "It depends on your area and what a customer is worth to you. We agree a daily limit before starting, and you can change or pause it."],
+      ["Can you guarantee customers?", "No, and be careful with anyone who does. I can make sure the adverts, pages and tracking are set up properly, then improve them using real numbers."],
+      ["Who owns the account?", "You do. It's in your name with your card, and I'm given access to manage it."],
+      ["Do I need a new website first?", "Not always. Sometimes one good page for the advert is enough. I'll tell you after looking at what you have."],
+    ],
+  },
+  {
+    slug: "booking-and-follow-up",
+    name: "Booking and follow-up",
+    hook: "I lose customers because I can't reply fast enough.",
+    teaser: "Online booking, reminders and automatic replies, so nobody is left waiting while you work.",
+    title: "Stop losing people while you're busy",
+    lead: "Someone fills in your form at nine at night. By the time you reply, they've booked someone else. I set up your website to answer, book and follow up by itself.",
+    project: "blissthaispa",
+    signsTitle: "What it can do for you",
+    signs: [
+      ["Answer straight away", "Every enquiry gets a message back in moments, in your words, even when you're on a job."],
+      ["Let people book themselves", "They choose a time that's free in your calendar. Reminders go out before the appointment."],
+      ["Follow up when you forget", "If someone goes quiet, they get a friendly message a few days later. You see everyone in one list."],
+      ["Reply to common questions", "A chat assistant that answers from your own information and passes the rest to you."],
+    ],
+    getTitle: "What gets set up",
+    get: ["A page or funnel that collects enquiries", "Your calendar and booking link", "Automatic replies and reminders", "One list showing where each customer is up to", "A full test with a pretend customer"],
+    price: "From $250",
+    priceNote: "For one page with a form and an automatic reply. Connecting a booking tool doesn't usually add to the price of a new website. Automatic reminders and follow-up messages usually take it to $450 or more. Tools such as GoHighLevel charge their own monthly fee, and I'll tell you what it is first.",
+    review: "clay",
+    message: "Hi Jehan. I run a [type of business] and I'm losing people because I can't reply fast enough. My website is [address]. Can you set up booking and automatic replies? What would it cost?",
+    faqs: [
+      ["What is GoHighLevel?", "It's one tool that holds your pages, calendar, customer list and automatic messages. It suits some businesses very well. If you only need a booking link, I'll tell you to use something simpler."],
+      ["I already use a booking app. Can I keep it?", "Usually, yes. Tell me which one, and I'll check how it can connect to your website."],
+      ["Will it sound like a robot?", "Not if we write it properly. You approve every message before it's switched on."],
     ],
   },
   {
@@ -289,6 +341,15 @@ export const care = {
   review: "jenn",
   message: "Hi Jehan. My website is [address] and it runs on [WordPress, if you know]. I'd like someone to look after the updates, backups and small changes. Which plan would suit me?",
 };
+
+/** Every service with its address, sorted by what the client is after. Used by the menu, the footer and the services page. */
+export const needs = [...services.map((s) => ({ href: `/services/${s.slug}`, ...s })), { href: "/care-plans", ...care }];
+const pick = (...slugs: string[]) => slugs.map((slug) => needs.find((n) => n.slug === slug)!);
+export const serviceGroups = [
+  { id: "get-a-website", name: "Get a website", lead: "Your first one, a better one, or one good page.", items: pick("new-website", "redesign", "landing-page", "online-store", "wix-and-squarespace", "web-app") },
+  { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "booking-and-follow-up") },
+  { id: "keep-it-working", name: "Keep it working", lead: "Something broke, needs moving, or needs looking after.", items: pick("repair", "moves-and-email", "care") },
+];
 export const hello = "Hi Jehan. I run a [type of business] in [place]. My website is [address, or I don't have one yet]. What's bothering me is [one sentence]. What would you suggest?";
 
 // Small jobs that go with a website. Prices come from past orders and quotes.
@@ -303,6 +364,10 @@ export const extras: [string, string, string?][] = [
   ["Chat assistant", "Answers common questions from your own information."],
   ["Visitor numbers", "Google Analytics and Search Console, set up in your account."],
   ["Figma to website", "Already have a design? I build it to match."],
+  ["Free guide download", "People leave their email and get your guide or e-book straight away."],
+  ["Flyers and business cards", "Designed to match your website, ready to print or share."],
+  ["Social media profiles", "Facebook and Instagram pages set up to match your business. I don't run them day to day."],
+  ["Advice call", "Time to talk through your website or your plans on a call.", "From $80"],
   ["How-to video", "A recording that shows you how to edit your own site.", "$50"],
 ];
 
@@ -456,7 +521,7 @@ export const steps: { name: string; title: string; body: string; you: string }[]
 
 export const faqs: [string, string][] = [
   ["Can I change things myself afterwards?", "Yes. You get full access, and I build most sites with Elementor, which lets you click on words, prices and photos to change them. The website is yours."],
-  ["Will people find me on Google?", "Every site includes the basics: clear page titles, sensible structure and pages that load properly on phones. Ongoing SEO is a separate job, and nobody can honestly promise a ranking."],
+  ["Will people find me on Google?", "Every site includes the basics: clear page titles, sensible structure and pages that load properly on phones. If you want ongoing help being found, I offer that monthly. Nobody can honestly promise a ranking."],
   ["What will I pay each year to run it?", "Your domain and hosting, paid directly to those companies. As a guide, a domain is about $10 a year and hosting about $10 a month. If a paid tool is needed, I'll tell you before we start."],
   ["I don't have my words or photos ready. Is that a problem?", "No. We can start from your current website or a few notes. I'll pick your best photos and use good stock images where there are gaps."],
   ["Can we talk first?", "Yes. Message me on Fiverr with a little about your business, and we can arrange a video call there if it helps."],

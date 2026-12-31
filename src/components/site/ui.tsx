@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { audiences, care, extras, FIVERR, hello, reviews, services } from "@/lib/content";
+import { audiences, extras, FIVERR, hello, reviews, serviceGroups } from "@/lib/content";
 import type { Project } from "@/lib/projects";
 import Nav from "./Nav";
 import Lit from "./Lit";
@@ -33,14 +33,19 @@ export function Page({ children, title = "Tell me about your business.", body = 
               <p className="nav-name">Jehan Zaib</p>
               <p className="soft measure">Websites designed, built and looked after for small businesses. Fiverr Pro and Top Rated.</p>
             </div>
-            <ul>
-              {services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>)}
-              <li><Link href="/care-plans">Care plans</Link></li>
-            </ul>
-            <ul>
+            {serviceGroups.map((g) => (
+              <div key={g.id}>
+                <p className="foot-title">{g.name}</p>
+                <ul>{g.items.map((s) => <li key={s.href}><Link href={s.href}>{s.name}</Link></li>)}</ul>
+              </div>
+            ))}
+            <div>
+              <p className="foot-title">Your kind of business</p>
+              <ul>
               {audiences.map((a) => <li key={a.slug}><Link href={`/for/${a.slug}`}>{a.name}</Link></li>)}
-            </ul>
-            <ul>
+              </ul>
+            </div>
+            <ul className="foot-pages">
               <li><Link href="/work">Work</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/how-it-works">How it works</Link></li>
@@ -147,23 +152,36 @@ export function Ticks({ items }: { items: string[] }) {
   return <ul className="ticks">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 }
 
+/** Services sorted by what the client is after, with buttons that stay in reach to jump between them. */
 export function Doors() {
   return (
-    <div className="doors">
-      {[...services, care].map((s) => (
-        <div key={s.name} className="door">
-          <Link href={s === care ? "/care-plans" : `/services/${s.slug}`} className="door-hook cover">{s.hook}</Link>
-          <div>
-            <strong className="t1">{s.name}</strong>
-            <span className="soft door-body">{s.teaser}</span>
+    <>
+      <nav className="jump" aria-label="Services on this page">
+        {serviceGroups.map((g) => <a key={g.id} href={`#${g.id}`} className="chip">{g.name}</a>)}
+        <a href="#your-business" className="chip">Your kind of business</a>
+      </nav>
+      {serviceGroups.map((g) => (
+        <section key={g.id} id={g.id} className="door-group">
+          <h2 className="d2">{g.name}</h2>
+          <p className="t1 soft">{g.lead}</p>
+          <div className="doors">
+            {g.items.map((s) => (
+              <div key={s.href} className="door">
+                <Link href={s.href} className="door-hook cover">{s.name}</Link>
+                <div>
+                  <strong className="t1">&ldquo;{s.hook}&rdquo;</strong>
+                  <span className="soft door-body">{s.teaser}</span>
+                </div>
+                <div className="door-end">
+                  <span className="door-price">{s.price}</span>
+                  <CopyMessage message={s.message} about={s.name} />
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="door-end">
-            <span className="door-price">{s.price}</span>
-            <CopyMessage message={s.message} about={s.name} />
-          </div>
-        </div>
+        </section>
       ))}
-    </div>
+    </>
   );
 }
 

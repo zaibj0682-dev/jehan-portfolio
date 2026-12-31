@@ -5,7 +5,7 @@ import { meta } from "@/lib/meta";
 
 export const metadata = meta("/pricing", "Website prices", "One page from $250, business websites from $500, stores from $650, fixes from $50 and care from $100 a month. What changes the price and what it costs to run.");
 
-const other = services.filter((s) => ["online-store", "booking-and-follow-up", "web-app", "repair", "moves-and-email"].includes(s.slug));
+const other = services.filter((s) => ["online-store", "google-visibility", "google-ads", "booking-and-follow-up", "web-app", "repair", "moves-and-email"].includes(s.slug));
 const running: [string, string, string][] = [
   ["Your web address", "About $10 a year", "Paid to the company you register it with. It stays in your name."],
   ["Hosting", "About $10 a month", "Paid to the hosting company. This keeps your site online."],
