@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/answers",
     ...answers.map((a) => `/answers/${a.slug}`),
     "/work",
+    "/case-study",
     "/reviews",
     "/about",
   ];

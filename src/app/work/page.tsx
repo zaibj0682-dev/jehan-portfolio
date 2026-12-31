@@ -15,6 +15,7 @@ export default function Work() {
         </div>
       </section>
       <Onward to={[
+        ["/case-study", "One client's story", "From a first website to a growth plan, one step at a time."],
         ["/pricing", "What one costs", "Prices for building it and for running it."],
         ["/#guide", "Help me choose", "Start with what's bothering you."],
       ]} />
