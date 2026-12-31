@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Opening, Onward, Page } from "@/components/site/ui";
-import { Road, RoadMaths, RoadStart, RoadStarter, RoadWays } from "@/components/site/Road";
+import { Road, RoadAgents, RoadMaths, RoadNumbers, RoadStart, RoadStarter, RoadWays } from "@/components/site/Road";
 import { meta } from "@/lib/meta";
 import { hiring, times } from "@/lib/roadmap";
 
@@ -18,6 +19,25 @@ export default function Roadmap() {
           <RoadWays />
         </div>
       </section>
+      <section className="band" id="numbers">
+        <div className="wrap">
+          <h2 className="d2">Three numbers tell you<br />what to fix next.</h2>
+          <p className="t1 measure road-under">Analytics can show you two hundred things. Start with these. Put in your own numbers for last month, or a guess.</p>
+          <RoadNumbers />
+          <p className="small soft measure road-under">These cut-offs are rough guides, not rules. Don&apos;t have the numbers yet? I set up Google Analytics and Search Console in your own account.</p>
+        </div>
+      </section>
+      <section className="band on-night" id="agents">
+        <div className="wrap">
+          <h2 className="d2">When you can&apos;t answer,<br />an agent can.</h2>
+          <p className="t1 soft measure road-under">An AI agent is an assistant with one job. It isn&apos;t where you start. It helps once people are already contacting you and you&apos;re missing some of them.</p>
+          <RoadAgents />
+          <div className="agents-rule">
+            <p className="t1"><strong>Three rules before you switch one on.</strong> It says it&apos;s an AI. It never invents a price or a promise. It always offers a person.</p>
+            <Link href="/services/ai-agents" className="btn">How I set one up</Link>
+          </div>
+        </div>
+      </section>
       <section className="band" id="maths">
         <div className="wrap">
           <h2 className="d2">What a million is made of</h2>
@@ -26,7 +46,7 @@ export default function Roadmap() {
           <p className="small soft measure road-under">This is a map, not a promise. The stages are rough markers, every business is different, and plenty of good ones are happy long before a million. For tax and legal questions, ask a local accountant or lawyer.</p>
         </div>
       </section>
-      <section className="band on-night" id="hiring">
+      <section className="band on-panel" id="hiring">
         <div className="wrap">
           <h2 className="d2">Before you pay anyone.<br />Me included.</h2>
           <p className="t1 soft measure road-under">Six questions to ask a freelancer or an agency, and how to read the answer.</p>

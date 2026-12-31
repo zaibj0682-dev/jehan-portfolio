@@ -287,6 +287,33 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "ai-agents",
+    name: "AI agents",
+    hook: "I answer the same questions all day, and miss the calls that matter.",
+    teaser: "An AI assistant that answers, books or follows up for you, using your own information, and hands over to you when it should.",
+    title: "An extra pair of hands that knows when to call you",
+    lead: "An AI agent is an assistant with one job. It answers a question, books a visit or chases a quote, using what you've taught it. You decide what it may say, and when it has to stop and ask you.",
+    signsTitle: "You might be ready for one if",
+    signs: [
+      ["You answer the same ten things every day", "Prices, areas, opening hours, delivery. If you can write the answers down, an agent can give them."],
+      ["People contact you when you're closed", "Evenings and weekends are when many customers have time to look. An agent can answer then."],
+      ["Good leads go quiet", "You sent the quote and got busy. An agent remembers to ask."],
+    ],
+    getTitle: "What gets set up",
+    get: ["One job, chosen with you, and nothing more to begin with", "Answers written from your own information", "Clear rules for what it must never say or promise", "A handover to you by email, text or WhatsApp", "A test with awkward questions before anyone sees it", "A look through its real conversations after launch, to correct it"],
+    price: "Ask for a price",
+    priceNote: "It depends on the job and what it has to connect to. Most agent tools also charge their own monthly fee, and I'll tell you what that is before you decide. If a simple form or booking link would do the job, I'll say so.",
+    review: "unit",
+    message: "Hi Jehan. I run a [type of business] in [place] and my website is [address, or none yet]. I'd like an AI agent to help with [questions, bookings, calls, follow-up]. People usually contact me by [phone, form, WhatsApp]. Is it worth it for me, and what would it cost?",
+    faqs: [
+      ["Will it make things up?", "It can, if it's left to guess. So it answers from your information, says when it doesn't know and passes the question to you. We test that before it goes live, and check its conversations afterwards."],
+      ["Should I tell people it's AI?", "Yes. It's honest, some places require it, and people are more patient when they know. It introduces itself as an assistant and offers a person."],
+      ["Can it answer the phone?", "Yes, with a phone agent service. It suits simple calls such as bookings and opening hours. I'd start with website messages, because they're easier to check and correct."],
+      ["Is a chatbot the same thing?", "A simple chatbot follows a script. An agent can understand a question asked in a different way, and do something about it, such as book a time. Sometimes the script is all you need."],
+      ["Does my business need one now?", "If you get a handful of messages a week, probably not. Answer them yourself and learn from them. It starts to make sense when you're missing people."],
+    ],
+  },
+  {
     slug: "repair",
     name: "Website repairs",
     hook: "My website is broken and I don't know why.",
@@ -356,7 +383,7 @@ export const needs = [...services.map((s) => ({ href: `/services/${s.slug}`, ...
 const pick = (...slugs: string[]) => slugs.map((slug) => needs.find((n) => n.slug === slug)!);
 export const serviceGroups = [
   { id: "get-a-website", name: "Get a website", lead: "Your first one, a better one, or one good page.", items: pick("new-website", "redesign", "landing-page", "online-store", "wix-and-squarespace", "web-app") },
-  { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "booking-and-follow-up") },
+  { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "booking-and-follow-up", "ai-agents") },
   { id: "keep-it-working", name: "Keep it working", lead: "Something broke, needs moving, or needs looking after.", items: pick("repair", "moves-and-email", "care") },
 ];
 export const hello = "Hi Jehan. I run a [type of business] in [place]. My website: [address, or none yet]. What's bothering me is [one sentence]. What would you suggest?";

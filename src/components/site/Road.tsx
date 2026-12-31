@@ -3,7 +3,7 @@ import Link from "next/link";
 import { animate, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { needs } from "@/lib/content";
-import { kinds, stages, ways, type KindId } from "@/lib/roadmap";
+import { agents, kinds, scenes, stages, ways, type KindId } from "@/lib/roadmap";
 import Starter from "./Starter";
 
 /* What the reader has chosen, kept in their own browser and shared by every part of the page. */
@@ -150,6 +150,12 @@ export function Road() {
                 ))}
               </fieldset>
               <p className="road-trap"><strong>The usual mistake.</strong> {g.trap}</p>
+              <div className="road-add">
+                <h3 className="t2">Worth adding now</h3>
+                <dl>{g.add.map(([name, why]) => <div key={name}><dt>{name}</dt><dd className="soft">{why}</dd></div>)}</dl>
+                {g.id === "team" && <a href="#agents" className="link">See what an agent does</a>}
+                {(g.id === "open" || g.id === "found") && <a href="#numbers" className="link">See which numbers matter</a>}
+              </div>
               <div className="road-help">
                 <p className="small soft">When you&apos;d rather have help</p>
                 {g.help.map(([slug, why]) => {
@@ -198,6 +204,95 @@ export function RoadWays() {
           );
         })}
       </ol>
+    </>
+  );
+}
+
+/** Three numbers any owner can find, and which of them to work on. */
+export function RoadNumbers() {
+  const s = useRoad();
+  const k = kinds.find((x) => x.id === s.kind)!;
+  const [n, setN] = useState({ visits: 400, asks: 12, won: 4 });
+  const ask = n.visits ? n.asks / n.visits : 0;
+  const win = n.asks ? n.won / n.asks : 0;
+  const pct = (x: number) => `${x > 0 && x < 0.1 ? (x * 100).toFixed(1).replace(/\.0$/, "") : Math.round(x * 100)}%`;
+  const shop = k.id === "shop";
+  const wrong = n.asks > n.visits || n.won > n.asks;
+  const [what, why, href, link] = wrong
+    ? ["Check the numbers", "Each one should be smaller than the one before it.", "", ""]
+    : n.visits < 100
+      ? ["Bring more people first", "With so few visitors, one busy day changes everything. Work on being found, then look again.", "#ways", "Ways to be found"]
+      : ask < 0.02
+        ? ["Fix the website first", shop ? "People come and don't start buying. Look at your photos, prices and delivery costs before you pay for more visitors." : "People come and don't get in touch. Make the offer, the proof and the next step clearer before you pay for more visitors.", "/services/redesign", "How I'd improve it"]
+        : win < (shop ? 0.5 : 0.3)
+          ? ["Stop losing the ones you have", shop ? "People fill a basket and leave. Look at delivery costs, checkout and a friendly reminder." : "People ask, and don't become customers. Reply sooner, follow up, and check that you're attracting the right ones.", "/services/booking-and-follow-up", "Booking and follow-up"]
+          : ["Now bring more people", "Your website and your replies are doing their job. This is the time to put money into being found.", "#ways", "Ways to be found"];
+  const field = (id: keyof typeof n, label: string, where: string) => (
+    <label key={id}>
+      <span className="t2">{label}</span>
+      <input type="text" inputMode="numeric" value={n[id]} onChange={(e) => setN({ ...n, [id]: Math.min(9_999_999, +e.target.value.replace(/\D/g, "")) })} />
+      <span className="small soft">{where}</span>
+    </label>
+  );
+  return (
+    <div className="nums">
+      <div className="nums-in">
+        {field("visits", "Visitors last month", "In Google Analytics, under Users")}
+        <p className="nums-step" aria-hidden="true"><strong>{pct(ask)}</strong> {shop ? "filled a basket" : "got in touch"}</p>
+        {field("asks", shop ? "Baskets filled" : "Calls, forms and messages", shop ? "In your shop's reports" : "In your inbox and phone, or from tracking")}
+        <p className="nums-step" aria-hidden="true"><strong>{pct(win)}</strong> {shop ? "paid" : "became customers"}</p>
+        {field("won", "New customers", shop ? "Paid orders" : "In your bookings or invoices")}
+      </div>
+      <div className="nums-out" role="status">
+        <p className="small">Work on this first</p>
+        <p className="d2">{what}</p>
+        <p className="t1">{why}</p>
+        {href && <Link href={href} className="link">{link}</Link>}
+        {!wrong && n.won > 0 && <p className="nums-worth">At ${num(Math.max(1, s.sale))} for one {k.one}, {num(n.won)} new {n.won === 1 ? "customer is" : "customers are"} worth about <strong>${num(n.won * Math.max(1, s.sale))}</strong> the first time they buy. One more a month adds ${num(Math.max(1, s.sale) * 12)} a year.</p>}
+      </div>
+    </div>
+  );
+}
+
+/** The same evening with and without an agent, then the kinds of agent and when each makes sense. */
+export function RoadAgents() {
+  const s = useRoad();
+  const k = kinds.find((x) => x.id === s.kind)!;
+  const [helped, setHelped] = useState(true);
+  const scene = scenes[k.id];
+  return (
+    <>
+      <div className="scene">
+        <div className="scene-side">
+          <p className="soft">{k.short}</p>
+          <p className="d3">It&apos;s {scene.time}.</p>
+          <div className="scene-pick" role="group" aria-label="Show the evening">
+            <button type="button" aria-pressed={!helped} onClick={() => setHelped(false)}>On your own</button>
+            <button type="button" aria-pressed={helped} onClick={() => setHelped(true)}>With an agent</button>
+          </div>
+          <p className="small soft">An example, not a real customer. It changes with the business you chose at the top.</p>
+        </div>
+        <div className="scene-talk" key={`${k.id}${helped}`} aria-live="polite">
+          {helped ? (
+            <>
+              {scene.talk.map(([who, text], i) => (
+                <p key={text} data-who={who} style={{ ["--i" as string]: i }}><span className="sr-only">{who === "them" ? "Customer: " : "Agent: "}</span>{text}</p>
+              ))}
+              <p className="scene-end" style={{ ["--i" as string]: scene.talk.length }}>{scene.end}</p>
+            </>
+          ) : scene.alone.map((text, i) => <p key={text} className="scene-line" style={{ ["--i" as string]: i }}>{text}</p>)}
+        </div>
+      </div>
+      <ul className="agents">
+        {agents.map((a) => (
+          <li key={a.name}>
+            <h3 className="d3">{a.name}</h3>
+            <p>{a.does}</p>
+            <p className="soft"><strong>Hands to you:</strong> {a.hand}</p>
+            <a href={`#${a.stage}`} className="small">Makes sense from &ldquo;{stages.find((g) => g.id === a.stage)!.name}&rdquo;</a>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

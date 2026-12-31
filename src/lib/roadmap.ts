@@ -106,6 +106,7 @@ export type Stage = {
   body: string;
   checks: string[];
   trap: string;
+  add: [name: string, why: string][]; // small things worth adding at this stage
   help: [slug: string, why: string][];
 };
 
@@ -122,6 +123,10 @@ export const stages: Stage[] = [
       "Sort out the paperwork: registration, tax number, a separate bank account",
     ],
     trap: "Redesigning it again before a single customer has seen it.",
+    add: [
+      ["Visitor numbers", "Google Analytics and Search Console, free from Google. Start now, because they can't count the past."],
+      ["Privacy page and cookie notice", "Needed in many places once you count visitors or collect names."],
+    ],
     help: [["moves-and-email", "Your own email address, set up on your phone and computer"]],
   },
   {
@@ -136,6 +141,10 @@ export const stages: Stage[] = [
       "Write down how each customer found you",
     ],
     trap: "Adverts, five social accounts and a new logo, all in the same month.",
+    add: [
+      ["Google reviews on your website", "So people see them without leaving the page."],
+      ["A WhatsApp or call button", "For people who'd rather talk than fill in a form."],
+    ],
     help: [["google-visibility", "Your Google profile set up properly. Once is $80"], ["landing-page", "One page for one offer, if that's all you need to test"]],
   },
   {
@@ -145,11 +154,16 @@ export const stages: Stage[] = [
     checks: [
       "Choose one or two ways to be found, and stay with them for three months",
       "Give each main thing you sell its own page",
-      "Turn on visitor numbers, so you know what's working",
+      "Look at your visitor numbers once a month, and write down what you see",
       "Answer your customers' most common questions on your website",
       "Set a monthly amount you can afford while you're still learning",
     ],
     trap: "Changing the plan every two weeks because nothing has happened yet.",
+    add: [
+      ["Call and form tracking", "Shows which page or advert each enquiry came from."],
+      ["Newsletter sign-up", "Keeps the people who aren't ready yet. Connected to Mailchimp or the tool you use."],
+      ["Advert tracking", "The Google or Facebook tag that tells you which adverts led to a customer."],
+    ],
     help: [["google-visibility", "Steady monthly work that builds up over time"], ["google-ads", "Quicker to start, and it stops when you stop paying"]],
   },
   {
@@ -164,6 +178,11 @@ export const stages: Stage[] = [
       "Send past customers something useful a few times a year",
     ],
     trap: "Buying a big system with forty features to fix one missed phone call.",
+    add: [
+      ["A customer list (CRM)", "Everyone in one place, with what was said and what happens next."],
+      ["A quote form that does the sums", "People answer a few questions and get a rough price straight away."],
+      ["A chat assistant", "Answers the ten questions you're tired of answering. It's the simplest kind of AI agent."],
+    ],
     help: [["booking-and-follow-up", "Replies, booking and reminders that work while you do"]],
   },
   {
@@ -178,7 +197,12 @@ export const stages: Stage[] = [
       "Look at the same five numbers every month",
     ],
     trap: "Hiring someone before you can explain what the job is.",
-    help: [["care", "Updates, backups and small changes done for you"], ["web-app", "A portal or dashboard, when a spreadsheet can't cope"]],
+    add: [
+      ["An AI agent for one repeated job", "Answering calls, booking or chasing quotes. Start with one."],
+      ["A monthly report", "The same few numbers on one page, so you don't have to go looking."],
+      ["A client portal", "People find their own files, invoices and progress."],
+    ],
+    help: [["ai-agents", "One repeated job, handed to an AI agent you stay in charge of"], ["care", "Updates, backups and small changes done for you"], ["web-app", "A portal or dashboard, when a spreadsheet can't cope"]],
   },
   {
     id: "million", sales: 1_000_000, name: "Repeat what works",
@@ -192,6 +216,11 @@ export const stages: Stage[] = [
       "Add one new place, service or team at a time",
     ],
     trap: "Adding something new because the thing that works has become boring.",
+    add: [
+      ["One dashboard", "Sales, enquiries and adverts together, for you and your team."],
+      ["Agents that work together", "One answers, one books and one follows up, with a person checking."],
+      ["A second language", "Often the quickest way to a new group of customers in the same town."],
+    ],
     help: [["redesign", "When the business has outgrown the website it started with"], ["google-ads", "More of what already works, in the next town"]],
   },
 ];
@@ -221,5 +250,93 @@ export const times: [job: string, time: string][] = [
   ["Google Ads", "Days to start. Give it weeks of real numbers before you judge it."],
   ["Google search", "Usually months, and it builds on itself. Be careful with anyone who says next week."],
   ["Booking and follow-up", "The tool is the quick part. Deciding what each message should say takes longer."],
+  ["An AI agent", "A simple one is quick to set up. Then someone has to read its conversations for a few weeks and correct it."],
   ["A web app", "Weeks or months, built in stages. Start with the few screens that prove the idea."],
+];
+
+/** One evening, seen twice: once with nobody to answer, once with an agent. */
+export type Scene = { time: string; talk: [who: "them" | "agent", text: string][]; end: string; alone: string[] };
+export const scenes: Record<KindId, Scene> = {
+  trades: {
+    time: "9:40 on a Tuesday night",
+    talk: [
+      ["them", "Hi, there's water coming through my kitchen ceiling. Do you cover Round Rock?"],
+      ["agent", "Hi, I'm the AI assistant here. Yes, we cover Round Rock. Is the water still running, and can you turn it off at the main?"],
+      ["them", "I've turned it off. Can someone come tomorrow?"],
+      ["agent", "Good. I have 8:00 or 11:30 tomorrow. I've marked it urgent, so the owner sees it tonight."],
+      ["them", "8 please"],
+    ],
+    end: "You wake up to a booked job, an address and a photo of the ceiling.",
+    alone: ["9:40 pm. The message arrives. You're asleep on the sofa.", "9:52 pm. They message the next name on Google.", "7:15 am. You reply. \"Sorry, already sorted.\""],
+  },
+  wellness: {
+    time: "10:15 on a Sunday night",
+    talk: [
+      ["them", "Do you do massages for pregnancy? I'm 24 weeks"],
+      ["agent", "Hi, I'm the AI assistant here. Yes, we offer one. It lasts 60 minutes. Has your doctor said massage is fine for you?"],
+      ["them", "Yes she said it's ok"],
+      ["agent", "Lovely. Our therapist has Thursday at 2:00 or Saturday at 10:00. I'll leave her a note, and she'll check everything with you first."],
+      ["them", "Saturday!"],
+    ],
+    end: "Saturday is filled, and the therapist already knows what to ask.",
+    alone: ["10:15 pm. The question arrives after closing.", "10:20 pm. They find somewhere with a Book now button.", "Monday, 11 am. You reply between clients. No answer."],
+  },
+  advice: {
+    time: "6:50 on a Friday evening",
+    talk: [
+      ["them", "I just got a letter from the IRS and I don't understand it. Can you help?"],
+      ["agent", "Hi, I'm the AI assistant here. I can't give tax advice, but I can get you to someone who can. Is there a date on the letter to reply by?"],
+      ["them", "It says January 28"],
+      ["agent", "Thank you. That gives us time. I can book a 20 minute call on Monday at 9:30. Please keep the letter handy, and don't send it here."],
+      ["them", "Ok Monday works"],
+    ],
+    end: "On Monday you open your diary and find a calm client with a deadline you know about.",
+    alone: ["6:50 pm. The email arrives. The office is closed.", "Saturday. They worry, and ask a friend for a name.", "Monday, 10 am. You reply. They've signed with the friend's accountant."],
+  },
+  coach: {
+    time: "11:05 on a Wednesday night",
+    talk: [
+      ["them", "Is the programme ok if I work full time? I'm nervous about falling behind"],
+      ["agent", "Hi, I'm the AI assistant here. Most of it is recorded, and the live call is one hour on Tuesdays. People often do it around a job."],
+      ["them", "What if I miss a call?"],
+      ["agent", "It's recorded the same day. If you'd like to talk it through first, there's a free 15 minutes on Friday at 12:30. No pressure either way."],
+      ["them", "Yes book me in"],
+    ],
+    end: "Someone who was about to close the page is in your diary, with their worry written next to their name.",
+    alone: ["11:05 pm. They look for the answer on your page and don't find it.", "11:07 pm. They close the tab and mean to come back.", "They don't. You never knew they were there."],
+  },
+  property: {
+    time: "8:30 on a Saturday night",
+    talk: [
+      ["them", "Is the two bed still available? Do you allow a dog"],
+      ["agent", "Hi, I'm the AI assistant here. Yes, it's available from February 1, and one dog is fine with a deposit. Would you like to see it?"],
+      ["them", "Yes, tomorrow if possible"],
+      ["agent", "There's a space at 1:00 or 3:30. Which one? I'll send you the address and where to park."],
+      ["them", "3:30"],
+    ],
+    end: "Sunday's viewing is booked, and you haven't answered \"is it still available\" yet again.",
+    alone: ["8:30 pm. They message five listings at once.", "8:34 pm. Two others answer.", "Sunday, noon. You reply. They're already at a viewing."],
+  },
+  shop: {
+    time: "1:10 on a Friday morning",
+    talk: [
+      ["them", "will this arrive before the 20th? it's a birthday present"],
+      ["agent", "Hi, I'm the AI assistant here. Orders placed today usually arrive by the 18th with standard delivery. Express is safer, and it's $9."],
+      ["them", "and if it doesn't fit"],
+      ["agent", "You have 30 days to swap it, and the first swap is free. Would you like me to add a gift note?"],
+      ["them", "yes please!"],
+    ],
+    end: "The order is paid for before you wake up, with a gift note attached.",
+    alone: ["1:10 am. They look for the delivery date.", "1:12 am. They can't find it, and leave a full basket.", "Friday, 9 am. You see an abandoned basket and don't know why."],
+  },
+};
+
+/** The kinds of agent worth paying for, in the order most small businesses need them. */
+export const agents: { name: string; does: string; hand: string; stage: string }[] = [
+  { name: "The front desk", does: "Answers common questions on your website or WhatsApp, day and night, from information you've approved.", hand: "Anything it hasn't been taught, and anyone who sounds upset.", stage: "keep" },
+  { name: "The booker", does: "Finds a free time in your calendar, books it and sends the reminder.", hand: "Unusual requests, and anything that needs your judgement.", stage: "keep" },
+  { name: "The follow-up", does: "Notices when a quote or a basket has gone quiet and sends a friendly note, for you to approve at first.", hand: "The moment they reply with a real question.", stage: "keep" },
+  { name: "The receptionist", does: "Answers the phone when you can't, takes the details and tells you what matters.", hand: "Emergencies, and anyone who asks for a person.", stage: "team" },
+  { name: "The office helper", does: "Reads incoming emails and forms, sorts them, fills in your customer list and drafts a reply.", hand: "Sending. It drafts, you press send, until you trust it.", stage: "team" },
+  { name: "The reporter", does: "Collects your visitors, enquiries and sales, and tells you in plain words what changed.", hand: "Every decision. It points at things. You choose.", stage: "million" },
 ];
