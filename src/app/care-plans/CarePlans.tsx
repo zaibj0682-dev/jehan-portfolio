@@ -26,6 +26,7 @@ const plans = [
       "Sitemap submission and indexing requests",
       "Weekly report: clicks, impressions, average position",
       "Tracking for your top 5 search keywords",
+      "Help being found in Google search and AI answers, with SEO, AEO and GEO built into your website",
     ],
   },
 ];
