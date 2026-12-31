@@ -214,7 +214,7 @@ export const services: Service[] = [
   {
     slug: "google-visibility",
     name: "Get found on Google",
-    hook: "People nearby search, and find someone else.",
+    hook: "My website is live, and nobody can find it.",
     teaser: "Monthly work on your website, your Google Business Profile and your articles, so local customers can find you.",
     title: "Be there when people nearby are looking",
     lead: "A good website still needs to be found. Each month I work on the pages, profile and articles that help Google understand what you do and where you do it.",
@@ -240,7 +240,7 @@ export const services: Service[] = [
   {
     slug: "google-ads",
     name: "Google Ads",
-    hook: "I need enquiries sooner than Google will send them.",
+    hook: "I can't wait months for my first customers.",
     teaser: "Adverts set up, looked after and reported on, with your calls and enquiries counted properly.",
     title: "Adverts that lead somewhere useful",
     lead: "I set up your Google Ads, send each advert to the right page and keep an eye on where the money goes. You get a report you can understand.",
@@ -320,20 +320,20 @@ export const services: Service[] = [
   {
     slug: "email-and-leads",
     name: "Email and lead campaigns",
-    hook: "My old customers have forgotten me, and I don't know who to contact next.",
-    teaser: "Regular emails to people who already know you, or a checked list of businesses to introduce yourself to.",
+    hook: "People show interest, then I never hear from them again.",
+    teaser: "Regular emails to people who showed interest, or a checked list of businesses to introduce yourself to.",
     title: "The next customer may already be on a list",
-    lead: "Some of the easiest sales come from people who've bought before. If you sell to other businesses, there are more out there who've never heard of you. I set up the list, write the emails and send them.",
+    lead: "Most people aren't ready the first time they see you. A short, useful email keeps you in mind until they are. If you sell to other businesses, I can also help you introduce yourself to new ones. I set up the list, write the emails and send them.",
     signsTitle: "Three ways to use it",
     signs: [
-      ["Bring past customers back", "A useful email once or twice a month. News, a reminder, an offer. They already trust you, so it doesn't take much."],
+      ["Stay in mind", "A useful email once or twice a month to customers and people who asked but didn't buy. Ten names is enough to start."],
       ["Introduce yourself to new businesses", "I build a list of businesses that fit what you sell, by type, place and size. Then short, personal emails go out a few at a time."],
       ["Let the follow-up send itself", "A welcome when someone joins, a reminder when a quote goes quiet, a thank you after a job."],
     ],
     getTitle: "What gets set up",
     get: ["Your list cleaned, or a new one built and checked", "Your domain set up so emails are less likely to land in spam", "Emails written in your voice, which you approve first", "Sending and follow-ups handled for you", "An easy way for anyone to say no", "A report on who opened, replied or booked"],
     price: "From $100 a month",
-    priceNote: "That's for emails to your own customers. A lead list and campaign for reaching new businesses is about $250 to set up, then from $200 a month. Sending tools may charge a fee of their own, and I'll tell you first.",
+    priceNote: "That's for emails to people who already know you. A lead list and campaign for reaching new businesses is about $250 to set up, then from $200 a month. Sending tools may charge a fee of their own, and I'll tell you first.",
     review: "keldan",
     message: "Hi Jehan. I run a [type of business] and my website is [address]. I'd like to email [past customers, new businesses or both]. My list has about [number] people, and my ideal customer is [describe them]. What would you suggest, and what would it cost?",
     sample: { kind: "facts", title: "A first email", rows: [["To", "The manager of a small hotel nearby"], ["Subject", "Your windows before summer"], ["Says", "Who you are, one reason it matters to them, one easy question"], ["Ends with", "Not for you? Tell me and I won't write again."]] },
@@ -348,7 +348,7 @@ export const services: Service[] = [
   {
     slug: "booking-and-follow-up",
     name: "Booking and follow-up",
-    hook: "I lose customers because I can't reply fast enough.",
+    hook: "I'm still booking everyone by message.",
     teaser: "Online booking, reminders and automatic replies, so nobody is left waiting while you work.",
     title: "Stop losing people while you're busy",
     lead: "Someone fills in your form at nine at night. By the time you reply, they've booked someone else. I set up your website to answer, book and follow up by itself.",
@@ -375,7 +375,7 @@ export const services: Service[] = [
   {
     slug: "ai-agents",
     name: "AI agents",
-    hook: "I answer the same questions all day, and miss the calls that matter.",
+    hook: "I do everything myself, and I can't be online all day.",
     teaser: "An AI assistant that answers, books or follows up for you, using your own information, and hands over to you when it should.",
     title: "An extra pair of hands that knows when to call you",
     lead: "An AI agent is an assistant with one job. It answers a question, books a visit or chases a quote, using what you've taught it. You decide what it may say, and when it has to stop and ask you.",
@@ -456,7 +456,7 @@ export const services: Service[] = [
 export const care = {
   slug: "care",
   name: "Monthly care",
-  hook: "I never want to think about updates again.",
+  hook: "I don't want to look after a website as well.",
   teaser: "Updates, backups, checks and small changes, done for you every month.",
   price: "From $100 a month",
   project: undefined as string | undefined,
@@ -666,7 +666,7 @@ export const audiences: Audience[] = [
 ];
 
 export const nextSteps: Step[] = [
-  { name: "Say hello", title: "Tell me what you want more of", body: "More calls, more bookings, or more time. Answer six questions in the planner and send me the result, or write a few lines in your own words.", you: "Your website address and a rough monthly budget." },
+  { name: "Say hello", title: "Tell me what you want more of", body: "First customers, easier bookings, or more time. Answer six questions in the planner and send me the result, or write a few lines in your own words.", you: "Your website address and a rough monthly budget." },
   { name: "Choose", title: "We pick one or two things", body: "Not ten. I tell you what I'd do first, what can wait, what it costs and what you'd pay other companies, such as Google. Your order and payment go through Fiverr.", you: "Say yes, or ask for changes." },
   { name: "Set up", title: "It's all in your name", body: "Your Google profile, advert account, email list and booking calendar belong to you. I get access to do the work.", you: "Access to what you already have. I'll show you how." },
   { name: "Check", title: "You see it first", body: "Adverts, emails, posts and automatic replies come to you before anyone else sees them. If something doesn't sound like you, we change it.", you: "A quick look, and an honest answer." },
@@ -687,9 +687,11 @@ export const steps: Step[] = [
 export const examplesMessage = "Hi Jehan. I run a [type of business] in [place]. Could you send me two or three live websites you've made for businesses like mine, so I can try them on my phone?";
 
 export const nextFaqs: [string, string][] = [
+  ["I've only just started. Is it too early for this?", "Too early for most of it, and I'll say so. In the beginning, a business email, a Google profile and telling people you know do more than adverts. The planner starts there."],
+  ["It's just me. Will this give me more to do?", "It should give you less. I do the work and you approve it. If something needs you every day, I'll tell you before you choose it."],
   ["I already have a website. What should I do first?", "It depends on where people are getting lost. If few people find you, work on that. If they find you and you reply late, fix that first, because it's cheaper. The planner asks six questions and gives you an order."],
   ["Someone else made my website. Can you still help?", "Usually, yes. Send me the address and I'll look at it. I'll tell you if anything needs fixing before you spend money on bringing people to it."],
-  ["I can only spend about $100 a month. Is it worth starting?", "Yes, on one thing. Emails to your past customers or basic monthly care both fit. It isn't enough for adverts, and I'd rather tell you that than take it."],
+  ["I can only spend about $100 a month. Is it worth starting?", "Yes, on one thing. Your own business email, a Google profile or basic monthly care all fit. It isn't enough for adverts, and I'd rather tell you that than take it."],
   ["How soon will I see a difference?", "Adverts can appear within days. Emails work when they're sent. Being found on Google and building a following usually take months."],
   ["Can you guarantee more customers?", "No, and be careful with anyone who does. You'll see what was done, what changed and what I'd do next, in plain English."],
   ["Do I have to pay every month?", "Not for everything. Booking, automatic replies and visitor numbers are set up once. Google, posts, emails and adverts only work if somebody keeps at them."],

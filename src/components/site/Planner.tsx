@@ -6,7 +6,7 @@ import Starter from "./Starter";
 
 const money = (n: number) => (n ? `$${n.toLocaleString("en-US")}` : "Nothing yet");
 const last = questions.length; // the budget is the final question
-type Draft = { kind?: string; goal?: string; channel?: string; contact?: string; have: string[]; budget?: number };
+type Draft = { kind?: string; goal?: string; channel?: string; stage?: string; have: string[]; budget?: number };
 
 /** Six short questions, then a six month plan that changes as the monthly amount changes. Nothing is saved or sent from here. */
 export default function Planner() {
@@ -28,14 +28,16 @@ export default function Planner() {
 
   const go = (next: number) => { moved.current = true; if (next > last) setDone(true); else { setDone(false); setAt(next); } };
   const q = questions[at];
-  const full = a.kind && a.goal && a.channel && a.contact && a.budget !== undefined ? (a as Answers) : null;
+  const full = a.kind && a.goal && a.channel && a.stage && a.budget !== undefined ? (a as Answers) : null;
 
   if (done && full) {
     const plan = makePlan(full);
     const starts = plan.months.filter((m) => m.start.length);
     const end = plan.months[plan.months.length - 1].running;
-    const name = (id: "kind" | "goal" | "channel" | "contact") => questions.find((x) => x.id === id)!.options.find((o) => o.id === full[id])!.name;
-    const edit: [string, string, number][] = [["Business", name("kind"), 0], ["First fix", name("goal"), 1], ["How to be found", name("channel"), 2], ["When people contact you", name("contact"), 3], ["Already have", full.have.length ? questions[4].options.filter((o) => full.have.includes(o.id)).map((o) => o.name).join(", ") : "None of these", 4]];
+    const name = (id: "kind" | "goal" | "channel" | "stage") => questions.find((x) => x.id === id)!.options.find((o) => o.id === full[id])!.name;
+    const at = (id: string) => questions.findIndex((x) => x.id === id);
+    const has = questions[at("have")].options.filter((o) => full.have.includes(o.id)).map((o) => o.name).join(", ");
+    const edit: [string, string, number][] = [["Right now", name("stage"), at("stage")], ["Building", name("kind"), at("kind")], ["First fix", name("goal"), at("goal")], ["How to be found", name("channel"), at("channel")], ["Already have", has || "None of these", at("have")]];
     return (
       <div className="planner" ref={top}>
         <h2 className="d2" data-title tabIndex={-1}>{plan.title}</h2>
@@ -112,7 +114,7 @@ export default function Planner() {
           {q.hint && <p className="t1 soft">{q.hint}</p>}
           <div className="plan-options" role="group" aria-labelledby="plan-q">
             {q.options.map((o) => {
-              const on = q.many ? a.have.includes(o.id) : a[q.id as "kind" | "goal" | "channel" | "contact"] === o.id;
+              const on = q.many ? a.have.includes(o.id) : a[q.id as "kind" | "goal" | "channel" | "stage"] === o.id;
               return <button key={o.id} type="button" aria-pressed={on} data-many={q.many || undefined} onClick={() => pick(o.id)}>{o.name}</button>;
             })}
           </div>

@@ -13,7 +13,7 @@ const next: [string, string][] = [
 export default function PlanPage() {
   return (
     <Page title="Rather just ask?" body="Tell me what's going on in the business. I'll tell you what I'd do first." message="Hi Jehan. My website is [address] and it's finished. The thing I'd most like to fix now is [one sentence]. I could spend about [amount] a month. What would you do first?">
-      <Opening title="Your website is finished. Let's put it to work." lead="Answer six short questions. You'll get a six month plan that fits your business and what you can spend." />
+      <Opening title="Your website is finished. What comes first?" lead="You can't do everything at once, and you don't need to. Answer six short questions and get a six month plan for where you are now and what you can spend." />
       <section className="plan-wrap"><div className="wrap"><Planner /></div></section>
       <section className="band on-panel">
         <div className="wrap split">
@@ -23,7 +23,7 @@ export default function PlanPage() {
       </section>
       <Onward to={[
         ["/roadmap", "The full roadmap", "Every stage from first customer to $1 million, explained."],
-        ["/case-study", "See one that grew", "A client's story, from a first website to a larger monthly plan."],
+        ["/case-study", "See one that grew", "A client's story, one small step at a time."],
       ]} />
     </Page>
   );

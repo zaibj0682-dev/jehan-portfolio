@@ -55,7 +55,7 @@ export default function Film() {
           <div className="wrap">
             <h1 className="d1"><span>Your website is live.</span> <span>Now let&apos;s bring people to it.</span></h1>
             <div className="film-foot">
-              <p className="t1">I&apos;m Jehan. I help small businesses get found, reply faster and bring customers back, long after the website is finished.</p>
+              <p className="t1">I&apos;m Jehan. If you&apos;re building a business on your own, I help you get found, look the part and get the next job done.</p>
               <div className="row">
                 <Link href="/plan" className="btn">Make my plan</Link>
                 <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="link">Message me on Fiverr</a>

@@ -231,29 +231,26 @@ export function Extras() {
   );
 }
 
-/** What a month of help costs, smallest first. Figures come from the services themselves. */
+/** Small first steps for someone just starting, cheapest first. */
 export function Monthly() {
-  const list: [slug: string, body: string, items: string[]][] = [
-    ["email-and-leads", "For staying in touch with customers you already have.", ["Emails written in your voice", "You approve them first", "Sent to your own customers", "A report on who opened and replied"]],
-    ["care", "For keeping the website safe, current and working.", ["Updates done for you", "Backups", "Regular checks", "Small edits"]],
-    ["google-visibility", "For being found by people nearby, month after month.", ["Pages improved for local searches", "Your Google profile kept active", "Articles published on a schedule", "A report in plain English"]],
-    ["google-ads", "For enquiries sooner. Includes what Google charges.", ["A plan you approve first", "Adverts set up and looked after", "Calls and forms counted", "Reports in plain English"]],
+  const list: { slug: string; name: string; price: string; unit: string; from?: boolean; body: string; items: string[] }[] = [
+    { slug: "moves-and-email", name: "Business email", price: "$50", unit: "once", from: true, body: "An address at your own web address.", items: ["Set up on your phone and computer", "Tested, so emails arrive", "In your name"] },
+    { slug: "google-visibility", name: "Google Business Profile", price: "$80", unit: "once", body: "For businesses that meet customers in person.", items: ["Services, hours and photos added", "A link for asking for reviews", "In your own account"] },
+    { slug: "care", name: "Monthly care", price: "$100", unit: "a month", from: true, body: "So the website isn't another job for you.", items: ["Updates and backups", "Regular checks", "Small edits"] },
+    { slug: "booking-and-follow-up", name: "Booking and replies", price: "$250", unit: "once", from: true, body: "So people can say yes while you're busy.", items: ["A page with a form", "An automatic reply", "Tested with a pretend customer"] },
   ];
   return (
     <div className="prices prices-4">
-      {list.map(([slug, body, items]) => {
-        const s = needs.find((n) => n.slug === slug)!;
-        return (
-          <div key={slug} className="price">
-            <h3 className="t2">{s.name}</h3>
-            <p className="price-figure"><span className="t1">From </span>{s.price.match(/\$[\d,]+/)?.[0]}</p>
-            <p className="t1">a month</p>
-            <p className="soft">{body}</p>
-            <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
-            <Link href={s.href} className="link" style={{ alignSelf: "flex-start" }}>See what you get</Link>
-          </div>
-        );
-      })}
+      {list.map((p) => (
+        <div key={p.slug} className="price">
+          <h3 className="t2">{p.name}</h3>
+          <p className="price-figure">{p.from && <span className="t1">From </span>}{p.price}</p>
+          <p className="t1">{p.unit}</p>
+          <p className="soft">{p.body}</p>
+          <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          <Link href={needs.find((n) => n.slug === p.slug)!.href} className="link" style={{ alignSelf: "flex-start" }}>See what you get</Link>
+        </div>
+      ))}
     </div>
   );
 }

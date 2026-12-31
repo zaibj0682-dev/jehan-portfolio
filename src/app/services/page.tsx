@@ -6,7 +6,7 @@ export const metadata = meta("/services", "Services", "Google visibility, advert
 export default function Services() {
   return (
     <Page>
-      <Opening title="What should your website do next?" lead="Bring people in, answer them faster or simply keep working. Start with the closest one, copy the message and send it to me." />
+      <Opening title="What should your website do next?" lead="Be found, look the part or let people book. Start with the closest one, copy the message and send it to me." />
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}>
         <div className="wrap">
           <Doors />

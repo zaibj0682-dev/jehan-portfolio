@@ -24,7 +24,7 @@ export default function Home() {
         <div className="wrap">
           <div>
             <h2 className="d2">What should you do first?</h2>
-            <p className="t1 measure">Answer six short questions and get a six month plan that fits your business and what you can spend. Then send it to me, and we start with the first job.</p>
+            <p className="t1 measure">You don&apos;t have to do everything. Answer six short questions and see what comes first, what can wait and what you can do for free.</p>
           </div>
           <Link href="/plan" className="btn">Make my plan</Link>
         </div>
@@ -32,7 +32,7 @@ export default function Home() {
 
       <section className="band" id="guide">
         <div className="wrap">
-          <h2 className="d2">What&apos;s stopping your website from bringing you work?</h2>
+          <h2 className="d2">What&apos;s getting in your way?</h2>
           <p className="t1 soft measure" style={{ marginTop: 22 }}>Pick the one that sounds like you. You&apos;ll see what helps, what it costs and a message ready to send.</p>
           <Guide />
           <div className="guide-who">
@@ -85,6 +85,7 @@ export default function Home() {
       <section className="band" id="pricing">
         <div className="wrap">
           <h2 className="d2">You know the price before we start.</h2>
+          <p className="t1 soft measure" style={{ marginTop: 22 }}>Good first steps for a new business. The bigger monthly work can wait until it&apos;s worth paying for.</p>
           <Monthly />
           <p className="row" style={{ marginTop: 40 }}><Link href="/plan" className="link">See what fits your budget</Link><Link href="/pricing" className="link">All prices, including websites</Link></p>
         </div>
