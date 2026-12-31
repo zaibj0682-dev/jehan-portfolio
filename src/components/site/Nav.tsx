@@ -14,6 +14,11 @@ const main = [
   ["/answers", "Answers"],
   ["/about", "About"],
 ];
+/** Worth finding, but not worth a place in the bar. */
+const more = [
+  ["/roadmap", "Business roadmap"],
+  ["/case-study", "A client story"],
+];
 const parts: [id: string, label: string, groups: [name: string, links: string[][]][]][] = [
   ["services", "Services", serviceGroups.map((g) => [g.name, g.items.map((n) => [n.href, n.name])])],
   ["who", "Your kind of business", [["", audiences.map((a) => [`/for/${a.slug}`, a.name])]]],
@@ -136,7 +141,7 @@ export default function Nav() {
             Services
           </button>
           {main.map(([href, label]) => (
-            <Link key={href} href={href} onClick={close} onPointerEnter={(e) => rest(e, "", 160)} data-here={at(href) || undefined} aria-current={here(href)}>{label}</Link>
+            <Link key={href} href={href} onClick={close} onPointerEnter={(e) => rest(e, "", 160)} data-here={at(href) || (href === "/work" && at("/case-study")) || undefined} aria-current={here(href)}>{label}</Link>
           ))}
         </nav>
         <div className="nav-end">
@@ -177,6 +182,7 @@ export default function Nav() {
               <p className="menu-foot">
                 <Link href="/#guide" onClick={close} className="link">Help me choose</Link>
                 <Link href="/services" onClick={close} className="link">See all services and prices</Link>
+                <span className="menu-more">{more.map(([href, label]) => <Link key={href} href={href} onClick={close} className="link" aria-current={here(href)}>{label}</Link>)}</span>
               </p>
             </div>
           </div>
@@ -203,6 +209,7 @@ export default function Nav() {
               </div>
             ))}
             {main.map(([href, label]) => <Link key={href} href={href} onClick={close} className="sheet-link" aria-current={here(href)}>{label}</Link>)}
+            <ul className="sheet-more">{more.map(([href, label]) => <li key={href}><Link href={href} onClick={close} aria-current={here(href)}>{label}</Link></li>)}</ul>
           </nav>
           <div className="sheet-go">
             <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="btn">Message me on Fiverr</a>

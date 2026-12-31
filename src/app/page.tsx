@@ -51,7 +51,7 @@ export default function Home() {
           <h2 className="d2">What worries you?<br />Here&apos;s what clients say.</h2>
           <Voices />
           <div style={{ marginTop: "clamp(64px, 8vw, 128px)" }}><Figures /></div>
-          <p style={{ marginTop: 40 }}><Link href="/reviews" className="link">Read all the reviews</Link></p>
+          <p className="row" style={{ marginTop: 40 }}><Link href="/reviews" className="link">Read all the reviews</Link><Link href="/case-study" className="link">Follow one client&apos;s story</Link></p>
         </div>
       </section>
 

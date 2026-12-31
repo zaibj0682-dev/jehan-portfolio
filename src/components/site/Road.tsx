@@ -361,7 +361,7 @@ export function RoadStarter() {
         <p className="d3">{next ?? "You've ticked everything. Tell me what you'd like to do more of."}</p>
         {s.done.length > 0 && <a href={`#${g.id}`} className="link">Back to &ldquo;{g.name}&rdquo;</a>}
       </div>
-      <Starter key={g.id} message={message} label="Want a second opinion on it? Fill in what you can. It writes the message for you." />
+      <Starter key={g.id} message={message} label="Want a second opinion on it? Type in the boxes. The rest is written for you." />
     </>
   );
 }

@@ -174,7 +174,7 @@ export default function CarePlans() {
 
       <BigQuote id="jenn" />
       <Asks title="Common questions" items={faqs} />
-      <Onward to={[["/services/repair", "Something broken right now?", "Get it fixed first, then keep it that way."], ["/pricing", "What it costs", "Prices for building it and for running it."]]} />
+      <Onward to={[["/services/repair", "Something broken right now?", "Get it fixed first, then keep it that way."], ["/pricing", "What it costs", "Prices for building it and for running it."], ["/case-study", "Want more than care?", "One client's story, from a first website to a larger monthly growth plan."]]} />
     </Page>
   );
 }
