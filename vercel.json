@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jehanzaib007.com"
+        }
+      ],
+      "destination": "https://jehanzaib007.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
