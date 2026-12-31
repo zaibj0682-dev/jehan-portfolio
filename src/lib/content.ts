@@ -1,3 +1,4 @@
+import type { Sample } from "./packages";
 export const FIVERR = "https://www.fiverr.com/jehanzaib_007";
 
 export type Review = { text: string; key: string; by: string; from: string };
@@ -48,6 +49,7 @@ export type Service = {
   priceNote: string;
   review: string;
   message: string; // a first message the visitor can copy
+  sample?: Sample; // a small made-up example, always labelled
   faqs: [string, string][];
 };
 
@@ -222,8 +224,8 @@ export const services: Service[] = [
     ],
     getTitle: "What a month can include",
     get: ["Page titles, headings and wording improved for local searches", "Your Google Business Profile kept accurate and active", "Articles prepared and published on a schedule", "A simple way to ask happy customers for a Google review", "Clear business details for Google and AI search tools", "A monthly report in plain English"],
-    price: "Ask for a price",
-    priceNote: "It's a monthly price, and it depends on how many places you serve and how much there is to do. Send me your website and I'll look at it before I quote. Setting up a Google Business Profile once is $80.",
+    price: "From $400 a month",
+    priceNote: "The exact figure depends on how many places you serve and how much there is to do. Send me your website and I'll look at it before I quote. Setting up a Google Business Profile once is $80.",
     review: "unit",
     message: "Hi Jehan. I run a [type of business] in [place] and my website is [address]. I'd like more people nearby to find me on Google. The services I most want to be found for are [list them]. What would you do each month, and what would it cost?",
     faqs: [
@@ -248,8 +250,8 @@ export const services: Service[] = [
     ],
     getTitle: "What I look after",
     get: ["A plan you approve before anything is spent", "Your account, campaigns and adverts set up", "Each advert sent to a page that matches it", "Calls, forms and button clicks tracked and tested", "Unrelated searches blocked", "Regular reports in plain English"],
-    price: "Ask for a price",
-    priceNote: "You pay Google directly for the adverts, and pay me a separate monthly fee to look after them. Tell me your area and a rough budget, and I'll quote for the work.",
+    price: "From $900 a month",
+    priceNote: "That covers my work and what Google charges for the adverts, which you pay to Google directly. Tell me your area and a rough budget, and I'll show you how it would be split.",
     review: "bowser",
     message: "Hi Jehan. I run a [type of business] in [place] and my website is [address]. I'd like to try Google Ads for [service]. I could spend about [amount] a month on adverts. I [have or haven't] used Google Ads before. What would you suggest, and what would you charge to look after it?",
     faqs: [
@@ -257,6 +259,88 @@ export const services: Service[] = [
       ["Can you guarantee customers?", "No, and be careful with anyone who does. I can make sure the adverts, pages and tracking are set up properly, then improve them using real numbers."],
       ["Who owns the account?", "You do. It's in your name with your card, and I'm given access to manage it."],
       ["Do I need a new website first?", "Not always. Sometimes one good page for the advert is enough. I'll tell you after looking at what you have."],
+    ],
+  },
+  {
+    slug: "social-media",
+    name: "Social media posts and videos",
+    hook: "I never know what to post, so I don't.",
+    teaser: "Regular posts and short videos for Instagram and Facebook, planned, made and published for you.",
+    title: "Look alive when people check you out",
+    lead: "Before they call, many people look at your Instagram or Facebook. If the last post is from two years ago, they wonder if you're still open. I plan, make and publish posts that look like your website and sound like you.",
+    signsTitle: "This is for you if",
+    signs: [
+      ["You start, then stop", "Three posts in one week, then nothing for months. A plan made in advance keeps going when you're busy."],
+      ["People buy with their eyes", "Spas, food, homes, clothes, coaching. If seeing your work helps someone choose you, it should be easy to see."],
+      ["Your pages don't match your website", "Different logo, old phone number, blurry photos. I bring them into line first."],
+    ],
+    getTitle: "What a month can include",
+    get: ["A plan for the month, which you approve first", "Posts designed in your colours", "Short videos made from your clips and photos", "Captions written and posts published for you", "Your profile kept up to date, with a link to your website", "A short report on what people responded to"],
+    price: "From $350 a month",
+    priceNote: "How many posts and videos you need sets the price. We agree the number before the month starts. Advertising money is separate, and optional.",
+    review: "ez",
+    message: "Hi Jehan. I run a [type of business] in [place] and my website is [address]. I'd like help with posts and videos on [Instagram, Facebook or both]. I [do or don't] have photos and clips you can use. How many posts would you suggest each month, and what would it cost?",
+    sample: { kind: "facts", title: "One week of posts", rows: [["Monday", "Before and after, from Friday's job"], ["Wednesday", "Short video: how long does it take?"], ["Friday", "A customer's words, with their photo"]] },
+    faqs: [
+      ["Do I need to be on camera?", "No. Clips of your work, your place or your hands are enough. A few seconds from your phone is fine."],
+      ["Where do the photos come from?", "Your own are best, because people can tell. I'll send you a short list of what to take. If you have none, we start with designs and words."],
+      ["Will it bring me customers?", "It helps people trust you once they've found you. On its own it's a slow way to be found. If you need enquiries soon, adverts are quicker."],
+      ["Who answers the comments and messages?", "You do, because they're your customers. If they're too many, we can set up automatic replies."],
+    ],
+  },
+  {
+    slug: "instagram-and-facebook-ads",
+    name: "Instagram and Facebook ads",
+    hook: "People would want this, if only they saw it.",
+    teaser: "Pictures and video adverts shown to people nearby who match your customers, looked after every week.",
+    title: "Reach people before they start searching",
+    lead: "Google shows you to people who are already looking. Instagram and Facebook show you to people who aren't looking yet, but would like what you do. I make the adverts, choose who sees them and watch what comes back.",
+    signsTitle: "This is for you if",
+    signs: [
+      ["Your work looks good in a picture", "Treatments, homes, food, products, events. If a photo makes someone stop, it can sell."],
+      ["You have something worth offering", "A first visit, an open day, a new product. A clear offer does better than \"we're great\"."],
+      ["You pressed Boost and nothing happened", "Boosting mostly buys likes. A proper campaign is built to bring messages, bookings or sales."],
+    ],
+    getTitle: "What I look after",
+    get: ["A plan and a daily limit you approve first", "Pictures and video adverts made for you", "The right people chosen by place, age and interests", "A page on your website that matches the advert", "Messages, forms and sales counted", "Regular reports in plain English"],
+    price: "From $900 a month",
+    priceNote: "That covers my work and what Meta charges for showing the adverts, which you pay to Meta directly. Tell me your area and a rough budget, and I'll show you how it would be split.",
+    review: "johnny",
+    message: "Hi Jehan. I run a [type of business] in [place] and my website is [address]. I'd like to try adverts on Instagram and Facebook for [service, product or offer]. I could spend about [amount] a month altogether. What would you suggest?",
+    sample: { kind: "bars", title: "Which advert worked?", rows: [["Video: a first visit", 21], ["Photo: before and after", 13], ["Photo: price offer", 5]], note: "Messages from each one. The video gets more of next month's money." },
+    faqs: [
+      ["Google or Instagram?", "If people search when they need you, such as a plumber or a lawyer, start with Google. If they buy when they see something they like, start with Instagram. I'll tell you which I'd choose."],
+      ["Can you guarantee sales?", "No, and nobody can. I test a few adverts, stop the weak ones and put the money behind what's bringing messages."],
+      ["Who owns the account?", "You do. It's in your name with your card, and I'm given access to manage it."],
+      ["Do I need to post regularly as well?", "It helps, because people often look at your page before they reply. A tidy profile with a few good posts is enough to start."],
+    ],
+  },
+  {
+    slug: "email-and-leads",
+    name: "Email and lead campaigns",
+    hook: "My old customers have forgotten me, and I don't know who to contact next.",
+    teaser: "Regular emails to people who already know you, or a checked list of businesses to introduce yourself to.",
+    title: "The next customer may already be on a list",
+    lead: "Some of the easiest sales come from people who've bought before. If you sell to other businesses, there are more out there who've never heard of you. I set up the list, write the emails and send them.",
+    signsTitle: "Three ways to use it",
+    signs: [
+      ["Bring past customers back", "A useful email once or twice a month. News, a reminder, an offer. They already trust you, so it doesn't take much."],
+      ["Introduce yourself to new businesses", "I build a list of businesses that fit what you sell, by type, place and size. Then short, personal emails go out a few at a time."],
+      ["Let the follow-up send itself", "A welcome when someone joins, a reminder when a quote goes quiet, a thank you after a job."],
+    ],
+    getTitle: "What gets set up",
+    get: ["Your list cleaned, or a new one built and checked", "Your domain set up so emails are less likely to land in spam", "Emails written in your voice, which you approve first", "Sending and follow-ups handled for you", "An easy way for anyone to say no", "A report on who opened, replied or booked"],
+    price: "From $100 a month",
+    priceNote: "That's for emails to your own customers. A lead list and campaign for reaching new businesses is about $250 to set up, then from $200 a month. Sending tools may charge a fee of their own, and I'll tell you first.",
+    review: "keldan",
+    message: "Hi Jehan. I run a [type of business] and my website is [address]. I'd like to email [past customers, new businesses or both]. My list has about [number] people, and my ideal customer is [describe them]. What would you suggest, and what would it cost?",
+    sample: { kind: "facts", title: "A first email", rows: [["To", "The manager of a small hotel nearby"], ["Subject", "Your windows before summer"], ["Says", "Who you are, one reason it matters to them, one easy question"], ["Ends with", "Not for you? Tell me and I won't write again."]] },
+    faqs: [
+      ["Is it allowed to email businesses that don't know me?", "In the United States, yes, if you follow the rules: say who you are, give a real address and let people opt out. Some countries are much stricter and need permission first. Tell me where your customers are and we'll check before sending anything."],
+      ["Can you do this for private people, such as homeowners?", "Not with a list I've built. People at home should agree to hear from you first. For them, adverts or your own customer list work better."],
+      ["Where does the list come from?", "Public business information, such as company websites and directories. I check the addresses before anything is sent."],
+      ["Won't it look like spam?", "It will if it's one long advert sent to thousands. Small numbers, a real reason to write and a polite way out make the difference."],
+      ["I don't have a list yet. Can I still start?", "Yes. We add a simple way to join on your website, and you begin with the customers you already have."],
     ],
   },
   {
@@ -301,8 +385,8 @@ export const services: Service[] = [
     ],
     getTitle: "What gets set up",
     get: ["One job, chosen with you, and nothing more to begin with", "Answers written from your own information", "Clear rules for what it must never say or promise", "A handover to you by email, text or WhatsApp", "A test with awkward questions before anyone sees it", "A look through its real conversations after launch, to correct it"],
-    price: "Ask for a price",
-    priceNote: "It depends on the job and what it has to connect to. Most agent tools also charge their own monthly fee, and I'll tell you what that is before you decide. If a simple form or booking link would do the job, I'll say so.",
+    price: "From $300",
+    priceNote: "For one simple job. It costs more when it has to connect to other tools. Most agent tools also charge their own monthly fee, and I'll tell you what that is before you decide. If a simple form or booking link would do the job, I'll say so.",
     review: "unit",
     message: "Hi Jehan. I run a [type of business] in [place] and my website is [address, or none yet]. I'd like an AI agent to help with [questions, bookings, calls, follow-up]. People usually contact me by [phone, form, WhatsApp]. Is it worth it for me, and what would it cost?",
     faqs: [
@@ -383,7 +467,7 @@ export const needs = [...services.map((s) => ({ href: `/services/${s.slug}`, ...
 const pick = (...slugs: string[]) => slugs.map((slug) => needs.find((n) => n.slug === slug)!);
 export const serviceGroups = [
   { id: "get-a-website", name: "Get a website", lead: "Your first one, a better one, or one good page.", items: pick("new-website", "redesign", "landing-page", "online-store", "wix-and-squarespace", "web-app") },
-  { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "booking-and-follow-up", "ai-agents") },
+  { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "instagram-and-facebook-ads", "social-media", "email-and-leads", "booking-and-follow-up", "ai-agents") },
   { id: "keep-it-working", name: "Keep it working", lead: "Something broke, needs moving, or needs looking after.", items: pick("repair", "moves-and-email", "care") },
 ];
 export const hello = "Hi Jehan. I run a [type of business] in [place]. My website: [address, or none yet]. What's bothering me is [one sentence]. What would you suggest?";

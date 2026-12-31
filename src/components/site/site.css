@@ -882,3 +882,5 @@ mark { color: inherit; background: linear-gradient(#e6f32b, #e6f32b) 0 70% / 100
 @media (min-width: 700px) { .plan-months > li { grid-template-columns: 6em 1fr; } }
 @media (min-width: 1080px) { .plan-grid:has(.plan-months) { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .plan-q, .plan-job { animation: none; } .plan-options button, .plan-amounts button::before { transition: none; } }
+
+.sign-sample { max-width: 460px; margin-top: 36px; }

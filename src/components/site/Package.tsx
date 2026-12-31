@@ -1,45 +1,13 @@
 "use client";
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import { adds, always, bases, starts, type Add, type Sample } from "@/lib/packages";
+import { adds, always, bases, starts, type Add } from "@/lib/packages";
+import Picture from "./Picture";
 import Starter from "./Starter";
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 const list = (x: string[]) => (x.length < 2 ? x.join("") : `${x.slice(0, -1).join(", ")} and ${x[x.length - 1]}`);
 const all = adds.flatMap((g) => g.items);
-
-function Picture({ s }: { s: Sample }) {
-  const top = s.kind === "bars" ? Math.max(...s.rows.map((r) => r[1])) : 1;
-  return (
-    <figure className="sample" data-kind={s.kind}>
-      <figcaption>Example</figcaption>
-      {s.kind === "logo" ? (
-        <div className="sample-logo"><p>{s.title}</p><p>{s.title}</p></div>
-      ) : (
-        <p className="sample-title">{s.title}</p>
-      )}
-      {s.kind === "bars" && (
-        <>
-          <dl>{s.rows.map(([k, n]) => <div key={k}><dt>{k}</dt><dd>{n}</dd><i style={{ width: `${(n / top) * 100}%` }} /></div>)}</dl>
-          <p>{s.note}</p>
-        </>
-      )}
-      {s.kind === "facts" && <dl>{s.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-      {s.kind === "chat" && (
-        <>
-          {s.lines.map(([who, t]) => <p key={t} className="sample-line" data-who={who}><span className="sr-only">{who === "them" ? "Customer: " : "Reply: "}</span>{t}</p>)}
-          {s.note && <p>{s.note}</p>}
-        </>
-      )}
-      {s.kind === "place" && (
-        <>
-          <p>{s.about}</p>
-          <p className="sample-actions">{s.actions.map((a) => <span key={a}>{a}</span>)}</p>
-        </>
-      )}
-    </figure>
-  );
-}
 
 /** Choose a website and what should start with it. Shows what each thing hands over, adds up what has a price, and writes the message. */
 export default function Package() {
@@ -90,7 +58,7 @@ export default function Package() {
                   <label className="road-check">
                     <input type="checkbox" checked={on.includes(a.id)} onChange={(e) => tick(a, e.currentTarget)} />
                     <span>{a.name}<small>{a.why}</small></span>
-                    <em>{a.once ? money(a.once) : a.monthly ? `From ${money(a.monthly)} a month` : "Quoted for you"}</em>
+                    <em>{a.once ? `${a.from ? "From " : ""}${money(a.once)}` : a.monthly ? `From ${money(a.monthly)} a month` : "Quoted for you"}</em>
                   </label>
                   <button type="button" className="pack-more" aria-expanded={open === a.id} aria-controls={`get-${a.id}`} onClick={(e) => hold(e.currentTarget, () => setOpen(open === a.id ? null : a.id))}>
                     {open === a.id ? "Hide details" : "See what you get"}<span className="sr-only">: {a.name}</span>

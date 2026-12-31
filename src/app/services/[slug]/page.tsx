@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Picture from "@/components/site/Picture";
 import { Asks, BigQuote, Crumb, Fiverr, Onward, Opening, Page, Stage, Ticks } from "@/components/site/ui";
 import { serviceGroups, services } from "@/lib/content";
 import { meta } from "@/lib/meta";
@@ -32,7 +33,10 @@ export default async function ServicePage(props: Props) {
       {p && <><Stage p={p} /><div className="wrap"><p className="small soft" style={{ paddingTop: 14 }}>{p.kind}.</p></div></>}
       <section className={p ? "band" : "band on-panel"}>
         <div className="wrap split">
-          <h2 className="d2 stick">{s.signsTitle}</h2>
+          <div className="stick">
+            <h2 className="d2">{s.signsTitle}</h2>
+            {s.sample && <div className="sign-sample"><Picture s={s.sample} /></div>}
+          </div>
           <div className="lines">{s.signs.map(([t, b]) => <div key={t}><h3 className="d3">{t}</h3><p className="t1 soft">{b}</p></div>)}</div>
         </div>
       </section>

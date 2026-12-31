@@ -21,13 +21,13 @@ export type Sample =
  * Things that can start with the website. Give one a `once` price and it joins the total; without one it says "Quoted for you".
  * `have` is its line in the running list. `get`, `matters` and `wait` appear when someone opens it. Promise only what is really handed over.
  */
-export type Add = { id: string; name: string; why: string; say: string; once?: number; monthly?: number; have: string; get: string[]; matters: string; wait: string; sample: Sample };
+export type Add = { id: string; name: string; why: string; say: string; once?: number; from?: boolean; monthly?: number; have: string; get: string[]; matters: string; wait: string; sample: Sample };
 export const adds: { name: string; items: Add[] }[] = [
   {
     name: "Get found",
     items: [
       {
-        id: "tracking", name: "Advanced analytics", why: "Counts the calls, forms and button clicks, so you know what's bringing people in.", say: "advanced analytics",
+        id: "tracking", name: "Advanced analytics", why: "Counts the calls, forms and button clicks, so you know what's bringing people in.", say: "advanced analytics", once: 150,
         have: "Your own numbers page, counting calls, forms and clicks",
         get: ["Google Analytics and Search Console, in your own account", "Calls, forms and button clicks counted and tested", "A short walk through what to look at"],
         matters: "Without it you're guessing. With it, you can see which page or advert brings people in, and stop paying for the ones that don't.",
@@ -64,7 +64,7 @@ export const adds: { name: string; items: Add[] }[] = [
         sample: { kind: "chat", title: "Tuesday, 8:42 pm", lines: [["them", "Hi, can you do Friday morning?"], ["you", "Thanks for your message. I'm with a customer until 5. You can pick a time here, or I'll reply tonight."]], note: "Sent automatically, in under a minute." },
       },
       {
-        id: "agent", name: "One AI agent", why: "Answers common questions from your own information, and hands over to you. Worth it if people already call or message you.", say: "an AI agent",
+        id: "agent", name: "One AI agent", why: "Answers common questions from your own information, and hands over to you. Worth it if people already call or message you.", say: "an AI agent", once: 300, from: true,
         have: "An AI agent for one job, tested before anyone meets it",
         get: ["One job, chosen with you", "Answers written from your own information, with rules for what it must never say", "A handover to you by email, text or WhatsApp"],
         matters: "It answers the same ten questions at any hour, so you only step in when someone needs a person.",

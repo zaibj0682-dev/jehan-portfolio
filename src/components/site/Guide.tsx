@@ -2,10 +2,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import { needs as all, reviews } from "@/lib/content";
+import { needs, reviews } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import Shot from "./Shot";
 import Starter from "./Starter";
+
+// Google Ads already covers paying to be seen, so the list stays short enough to read.
+const all = needs.filter((n) => n.slug !== "instagram-and-facebook-ads");
 
 /** Pick a problem in your own words; get the fix, the price and a first message to send. */
 export default function Guide() {
