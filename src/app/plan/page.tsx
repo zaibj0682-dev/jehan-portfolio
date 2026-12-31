@@ -10,11 +10,14 @@ const next: [string, string][] = [
   ["We start with one job", "You see it working before you decide on the next one."],
 ];
 
+// On a slow connection the questions show before they work. This remembers a tap made in between, and Planner applies it.
+const early = `document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".plan-options button");if(!b||window.planReady)return;var all=[].slice.call(b.parentNode.children);all.forEach(function(x){x.setAttribute("aria-pressed",x===b)});window.planTap=all.indexOf(b)})`;
+
 export default function PlanPage() {
   return (
     <Page title="Rather just ask?" body="Tell me what's going on in the business. I'll tell you what I'd do first." message="Hi Jehan. My website is [address] and it's finished. The thing I'd most like to fix now is [one sentence]. I could spend about [amount] a month. What would you do first?">
       <Opening title="Your website is finished. What comes first?" lead="You can't do everything at once, and you don't need to. Answer six short questions and get a six month plan for where you are now and what you can spend." />
-      <section className="plan-wrap"><div className="wrap"><Planner /></div></section>
+      <section className="plan-wrap"><script dangerouslySetInnerHTML={{ __html: early }} /><div className="wrap"><Planner /></div></section>
       <section className="band on-panel">
         <div className="wrap split">
           <h2 className="d2 stick">What happens next</h2>

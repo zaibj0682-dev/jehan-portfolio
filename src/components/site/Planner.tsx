@@ -17,6 +17,15 @@ export default function Planner() {
   const moved = useRef(false);
   const step = done ? "plan" : at;
 
+  // Someone may have tapped an answer before the page was ready (see app/plan/page.tsx).
+  useEffect(() => {
+    const w = window as unknown as { planReady?: boolean; planTap?: number };
+    const tap = w.planTap;
+    w.planReady = true;
+    w.planTap = undefined;
+    if (tap !== undefined) top.current?.querySelectorAll<HTMLButtonElement>(".plan-options button")[tap]?.click();
+  }, []);
+
   // After an answer, bring the next question to the top and tell screen readers about it.
   useEffect(() => {
     if (!moved.current) return;
