@@ -1,4 +1,5 @@
-import { BigQuote, Figures, Fiverr, Onward, Page, Portrait } from "@/components/site/ui";
+import Figures from "@/components/site/Figures";
+import { BigQuote, Fiverr, Onward, Page, Portrait } from "@/components/site/ui";
 import { meta } from "@/lib/meta";
 
 export const metadata = meta("/about", "About", "Jehan Zaib designs, builds and looks after websites for small businesses. Fiverr Pro and Top Rated, with 3,300+ projects delivered.");

@@ -18,12 +18,12 @@ export function Page({ children, title = "Tell me about your business.", body = 
       <Nav />
       {children}
       <section className="close on-night" id="contact">
-        <div className="wrap split">
-          <div>
+        <div className="wrap">
+          <div className="close-head">
             <h2 className="d1">{title}</h2>
-            <p className="t1 measure soft" style={{ marginTop: 28 }}>{body}</p>
+            <p className="t1 soft">{body}</p>
           </div>
-          <div className="close-card"><Starter message={message} /></div>
+          <Starter message={message} />
         </div>
       </section>
       <footer className="foot on-night">
@@ -152,7 +152,7 @@ export function BigQuote({ id, children }: { id: string; children?: React.ReactN
     <section className="band on-panel">
       <div className="wrap">
         <figure>
-          <Lit text={r.text} />
+          <Lit text={r.text} mark={r.key} />
           <figcaption className="soft" style={{ marginTop: 26 }}>{r.by}, {r.from}. Fiverr review.</figcaption>
         </figure>
         {children}
@@ -244,16 +244,6 @@ export function Prices() {
           <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
           <Fiverr>Ask about this</Fiverr>
         </div>
-      ))}
-    </div>
-  );
-}
-
-export function Figures() {
-  return (
-    <div className="figures">
-      {[["5.0", "average on Fiverr"], ["2,400+", "reviews"], ["3,300+", "projects delivered"], ["2020", "the year I joined Fiverr"]].map(([n, l]) => (
-        <p key={l}><strong>{n}</strong><span className="soft">{l}</span></p>
       ))}
     </div>
   );

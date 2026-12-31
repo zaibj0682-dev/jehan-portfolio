@@ -26,7 +26,8 @@ Next.js App Router with static export, React 19, Tailwind 4, Framer Motion, Leni
 - `src/lib/projects.ts`: client projects, their colours and case study text. `group` decides which filter it appears under on the Work page.
 - `src/lib/content.ts`: services, audiences, reviews, steps, FAQs.
 - `src/lib/meta.ts` and `src/lib/og.tsx`: page metadata and case study share images.
-- `src/components/site/`: everything the pages use. `site.css` (all styles), `Nav`, `Film` (homepage opening), `Tale` (phone story), `Shot` (site scrolling in a frame), `Story` (case study template), `ui` (shared sections).
+- `src/components/site/`: everything the pages use. `site.css` (all styles), `Nav`, `Film` (homepage opening), `Tale` (phone story), `Shot` (site scrolling in a frame), `Story` (case study template), `ui` (shared sections), `Voices` (reviews by worry), `Starter` (fill-in-the-blanks message), `Figures` (rolling numbers).
+- Each review in `content.ts` has a `key`: the exact words from it that get the yellow marker. It must match the review text.
 - `src/app/sitemap.ts` builds its list from the data files. Add new fixed pages by hand.
 - Older files directly in `src/components/`, `src/components/ui/` and the `*Client.tsx` case study files belong to the previous dark design and are not used by any page.
 

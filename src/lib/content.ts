@@ -1,27 +1,36 @@
 export const FIVERR = "https://www.fiverr.com/jehanzaib_007";
 
-export type Review = { text: string; by: string; from: string };
+export type Review = { text: string; key: string; by: string; from: string };
 
 // Word-for-word excerpts from public Fiverr reviews, October to December 2026.
 export const reviews: Record<string, Review> = {
-  kathy: { text: "I am not a technical person, but Jehan explained everything in clear, easy-to-understand terms and truly understood what I wanted for my website.", by: "kathy_carroll", from: "United States" },
-  unit: { text: "He was extremely responsive and answered all my questions clearly and went above and beyond what we expected for our project.", by: "unit_a", from: "United States" },
-  jfalcao: { text: "Jehan was able to fix my website and upgrade few functionalities. I appreciated the speed and quality. He reframed the asks to ensure the communication was clear.", by: "jfalcao103", from: "United States" },
-  vitalis: { text: "He made sure all my revisions were made and even when I asked for things to be done a second and third time. I am very particular about things and the final outcome was exactly as I imagined.", by: "vitaliscrc", from: "United States" },
-  alaric: { text: "Excellent service and patience with all my questions and revisions.", by: "Alaric", from: "United States" },
-  bowser: { text: "He asked questions and after he prepared the site, worked with us to refine it and add everything we wanted.", by: "jimbowser", from: "United States" },
-  jimetling: { text: "My website looks as good as anyone else in the field. Instant credibility.", by: "jimetling", from: "United States" },
-  johnny: { text: "He took our ideas and turned them into a clean, professional site we're really proud of. He was quick to respond, polite and patient through several rounds of revisions, and he went above and beyond on launch day, helping with the domain, SSL and email setup.", by: "johnnywall90", from: "Home exteriors company, Canada" },
-  ez: { text: "He took the time to understand what I wanted, handled my revisions, and delivered a clean, professional website that represents my business well.", by: "ez_lends", from: "United States" },
-  clay: { text: "I did not expect such a well done site. Things got done so quick, to the theme of my company and looks so professional.", by: "claynoah998", from: "United States" },
-  unipro: { text: "Jehan designed a really great 1st draft. Only required one slight modification that I requested. Delivery was on time and website was what we asked for.", by: "unipro1", from: "United States" },
-  east: { text: "I have no complaints, and the turnaround time was fabulous.", by: "east0157", from: "United States" },
-  jessica: { text: "He took the time to investigate the issues, clean up the website, remove thousands of fake accounts, update the necessary components and help restore the website's functionality.", by: "jessicanguyen25", from: "Canada, after a bot attack" },
-  jenn: { text: "Excellent ongoing website support and maintenance! Always responsive, attentive to my needs and makes sure everything is running smoothly. I truly appreciate the peace of mind!", by: "jenn2027", from: "United States" },
-  keldan: { text: "This is my 3rd project with Jehan. I keep coming back because I am always amazed at how fast he works and the quality of the workmanship.", by: "keldan", from: "United States" },
-  kutner: { text: "This is the fifth website I have built with Jehan, and he continues to exceed my expectations every single time.", by: "jmkutner", from: "United States" },
-  koota: { text: "The only reason I would ever give Jehan a one star is so nobody else uses him and I can keep him to myself.", by: "kootabang24", from: "United States" },
+  kathy: { text: "I am not a technical person, but Jehan explained everything in clear, easy-to-understand terms and truly understood what I wanted for my website.", key: "explained everything in clear, easy-to-understand terms", by: "kathy_carroll", from: "United States" },
+  unit: { text: "He was extremely responsive and answered all my questions clearly and went above and beyond what we expected for our project.", key: "answered all my questions clearly", by: "unit_a", from: "United States" },
+  jfalcao: { text: "Jehan was able to fix my website and upgrade few functionalities. I appreciated the speed and quality. He reframed the asks to ensure the communication was clear.", key: "speed and quality", by: "jfalcao103", from: "United States" },
+  vitalis: { text: "He made sure all my revisions were made and even when I asked for things to be done a second and third time. I am very particular about things and the final outcome was exactly as I imagined.", key: "exactly as I imagined", by: "vitaliscrc", from: "United States" },
+  alaric: { text: "Excellent service and patience with all my questions and revisions.", key: "patience with all my questions", by: "Alaric", from: "United States" },
+  bowser: { text: "He asked questions and after he prepared the site, worked with us to refine it and add everything we wanted.", key: "worked with us to refine it", by: "jimbowser", from: "United States" },
+  jimetling: { text: "My website looks as good as anyone else in the field. Instant credibility.", key: "Instant credibility.", by: "jimetling", from: "United States" },
+  johnny: { text: "He took our ideas and turned them into a clean, professional site we're really proud of. He was quick to respond, polite and patient through several rounds of revisions, and he went above and beyond on launch day, helping with the domain, SSL and email setup.", key: "above and beyond on launch day", by: "johnnywall90", from: "Home exteriors company, Canada" },
+  ez: { text: "He took the time to understand what I wanted, handled my revisions, and delivered a clean, professional website that represents my business well.", key: "represents my business well", by: "ez_lends", from: "United States" },
+  clay: { text: "I did not expect such a well done site. Things got done so quick, to the theme of my company and looks so professional.", key: "looks so professional", by: "claynoah998", from: "United States" },
+  unipro: { text: "Jehan designed a really great 1st draft. Only required one slight modification that I requested. Delivery was on time and website was what we asked for.", key: "Only required one slight modification", by: "unipro1", from: "United States" },
+  east: { text: "I have no complaints, and the turnaround time was fabulous.", key: "the turnaround time was fabulous", by: "east0157", from: "United States" },
+  jessica: { text: "He took the time to investigate the issues, clean up the website, remove thousands of fake accounts, update the necessary components and help restore the website's functionality.", key: "help restore the website's functionality", by: "jessicanguyen25", from: "Canada, after a bot attack" },
+  jenn: { text: "Excellent ongoing website support and maintenance! Always responsive, attentive to my needs and makes sure everything is running smoothly. I truly appreciate the peace of mind!", key: "peace of mind", by: "jenn2027", from: "United States" },
+  keldan: { text: "This is my 3rd project with Jehan. I keep coming back because I am always amazed at how fast he works and the quality of the workmanship.", key: "I keep coming back", by: "keldan", from: "United States" },
+  kutner: { text: "This is the fifth website I have built with Jehan, and he continues to exceed my expectations every single time.", key: "the fifth website I have built with Jehan", by: "jmkutner", from: "United States" },
+  koota: { text: "The only reason I would ever give Jehan a one star is so nobody else uses him and I can keep him to myself.", key: "I can keep him to myself", by: "kootabang24", from: "United States" },
 };
+
+/** The worry a visitor might have, and the reviews that answer it. */
+export const worries: [string, string[]][] = [
+  ["I'm not technical", ["kathy", "unit", "bowser"]],
+  ["I'm very particular", ["vitalis", "alaric", "unipro", "ez"]],
+  ["It has to look professional", ["jimetling", "clay", "johnny"]],
+  ["Something has broken", ["jessica", "jfalcao"]],
+  ["What happens afterwards?", ["koota", "jenn", "keldan", "kutner"]],
+];
 
 export type Service = {
   slug: string;
@@ -350,7 +359,7 @@ export const serviceGroups = [
   { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "booking-and-follow-up") },
   { id: "keep-it-working", name: "Keep it working", lead: "Something broke, needs moving, or needs looking after.", items: pick("repair", "moves-and-email", "care") },
 ];
-export const hello = "Hi Jehan. I run a [type of business] in [place]. My website is [address, or I don't have one yet]. What's bothering me is [one sentence]. What would you suggest?";
+export const hello = "Hi Jehan. I run a [type of business] in [place]. My website: [address, or none yet]. What's bothering me is [one sentence]. What would you suggest?";
 
 // Small jobs that go with a website. Prices come from past orders and quotes.
 export const extras: [string, string, string?][] = [
@@ -392,7 +401,7 @@ export const audiences: Audience[] = [
     slug: "trades",
     name: "Trades and home services",
     who: "Roofers, landscapers, cleaners, builders, movers",
-    message: "Hi Jehan. I run a [roofing, landscaping, cleaning] business in [place]. My website is [address, or I don't have one yet]. I want more people to call or ask for a quote. What would you suggest, and what would it cost?",
+    message: "Hi Jehan. I run a [roofing, landscaping, cleaning] business in [place]. My website: [address, or none yet]. I want more people to call or ask for a quote. What would you suggest, and what would it cost?",
     title: "Websites for people who fix, build and install things",
     lead: "Your next customer has a problem at home and three names on their phone. Your website has about a minute to show you're real, nearby and good at this.",
     project: "panelparamedics",
@@ -412,7 +421,7 @@ export const audiences: Audience[] = [
     slug: "wellness",
     name: "Spas, salons and clinics",
     who: "Spas, dentists, therapists, skincare, massage",
-    message: "Hi Jehan. I run a [spa, salon, clinic] in [place]. My website is [address, or I don't have one yet]. I want people to see my treatments and book online. I take bookings with [app, phone or nothing yet]. What would you suggest, and what would it cost?",
+    message: "Hi Jehan. I run a [spa, salon, clinic] in [place]. My website: [address, or none yet]. I want people to see my treatments and book online. I take bookings with [app, phone or nothing yet]. What would you suggest, and what would it cost?",
     title: "Websites that feel like walking through your door",
     lead: "People are choosing somewhere to be looked after. They want to know what will happen, what it costs and whether they'll feel comfortable. Then they want to book.",
     project: "blissthaispa",
@@ -432,7 +441,7 @@ export const audiences: Audience[] = [
     slug: "professional-services",
     name: "Law, finance and consulting",
     who: "Lawyers, accountants, advisers, consultants, HR",
-    message: "Hi Jehan. I run a [law firm, accounting practice, consultancy] in [place]. My website is [address, or I don't have one yet]. I want people to trust us and ask for a consultation. What would you suggest, and what would it cost?",
+    message: "Hi Jehan. I run a [law firm, accounting practice, consultancy] in [place]. My website: [address, or none yet]. I want people to trust us and ask for a consultation. What would you suggest, and what would it cost?",
     title: "Websites for people who are paid for good advice",
     lead: "Someone is about to trust you with their money, their company or their case. Before they call, they want to know who you are and whether you've handled this before.",
     project: "elite-court-martial-defense",
@@ -452,7 +461,7 @@ export const audiences: Audience[] = [
     slug: "coaches-and-authors",
     name: "Coaches, authors and speakers",
     who: "Life and business coaches, writers, speakers, teachers",
-    message: "Hi Jehan. I'm a [coach, author, speaker] and I help [who]. My website is [address, or I don't have one yet]. I want people to [book a call, buy my book, join my list]. What would you suggest, and what would it cost?",
+    message: "Hi Jehan. I'm a [coach, author, speaker] and I help [who]. My website: [address, or none yet]. I want people to [book a call, buy my book, join my list]. What would you suggest, and what would it cost?",
     title: "Websites for people who are the business",
     lead: "When you are what people are buying, a template with your photo dropped in won't do. It should sound like you, and make the next step obvious.",
     project: "fashionablyfab",
@@ -472,7 +481,7 @@ export const audiences: Audience[] = [
     slug: "property",
     name: "Property and real estate",
     who: "Apartments, agents, home designers, land",
-    message: "Hi Jehan. I need a website for [one building, my listings, my design business] in [place]. My website is [address, or I don't have one yet]. I want people to [book a tour, ask about a property]. What would you suggest, and what would it cost?",
+    message: "Hi Jehan. I need a website for [one building, my listings, my design business] in [place]. My website: [address, or none yet]. I want people to [book a tour, ask about a property]. What would you suggest, and what would it cost?",
     title: "Websites that get people through the front door",
     lead: "Whether it's one building or a list of properties, people want to see the place, understand where it is and arrange a visit.",
     project: "neptune",
@@ -492,7 +501,7 @@ export const audiences: Audience[] = [
     slug: "nonprofits",
     name: "Nonprofits and churches",
     who: "Charities, foundations, churches, community groups",
-    message: "Hi Jehan. I help run [name], a [nonprofit, church, community group] in [place]. Our website is [address, or we don't have one yet]. We want people to [donate, volunteer, come to events]. What would you suggest, and what would it cost?",
+    message: "Hi Jehan. I help run [name], a [nonprofit, church, community group] in [place]. Our website: [address, or none yet]. We want people to [donate, volunteer, come to events]. What would you suggest, and what would it cost?",
     title: "Websites that help people help you",
     lead: "People who care about your cause want to see the work, know their gift is in good hands and find an easy way to join in.",
     project: "stories",

@@ -4,7 +4,9 @@ import Film from "@/components/site/Film";
 import Guide from "@/components/site/Guide";
 import Make from "@/components/site/Make";
 import Tale from "@/components/site/Tale";
-import { Asks, BigQuote, Figures, Fiverr, Page, Piece, Portrait, Prices } from "@/components/site/ui";
+import Figures from "@/components/site/Figures";
+import Voices from "@/components/site/Voices";
+import { Asks, Fiverr, Page, Piece, Portrait, Prices } from "@/components/site/ui";
 import { audiences, faqs } from "@/lib/content";
 import { project } from "@/lib/projects";
 
@@ -44,10 +46,14 @@ export default function Home() {
         </div>
       </section>
 
-      <BigQuote id="kathy">
-        <div style={{ marginTop: "clamp(56px, 8vw, 120px)" }}><Figures /></div>
-        <p style={{ marginTop: 40 }}><Link href="/reviews" className="link">Read more reviews</Link></p>
-      </BigQuote>
+      <section className="band on-panel" id="reviews">
+        <div className="wrap">
+          <h2 className="d2">What worries you?<br />Here&apos;s what clients say.</h2>
+          <Voices />
+          <div style={{ marginTop: "clamp(64px, 8vw, 128px)" }}><Figures /></div>
+          <p style={{ marginTop: 40 }}><Link href="/reviews" className="link">Read all the reviews</Link></p>
+        </div>
+      </section>
 
       <Portrait title={<h2 className="d2">You message me.<br />I answer.</h2>}>
         <p className="t1" style={{ margin: "24px 0 16px" }}>No sales team and no ticket number. I read what you send, usually reply within the hour, and tell you honestly what your website needs and what it doesn&apos;t.</p>
