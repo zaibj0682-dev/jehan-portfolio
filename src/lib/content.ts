@@ -402,7 +402,7 @@ export const extras: [string, string, string?][] = [
   ["Figma to website", "Already have a design? I build it to match."],
   ["Free guide download", "People leave their email and get your guide or e-book straight away."],
   ["Flyers and business cards", "Designed to match your website, ready to print or share."],
-  ["Social media profiles", "Facebook and Instagram pages set up to match your business. I don't run them day to day."],
+  ["Social media profiles", "Facebook and Instagram pages set up to match your business. Regular posts and videos are a separate monthly job."],
   ["Advice call", "Time to talk through your website or your plans on a call.", "From $80"],
   ["How-to video", "A recording that shows you how to edit your own site.", "$50"],
 ];

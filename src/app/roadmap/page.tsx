@@ -41,10 +41,10 @@ export default function Roadmap() {
       <section className="road-ready">
         <div className="wrap">
           <div>
-            <h2 className="d2">Already busy? Don&apos;t wait for stage five.</h2>
-            <p className="t1 measure">If people already call and message you, analytics, AI answers and an agent can start together. Choose what you need and see what it comes to.</p>
+            <h2 className="d2">Turn this into your own plan.</h2>
+            <p className="t1 measure">Already busy? You don&apos;t have to wait for stage five. Answer six questions and see what to start now, with what you can spend.</p>
           </div>
-          <Link href="/pricing#together" className="btn">Put it together</Link>
+          <Link href="/plan" className="btn">Make my plan</Link>
         </div>
       </section>
       <section className="band" id="maths">

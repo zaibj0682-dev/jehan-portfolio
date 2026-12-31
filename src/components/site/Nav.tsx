@@ -16,6 +16,7 @@ const main = [
 ];
 /** Worth finding, but not worth a place in the bar. */
 const more = [
+  ["/plan", "Plan your next step"],
   ["/roadmap", "Business roadmap"],
   ["/case-study", "A client story"],
 ];

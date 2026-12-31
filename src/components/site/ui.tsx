@@ -50,6 +50,7 @@ export function Page({ children, title = "Tell me about your business.", body = 
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/how-it-works">How it works</Link></li>
               <li><Link href="/answers">Answers</Link></li>
+              <li><Link href="/plan">Plan your next step</Link></li>
               <li><Link href="/roadmap">Business roadmap</Link></li>
               <li><Link href="/case-study">A client story</Link></li>
               <li><Link href="/reviews">Reviews</Link></li>

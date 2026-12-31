@@ -20,6 +20,16 @@ export default function Home() {
       <Film />
       <Tale />
 
+      <section className="road-ready">
+        <div className="wrap">
+          <div>
+            <h2 className="d2">Already have your website?</h2>
+            <p className="t1 measure">Answer six short questions and get a six month plan to bring people in, answer them faster and win them back. It fits what you can spend.</p>
+          </div>
+          <Link href="/plan" className="btn">Make my plan</Link>
+        </div>
+      </section>
+
       <section className="band" id="guide">
         <div className="wrap">
           <h2 className="d2">What&apos;s stopping your website from bringing you work?</h2>
