@@ -13,7 +13,6 @@ export default function Story({ slug }: { slug: string }) {
         <div className="wrap">
           <h1 className="d1">{p.name}</h1>
           <p className="t1">{s.intro}</p>
-          {p.live && <div className="row"><a href={p.live} target="_blank" rel="noopener noreferrer" className="link">Visit the website</a></div>}
         </div>
       </section>
       <Stage p={p} />

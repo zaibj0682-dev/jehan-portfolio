@@ -7,6 +7,7 @@ const description = "A custom-coded product website for nail salon software, wit
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: false, follow: true }, // client names stay out of Google
   alternates: { canonical: "/work/lotusledger" },
   openGraph: { title, description, url: "/work/lotusledger" },
   twitter: { card: "summary_large_image", title, description },

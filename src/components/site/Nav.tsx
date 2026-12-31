@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { audiences, care, FIVERR, services } from "@/lib/content";
 import { projects } from "@/lib/projects";
+import CopyMessage from "./CopyMessage";
 
 const main = [
   ["/work", "Work"],
@@ -15,7 +16,7 @@ const main = [
 const needs = [...services.map((s) => ({ href: `/services/${s.slug}`, ...s })), { href: "/care-plans", ...care }];
 
 /** The right-hand side of the menu: shows what the link under the pointer leads to. */
-function Preview({ href }: { href: string }) {
+function Preview({ href, onPointerEnter }: { href: string; onPointerEnter: () => void }) {
   const need = needs.find((n) => n.href === href);
   const who = audiences.find((a) => `/for/${a.slug}` === href);
   const p = projects.find((x) => x.slug === (need?.project ?? who?.project));
@@ -28,7 +29,7 @@ function Preview({ href }: { href: string }) {
     );
   }
   return (
-    <div className="menu-peek" key={href}>
+    <div className="menu-peek" key={href} onPointerEnter={onPointerEnter}>
       {p && (
         <div className="menu-shot" style={{ background: p.field }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,8 +37,11 @@ function Preview({ href }: { href: string }) {
         </div>
       )}
       <p className={p ? "t2" : "d3"}>{need ? need.hook : who!.title}</p>
-      <p className="soft">{need ? need.teaser : p?.line}</p>
-      {need && <p className="t2">{need.price}</p>}
+      <p className="soft">{need ? need.teaser : who!.who}</p>
+      <div className="menu-act">
+        {need && <p className="t2">{need.price}</p>}
+        <CopyMessage plain message={(need ?? who!).message} about={(need ?? who!).name} />
+      </div>
     </div>
   );
 }
@@ -49,11 +53,13 @@ export default function Nav() {
   const [part, setPart] = useState("");
   const ref = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const peekTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openedAt = useRef(0);
   const pinned = useRef(false); // opened by a click, so it stays until closed on purpose
 
   const show = (to: "" | "services" | "sheet") => {
     clearTimeout(timer.current);
+    clearTimeout(peekTimer.current);
     setPeek("");
     setPart(["/services", "/care-plans", "/for/"].some((x) => path.startsWith(x)) ? "services" : "");
     setOpen(to);
@@ -90,7 +96,14 @@ export default function Nav() {
   const at = (href: string) => path === href || path.startsWith(`${href}/`);
   const inServices = at("/services") || at("/for") || at("/care-plans");
   const here = (href: string) => (path === href ? ("page" as const) : undefined);
-  const hover = (href: string) => ({ onPointerEnter: () => setPeek(href), onFocus: () => setPeek(href) });
+  // A short wait, so the preview doesn't change while the pointer crosses other links on its way there.
+  const hover = (href: string) => ({
+    onPointerEnter: () => {
+      clearTimeout(peekTimer.current);
+      peekTimer.current = setTimeout(() => setPeek(href), peek ? 130 : 0);
+    },
+    onFocus: () => setPeek(href),
+  });
 
   return (
     <header
@@ -150,7 +163,7 @@ export default function Nav() {
                   ))}
                 </ul>
               </div>
-              <Preview href={peek} />
+              <Preview href={peek} onPointerEnter={() => clearTimeout(peekTimer.current)} />
               <p className="menu-foot">
                 <Link href="/#guide" onClick={close} className="link">Help me choose</Link>
                 <Link href="/services" onClick={close} className="link">See all services and prices</Link>

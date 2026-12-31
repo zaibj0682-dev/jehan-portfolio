@@ -7,7 +7,7 @@ import { Asks, BigQuote, Figures, Fiverr, Page, Piece, Portrait, Prices } from "
 import { audiences, faqs } from "@/lib/content";
 import { project } from "@/lib/projects";
 
-const shown = ["blissthaispa", "fashionablyfab", "lotusledger", "penguinkeys"];
+const shown = ["maxstone", "blissthaispa", "fashionablyfab", "elite-court-martial-defense"];
 
 export default function Home() {
   return (

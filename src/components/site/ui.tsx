@@ -4,6 +4,7 @@ import type { Project } from "@/lib/projects";
 import Nav from "./Nav";
 import Lit from "./Lit";
 import Shot from "./Shot";
+import CopyMessage from "./CopyMessage";
 import Starter from "./Starter";
 import "./site.css";
 
@@ -100,17 +101,13 @@ export function Piece({ p }: { p: Project }) {
     <>
       <div className="piece-field" style={{ background: p.field }}><Shot shot={p.shot} /></div>
       <div className="piece-words">
-        <h3 className="d3">{p.name}</h3>
-        <p className="soft">{p.kind}</p>
+        <h3 className="d3">{p.kind}</h3>
         <p className="measure" style={{ marginTop: 6 }}>{p.line}</p>
-        {(p.story || p.live) && <span><span className="link">{p.story ? "Read the story" : "Visit the website"}</span></span>}
+        {p.story && <span><span className="link">Read the story</span></span>}
       </div>
     </>
   );
-  if (!p.story && !p.live) return <div className="piece">{inner}</div>;
-  return p.story
-    ? <Link href={`/work/${p.slug}`} className="piece">{inner}</Link>
-    : <a href={p.live} target="_blank" rel="noopener noreferrer" className="piece">{inner}</a>;
+  return p.story ? <Link href={`/work/${p.slug}`} className="piece">{inner}</Link> : <div className="piece">{inner}</div>;
 }
 
 export function Asks({ title, items }: { title: string; items: [string, string][] }) {
@@ -154,14 +151,32 @@ export function Doors() {
   return (
     <div className="doors">
       {[...services, care].map((s) => (
-        <Link key={s.name} href={s === care ? "/care-plans" : `/services/${s.slug}`} className="door">
-          <span className="door-hook">{s.hook}</span>
-          <span>
+        <div key={s.name} className="door">
+          <Link href={s === care ? "/care-plans" : `/services/${s.slug}`} className="door-hook cover">{s.hook}</Link>
+          <div>
             <strong className="t1">{s.name}</strong>
             <span className="soft door-body">{s.teaser}</span>
-          </span>
-          <span className="door-price">{s.price}</span>
-        </Link>
+          </div>
+          <div className="door-end">
+            <span className="door-price">{s.price}</span>
+            <CopyMessage message={s.message} about={s.name} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The kinds of business I know, each with its own page and first message. */
+export function Whos() {
+  return (
+    <div className="whos">
+      {audiences.map((a) => (
+        <div key={a.slug} className="who">
+          <Link href={`/for/${a.slug}`} className="d3 cover">{a.name}</Link>
+          <p className="soft">{a.who}</p>
+          <CopyMessage message={a.message} about={a.name} />
+        </div>
       ))}
     </div>
   );
@@ -182,16 +197,18 @@ export function Extras() {
 
 export function Prices() {
   const list = [
-    { name: "One page", price: "$250", body: "For one offer, or a first step online.", items: ["Up to five sections", "One clear next step", "Works properly on phones", "Can grow into a full website"] },
-    { name: "Business website", price: "$500", body: "What most small businesses need.", items: ["Up to five pages", "Designed for your business", "Works properly on phones", "Basic Google setup"] },
-    { name: "Bigger website", price: "$750", body: "When you have more to explain.", items: ["Up to eight pages", "A page for each service", "Booking or email list connected", "Basic Google setup"] },
+    { name: "One page", price: "$250", most: "$250 to $400", body: "For one offer, or a first step online.", items: ["Up to five sections", "One clear next step", "Works properly on phones", "Can grow into a full website"] },
+    { name: "Business website", price: "$500", most: "$500 to $800", body: "What most small businesses need.", items: ["Up to five pages", "Designed for your business", "Works properly on phones", "Basic Google setup"] },
+    { name: "Bigger website", price: "$650", most: "$650 to $900", body: "When you have more to explain.", items: ["Up to eight pages", "A page for each service", "Booking or email list connected", "Basic Google setup"] },
+    { name: "Large website", price: "$900", most: "$900 to $1,800", body: "For many services, places or products.", items: ["Nine to twelve pages", "Menus that keep it easy to use", "Old content moved across", "Basic Google setup"] },
   ];
   return (
-    <div className="prices">
+    <div className="prices prices-4">
       {list.map((p) => (
         <div key={p.name} className="price">
           <h3 className="t2">{p.name}</h3>
           <p className="price-figure"><span className="t1">From </span>{p.price}</p>
+          <p className="t1">Most pay {p.most}</p>
           <p className="soft">{p.body}</p>
           <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
           <Fiverr>Ask about this</Fiverr>

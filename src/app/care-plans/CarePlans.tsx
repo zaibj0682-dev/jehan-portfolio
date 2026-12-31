@@ -4,7 +4,7 @@ import { care } from "@/lib/content";
 const plans = [
   {
     name: "Basic",
-    price: "$75",
+    price: "$100",
     summary: "Keeps your website updated, backed up and working.",
     features: [
       "WordPress, theme and plugin updates",
@@ -17,7 +17,7 @@ const plans = [
   },
   {
     name: "Premium",
-    price: "$150",
+    price: "$180",
     summary: "Everything in Basic, plus time for changes and a clear view of how you appear on Google.",
     features: [
       "Everything in Basic",
@@ -92,7 +92,7 @@ export default function CarePlans() {
   return (
     <Page message={care.message} title="Not sure which plan you need?" body="Send me your website link. I'll take a look and tell you which plan fits, or if you don't need one yet.">
       <Crumb up="/services" label="Services" here="Monthly care" />
-      <Opening title="Your website, looked after every month" lead="WordPress care from $75 a month. I handle the updates, backups, checks and small edits, then show you exactly what was done.">
+      <Opening title="Your website, looked after every month" lead="WordPress care from $100 a month. I handle the updates, backups, checks and small edits, then show you exactly what was done.">
         <Fiverr>Ask about a care plan</Fiverr>
         <a href="#plans" className="link">Compare plans</a>
       </Opening>

@@ -52,16 +52,16 @@ export default function Make() {
                 </li>
               ))}
             </ol>
-            <p className="small make-note">Lotus Ledger is a real client. You can see the finished website at lotusledger.io.</p>
+            <p className="small make-note">This is a real website I made for a company that sells software to nail salons.</p>
           </div>
           <div className="make-scene">
             <div className="make-window">
-              <p className="film-address">{on === n - 1 ? "lotusledger.io" : on === 2 ? "First draft" : on === 1 ? "The plan" : "An example conversation"}</p>
+              <p className="film-address">{on === n - 1 ? "The finished website" : on === 2 ? "First draft" : on === 1 ? "The plan" : "An example conversation"}</p>
               <div className="make-view">
                 <Plan at={wide} name="is-wide" />
                 <Plan at={tall} name="is-tall" />
                 <motion.div className="make-draft" style={{ clipPath: draft }} aria-hidden><Picture /></motion.div>
-                <motion.div className="make-colour" style={{ clipPath: colour }}><Picture alt="The finished Lotus Ledger website, software for nail salons" /></motion.div>
+                <motion.div className="make-colour" style={{ clipPath: colour }}><Picture alt="The finished website for a company that sells software to nail salons" /></motion.div>
                 <motion.i className="make-edge" style={{ left: edge, opacity: edgeOn }} aria-hidden />
                 <div className="make-chat">
                   <p>Hi Jehan. I have an idea for nail salon software, but no words and no pictures. Can you make the website?</p>

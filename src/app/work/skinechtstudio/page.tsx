@@ -7,6 +7,7 @@ const description = "A calm, elegant website for a premium skincare studio, with
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: false, follow: true }, // client names stay out of Google
   alternates: { canonical: "/work/skinechtstudio" },
   openGraph: { title, description, url: "/work/skinechtstudio", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title, description },

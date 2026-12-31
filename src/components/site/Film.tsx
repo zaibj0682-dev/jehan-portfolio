@@ -63,18 +63,18 @@ export default function Film() {
           </div>
         </motion.div>
         <motion.div className="film-tile" style={{ scale, x: left, y }} aria-hidden>
-          <Site name="bliss" phone="bliss-m" alt="" address="blissthaispa.ca" />
+          <Site name="bliss" phone="bliss-m" alt="" address="Massage spa" />
         </motion.div>
         <motion.div className="film-tile" style={{ scale, x: right, y }} aria-hidden>
-          <Site name="lotus" phone="lotus-m" alt="" address="lotusledger.io" />
+          <Site name="lotus" phone="lotus-m" alt="" address="Salon software" />
         </motion.div>
         <motion.div className="film-tile" style={{ scale, y }}>
-          <Site name="panel" phone="panel-m" alt="The Panel Paramedics website, a solar repair company" address="panelparamedics.com">
+          <Site name="panel" phone="panel-m" alt="The website of a solar repair company" address="Solar repair">
             {(img) => <motion.div ref={page} style={{ y: inner }}>{img}</motion.div>}
           </Site>
         </motion.div>
         <motion.p className="film-tag" style={{ opacity: tag }}>
-          <strong>Panel Paramedics repairs solar panels.</strong> I made the website.
+          <strong>This company repairs solar panels.</strong> I made the website.
         </motion.p>
       </motion.div>
     </section>

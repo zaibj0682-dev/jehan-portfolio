@@ -8,10 +8,10 @@ export const reviews: Record<string, Review> = {
   unit: { text: "He was extremely responsive and answered all my questions clearly and went above and beyond what we expected for our project.", by: "unit_a", from: "United States" },
   jfalcao: { text: "Jehan was able to fix my website and upgrade few functionalities. I appreciated the speed and quality. He reframed the asks to ensure the communication was clear.", by: "jfalcao103", from: "United States" },
   vitalis: { text: "He made sure all my revisions were made and even when I asked for things to be done a second and third time. I am very particular about things and the final outcome was exactly as I imagined.", by: "vitaliscrc", from: "United States" },
-  alaric: { text: "Excellent service and patience with all my questions and revisions.", by: "alaric_piette", from: "United States" },
+  alaric: { text: "Excellent service and patience with all my questions and revisions.", by: "Alaric", from: "United States" },
   bowser: { text: "He asked questions and after he prepared the site, worked with us to refine it and add everything we wanted.", by: "jimbowser", from: "United States" },
   jimetling: { text: "My website looks as good as anyone else in the field. Instant credibility.", by: "jimetling", from: "United States" },
-  johnny: { text: "He took our ideas and turned them into a clean, professional site we're really proud of. He was quick to respond, polite and patient through several rounds of revisions, and he went above and beyond on launch day, helping with the domain, SSL and email setup.", by: "johnnywall90", from: "Stormproof Exteriors, Canada" },
+  johnny: { text: "He took our ideas and turned them into a clean, professional site we're really proud of. He was quick to respond, polite and patient through several rounds of revisions, and he went above and beyond on launch day, helping with the domain, SSL and email setup.", by: "johnnywall90", from: "Home exteriors company, Canada" },
   ez: { text: "He took the time to understand what I wanted, handled my revisions, and delivered a clean, professional website that represents my business well.", by: "ez_lends", from: "United States" },
   clay: { text: "I did not expect such a well done site. Things got done so quick, to the theme of my company and looks so professional.", by: "claynoah998", from: "United States" },
   unipro: { text: "Jehan designed a really great 1st draft. Only required one slight modification that I requested. Delivery was on time and website was what we asked for.", by: "unipro1", from: "United States" },
@@ -60,7 +60,7 @@ export const services: Service[] = [
     getTitle: "What happens to your old site",
     get: ["It stays online while I build the new one", "Your web address stays the same", "Good words and photos are carried across", "Old page links are pointed to the new pages", "You approve the new site before anything switches"],
     price: "From $500",
-    priceNote: "For up to five pages. Up to eight pages starts from $750. The price is fixed before I start.",
+    priceNote: "For up to five pages. Most come to between $500 and $800. Six to eight pages usually cost $650 to $900. The price is fixed before I start.",
     review: "jimetling",
     message: "Hi Jehan. My website is [address]. I run a [type of business] and the site looks out of date. I'd like a new design. What would you suggest, and what would it cost?",
     faqs: [
@@ -86,7 +86,7 @@ export const services: Service[] = [
     getTitle: "What you'll have at the end",
     get: ["Up to five pages, such as Home, About, Services and Contact", "A design made for your business", "Your domain, hosting and security certificate set up with you", "A contact form that has been tested", "A layout that works properly on phones", "Full access, so you can change things yourself"],
     price: "From $500",
-    priceNote: "For up to five pages. If one page is enough for now, that starts from $250, and you can add more later.",
+    priceNote: "For up to five pages. Most come to between $500 and $800. If one page is enough for now, that starts from $250, and you can add more later.",
     review: "ez",
     message: "Hi Jehan. I run a [type of business] in [place] and I don't have a website yet. I need people to be able to [call, book or ask for a quote]. What would you suggest, and what would it cost?",
     faqs: [
@@ -112,7 +112,7 @@ export const services: Service[] = [
     getTitle: "What's on the page",
     get: ["Up to five sections, in an order that makes sense", "A headline that says what you offer", "A form, a booking link or a payment button", "A layout that works properly on phones", "Your own domain connected"],
     price: "From $250",
-    priceNote: "For one page. Two or three pages usually come to about $450. You'll have the exact price before I start.",
+    priceNote: "For one page. Most come to between $250 and $400. Two or three pages usually cost $350 to $500. You'll have the exact price before I start.",
     review: "unipro",
     message: "Hi Jehan. I need one page for [the offer, event or book]. I want people to [sign up, buy or book]. I'd like it online by [date]. What would it cost?",
     faqs: [
@@ -138,7 +138,7 @@ export const services: Service[] = [
     getTitle: "What gets set up",
     get: ["Your products, sorted so people can find them", "Payments, connected to your own account", "Delivery areas and prices", "Order emails to you and your customers", "A test order from start to finish", "A short lesson on adding products yourself"],
     price: "From $650",
-    priceNote: "For a Shopify or WooCommerce store. The number of products, delivery rules and anything custom decide the final price, and it's fixed before I start.",
+    priceNote: "For a Shopify or WooCommerce store. Small stores usually come to between $650 and $850. Bigger ones, with nine pages or more, usually cost $900 to $1,500. It's fixed before I start.",
     review: "clay",
     message: "Hi Jehan. I want to sell [products] online. I have about [number] products and I deliver to [places]. Would you suggest Shopify or WooCommerce, and what would it cost?",
     faqs: [
@@ -165,7 +165,7 @@ export const services: Service[] = [
     getTitle: "What gets set up",
     get: ["A page or funnel that collects enquiries", "Your calendar and booking link", "Automatic replies and reminders", "One list showing where each customer is up to", "A full test with a pretend customer"],
     price: "From $250",
-    priceNote: "For one page with a form and an automatic reply. With booking, reminders and follow-up messages, expect about $450 or more. Tools such as GoHighLevel charge their own monthly fee, and I'll tell you what it is first.",
+    priceNote: "For one page with a form and an automatic reply. Connecting a booking tool doesn't usually add to the price of a new website. Automatic reminders and follow-up messages usually take it to $450 or more. Tools such as GoHighLevel charge their own monthly fee, and I'll tell you what it is first.",
     review: "clay",
     message: "Hi Jehan. I run a [type of business] and I'm losing people because I can't reply fast enough. My website is [address]. Can you set up booking and automatic replies? What would it cost?",
     faqs: [
@@ -190,7 +190,7 @@ export const services: Service[] = [
     getTitle: "What you'll get",
     get: ["A new design on Wix, Wix Studio or Squarespace", "Phone layout checked page by page", "Contact form and newsletter sign-up", "Page titles and descriptions for Google", "Your domain connected", "A short guide to editing it"],
     price: "From $250",
-    priceNote: "For one page. Up to five pages starts from $500, the same as my other websites. You pay Wix or Squarespace directly for your plan.",
+    priceNote: "For one page. Up to five pages starts from $500 and six to eight from $650, the same as my other websites. You pay Wix or Squarespace directly for your plan.",
     review: "ez",
     message: "Hi Jehan. I made my own website on [Wix or Squarespace]. It's [address]. I'd like to keep using it, but it needs to look professional. What would you change, and what would it cost?",
     faqs: [
@@ -215,8 +215,8 @@ export const services: Service[] = [
     ],
     getTitle: "How it's built",
     get: ["We agree the screens and features first", "You see a working preview while I build", "Logins, payments and data access are tested before launch", "It runs on your own domain and accounts", "You get support after it goes live"],
-    price: "From $1,000",
-    priceNote: "For a small first version of up to three screens. Logins, a database and more screens usually take it to $2,000 or more, split into stages.",
+    price: "From $2,000",
+    priceNote: "For a first version with logins, payments and a dashboard for you. Bigger platforms, such as a marketplace, cost $4,000 or more. You pay in stages.",
     review: "unit",
     message: "Hi Jehan. I have an idea for an app that helps [who] to [do what]. People would need to [log in, pay or upload things]. What would a first version cost?",
     faqs: [
@@ -242,7 +242,7 @@ export const services: Service[] = [
     getTitle: "How I handle it",
     get: ["I look before I quote", "I take a backup before changing anything", "I tell you what caused it", "I test the fix with you", "I tell you how to stop it happening again"],
     price: "From $50",
-    priceNote: "For one small fix. Several problems together, or a more serious one, are usually about $100. If I can't fix it, you don't pay.",
+    priceNote: "For one small fix. Most repairs come to about $100. Several problems together, or a more serious one, usually cost $150 to $250. If I can't fix it, you don't pay.",
     review: "jessica",
     message: "Hi Jehan. Something is wrong with my website, [address]. What happens is [describe it]. It started [when]. Can you fix it, and what would it cost?",
     faqs: [
@@ -267,8 +267,8 @@ export const services: Service[] = [
     ],
     getTitle: "How the move goes",
     get: ["A full copy of your site before anything changes", "The new home is set up and tested first", "The switch happens at a quiet time for you", "Email, forms and the security padlock are checked", "Every login ends up in your name"],
-    price: "From $100",
-    priceNote: "For a simple move or setting up business email. Bigger sites get a fixed quote. Send me the link and I'll give you a price.",
+    price: "From $50",
+    priceNote: "For one small job, such as moving a domain. Business email is usually about $100, and moving a whole website $100 to $175. Send me the link and I'll give you a price.",
     review: "johnny",
     message: "Hi Jehan. I need help moving my [website, domain or email]. My website is [address] and it's with [company, if you know]. What would you need from me, and what would it cost?",
     faqs: [
@@ -284,17 +284,18 @@ export const care = {
   name: "Monthly care",
   hook: "I never want to think about updates again.",
   teaser: "Updates, backups, checks and small changes, done for you every month.",
-  price: "From $75 a month",
+  price: "From $100 a month",
   project: undefined as string | undefined,
   review: "jenn",
   message: "Hi Jehan. My website is [address] and it runs on [WordPress, if you know]. I'd like someone to look after the updates, backups and small changes. Which plan would suit me?",
 };
 export const hello = "Hi Jehan. I run a [type of business] in [place]. My website is [address, or I don't have one yet]. What's bothering me is [one sentence]. What would you suggest?";
 
-// Small jobs that go with a website. Prices are ones already quoted to clients.
+// Small jobs that go with a website. Prices come from past orders and quotes.
 export const extras: [string, string, string?][] = [
   ["Logo", "A simple, clean logo if you don't have one, in files you can use anywhere.", "$100"],
-  ["Second language", "An automatic translation button for visitors who don't read English.", "$100"],
+  ["Second language", "An automatic translation button for visitors who don't read English.", "$50"],
+  ["Extra page", "A new page on a website you already have, matched to the rest.", "From $100"],
   ["Google Business Profile", "Set up so you can appear on Google Maps and collect reviews.", "$80"],
   ["Google reviews on your site", "Your real reviews, shown where people decide."],
   ["Newsletter sign-up", "Connected to Mailchimp or the tool you use."],
@@ -308,10 +309,12 @@ export const extras: [string, string, string?][] = [
 export type Audience = {
   slug: string;
   name: string;
+  who: string; // examples, so people can spot themselves
+  message: string; // a first message the visitor can copy
   title: string;
   lead: string;
   project: string;
-  also?: string;
+  also: string[];
   asksTitle: string;
   asks: [string, string][];
   pages: [string, string][];
@@ -323,9 +326,12 @@ export const audiences: Audience[] = [
   {
     slug: "trades",
     name: "Trades and home services",
+    who: "Roofers, landscapers, cleaners, builders, movers",
+    message: "Hi Jehan. I run a [roofing, landscaping, cleaning] business in [place]. My website is [address, or I don't have one yet]. I want more people to call or ask for a quote. What would you suggest, and what would it cost?",
     title: "Websites for people who fix, build and install things",
     lead: "Your next customer has a problem at home and three names on their phone. Your website has about a minute to show you're real, nearby and good at this.",
     project: "panelparamedics",
+    also: ["maxstone", "quality-value-roofing", "craftsmans-vault"],
     asksTitle: "What a homeowner checks before calling",
     asks: [
       ["Do they do my kind of job?", "One page for each service, named the way customers say it. \"Leaking roof\", not \"roofing solutions\"."],
@@ -340,10 +346,12 @@ export const audiences: Audience[] = [
   {
     slug: "wellness",
     name: "Spas, salons and clinics",
+    who: "Spas, dentists, therapists, skincare, massage",
+    message: "Hi Jehan. I run a [spa, salon, clinic] in [place]. My website is [address, or I don't have one yet]. I want people to see my treatments and book online. I take bookings with [app, phone or nothing yet]. What would you suggest, and what would it cost?",
     title: "Websites that feel like walking through your door",
     lead: "People are choosing somewhere to be looked after. They want to know what will happen, what it costs and whether they'll feel comfortable. Then they want to book.",
     project: "blissthaispa",
-    also: "skinechtstudio",
+    also: ["baltimore-smile-studio", "nature-connections"],
     asksTitle: "What a new client wants to know",
     asks: [
       ["Which treatment is right for me?", "A clear page for each one: what it is, how long it takes and who it suits."],
@@ -356,12 +364,34 @@ export const audiences: Audience[] = [
     review: "clay",
   },
   {
+    slug: "professional-services",
+    name: "Law, finance and consulting",
+    who: "Lawyers, accountants, advisers, consultants, HR",
+    message: "Hi Jehan. I run a [law firm, accounting practice, consultancy] in [place]. My website is [address, or I don't have one yet]. I want people to trust us and ask for a consultation. What would you suggest, and what would it cost?",
+    title: "Websites for people who are paid for good advice",
+    lead: "Someone is about to trust you with their money, their company or their case. Before they call, they want to know who you are and whether you've handled this before.",
+    project: "elite-court-martial-defense",
+    also: ["lombardo-business-partners", "grow-accounting"],
+    asksTitle: "What a careful client checks first",
+    asks: [
+      ["Do they handle my situation?", "A page for each service, described the way a client would say it, without the jargon."],
+      ["Who would I be dealing with?", "Real photos, qualifications and a few human lines about each person."],
+      ["Can I trust them?", "Memberships, licences, experience and client reviews you have permission to use."],
+      ["What happens if I get in touch?", "One clear way to ask for a consultation, and a line about what happens next."],
+    ],
+    pages: [["Home", "Who you help and how to start"], ["Services", "A page for each main one"], ["About", "The people and their experience"], ["Questions", "What clients always ask, answered plainly"], ["Contact", "Phone, form and office"]],
+    tip: "Write down the five questions every new client asks you. Your answers are the best pages your website could have.",
+    review: "alaric",
+  },
+  {
     slug: "coaches-and-authors",
     name: "Coaches, authors and speakers",
+    who: "Life and business coaches, writers, speakers, teachers",
+    message: "Hi Jehan. I'm a [coach, author, speaker] and I help [who]. My website is [address, or I don't have one yet]. I want people to [book a call, buy my book, join my list]. What would you suggest, and what would it cost?",
     title: "Websites for people who are the business",
     lead: "When you are what people are buying, a template with your photo dropped in won't do. It should sound like you, and make the next step obvious.",
     project: "fashionablyfab",
-    also: "cognitrex",
+    also: ["cognitrex", "teja-anand", "two-steps-ahead"],
     asksTitle: "What people want from your website",
     asks: [
       ["Who is this person?", "A strong photo and one honest sentence about who you help. Your life story can wait for the about page."],
@@ -376,10 +406,12 @@ export const audiences: Audience[] = [
   {
     slug: "property",
     name: "Property and real estate",
+    who: "Apartments, agents, home designers, land",
+    message: "Hi Jehan. I need a website for [one building, my listings, my design business] in [place]. My website is [address, or I don't have one yet]. I want people to [book a tour, ask about a property]. What would you suggest, and what would it cost?",
     title: "Websites that get people through the front door",
     lead: "Whether it's one building or a list of properties, people want to see the place, understand where it is and arrange a visit.",
     project: "neptune",
-    also: "landbeagle",
+    also: ["ck-luxe-design", "landbeagle"],
     asksTitle: "What a buyer or renter looks for",
     asks: [
       ["What does it really look like?", "Large, honest photos that load quickly. Rooms first, then the building."],
@@ -390,6 +422,26 @@ export const audiences: Audience[] = [
     pages: [["Home", "The property at its best"], ["Homes or listings", "What's available"], ["Features", "What's included"], ["Area", "What living there is like"], ["Book a tour", "One short form"]],
     tip: "Start with one property and one page if that's all you need. It can grow into full listings with search later.",
     review: "ez",
+  },
+  {
+    slug: "nonprofits",
+    name: "Nonprofits and churches",
+    who: "Charities, foundations, churches, community groups",
+    message: "Hi Jehan. I help run [name], a [nonprofit, church, community group] in [place]. Our website is [address, or we don't have one yet]. We want people to [donate, volunteer, come to events]. What would you suggest, and what would it cost?",
+    title: "Websites that help people help you",
+    lead: "People who care about your cause want to see the work, know their gift is in good hands and find an easy way to join in.",
+    project: "stories",
+    also: ["being-egypt-cares"],
+    asksTitle: "What a supporter wants to know",
+    asks: [
+      ["What do you actually do?", "One plain sentence and real photos of the work, before the mission statement."],
+      ["Does it make a difference?", "A few honest numbers or one person's story, shared with their permission."],
+      ["How do I give?", "A donate button on every page, connected to the service you already use."],
+      ["Can I help in another way?", "Volunteering, events and partnerships, each with a simple next step."],
+    ],
+    pages: [["Home", "The cause, the work and how to help"], ["What we do", "Your programmes in plain words"], ["Get involved", "Volunteer, partner or attend"], ["News and events", "Easy for your team to update"], ["Donate", "Short, clear and safe"]],
+    tip: "Ask one person you've helped if you can tell their story. It will do more than a page of statistics.",
+    review: "keldan",
   },
 ];
 

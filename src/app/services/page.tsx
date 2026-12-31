@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { Doors, Extras, Opening, Onward, Page } from "@/components/site/ui";
-import { audiences } from "@/lib/content";
+import { Doors, Extras, Opening, Onward, Page, Whos } from "@/components/site/ui";
 import { meta } from "@/lib/meta";
 
 export const metadata = meta("/services", "Website services", "Websites, landing pages, online stores, booking and follow-up, web apps, repairs, moves and monthly care for small businesses.");
@@ -8,12 +6,12 @@ export const metadata = meta("/services", "Website services", "Websites, landing
 export default function Services() {
   return (
     <Page>
-      <Opening title="Which one sounds like you?" lead="Pick the closest. If it's a bit of everything, just message me and describe it." />
+      <Opening title="Which one sounds like you?" lead="Pick the closest. Copy the message next to it, fill in the brackets and send it to me." />
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}>
         <div className="wrap">
           <Doors />
-          <h2 className="t2" style={{ margin: "72px 0 18px" }}>Or start with what you do</h2>
-          <div className="chips">{audiences.map((a) => <Link key={a.slug} href={`/for/${a.slug}`} className="chip">{a.name}</Link>)}</div>
+          <h2 className="d2" style={{ marginTop: "clamp(72px, 8vw, 128px)" }}>Or start with what you do</h2>
+          <Whos />
         </div>
       </section>
       <section className="band on-panel">

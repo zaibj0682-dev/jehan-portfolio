@@ -1,18 +1,16 @@
-import { Opening, Onward, Page, Piece } from "@/components/site/ui";
+import { Opening, Onward, Page } from "@/components/site/ui";
+import WorkList from "@/components/site/WorkList";
 import { meta } from "@/lib/meta";
-import { projects } from "@/lib/projects";
 
-export const metadata = meta("/work", "Websites I've made", "Websites for a solar repair company, spas, a lifestyle writer, apartments, online stores and more, designed and built by Jehan Zaib.");
+export const metadata = meta("/work", "Websites I've made", "Websites for roofers, landscapers, dentists, spas, coaches, lawyers, accountants, nonprofits, property and online stores, designed and built by Jehan Zaib.");
 
 export default function Work() {
   return (
     <Page>
-      <Opening title="Websites I've made" lead="Solar repair, spas, an author, apartments, shops. Find the one closest to yours and see how it was done." />
+      <Opening title="Websites I've made" lead="Roofers, dentists, spas, coaches, lawyers, nonprofits. Find the ones closest to yours. If you'd like to see one live, ask me and I'll send you the link." />
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}>
         <div className="wrap">
-          <div className="work-grid" style={{ marginTop: 0 }}>
-            {projects.map((p) => <Piece key={p.slug} p={p} />)}
-          </div>
+          <WorkList />
         </div>
       </section>
       <Onward to={[

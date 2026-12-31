@@ -1,0 +1,5 @@
+{
+  "headers": [
+    { "source": "/images/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

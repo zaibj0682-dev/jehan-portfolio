@@ -7,6 +7,7 @@ const description = "How a five-page website for lifestyle writer Natasha Carrol
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: false, follow: true }, // client names stay out of Google
   alternates: { canonical: "/work/fashionablyfab" },
   openGraph: { title, description, url: "/work/fashionablyfab" },
   twitter: { card: "summary_large_image", title, description },

@@ -3,14 +3,14 @@ import { Asks, Opening, Onward, Page, Prices } from "@/components/site/ui";
 import { services } from "@/lib/content";
 import { meta } from "@/lib/meta";
 
-export const metadata = meta("/pricing", "Website prices", "One page from $250, business websites from $500, stores from $650, fixes from $50 and care from $75 a month. What changes the price and what it costs to run.");
+export const metadata = meta("/pricing", "Website prices", "One page from $250, business websites from $500, stores from $650, fixes from $50 and care from $100 a month. What changes the price and what it costs to run.");
 
 const other = services.filter((s) => ["online-store", "booking-and-follow-up", "web-app", "repair", "moves-and-email"].includes(s.slug));
 const running: [string, string, string][] = [
   ["Your web address", "About $10 a year", "Paid to the company you register it with. It stays in your name."],
   ["Hosting", "About $10 a month", "Paid to the hosting company. This keeps your site online."],
   ["Paid tools", "Often nothing", "Some booking or store tools charge. I'll tell you before we start."],
-  ["Care plan", "From $75 a month", "Optional. Updates, backups, checks and small edits done for you."],
+  ["Care plan", "From $100 a month", "Optional. Updates, backups, checks and small edits done for you."],
   ["Small fixes", "From $50", "When you need something now and then."],
 ];
 const changes: [string, string][] = [
@@ -24,7 +24,7 @@ export default function Pricing() {
   return (
     <Page title="Want an exact price?" body="Tell me what you do and roughly what you need. I'll send you a figure, not a sales call.">
       <Opening title="What it costs" lead="One price, agreed before I start. If you ask for something extra later, I tell you what it costs before I do it." />
-      <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}><div className="wrap" style={{ marginTop: "-40px" }}><Prices /><p className="t1 measure" style={{ marginTop: 40 }}>Most five-page websites come to between $500 and $750. More than eight pages usually starts at about $1,000. You get the exact figure before you order.</p></div></section>
+      <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}><div className="wrap" style={{ marginTop: "-40px" }}><Prices /><p className="t1 measure" style={{ marginTop: 40 }}>&ldquo;Most pay&rdquo; is what clients with websites that size paid me in 2026. You get your exact figure before you order.</p></div></section>
       <section className="band on-panel">
         <div className="wrap split">
           <h2 className="d2 stick">Everything else</h2>

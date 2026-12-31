@@ -20,14 +20,13 @@ export default async function AudiencePage(props: Props) {
   const a = await find(props);
   const p = project(a.project);
   return (
-    <Page>
+    <Page message={a.message}>
       <Crumb up="/services" label="Services" here={a.name} />
       <Opening title={a.title} lead={a.lead}><Fiverr /></Opening>
       <Stage p={p} />
       <div className="wrap">
         <p className="small" style={{ paddingTop: 14 }}>
-          {p.name}. {p.line}{" "}
-          {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>Visit it</a>}
+          {p.kind}. {p.line}
         </p>
       </div>
       <section className="band">
@@ -52,14 +51,12 @@ export default async function AudiencePage(props: Props) {
         </div>
       </section>
       <BigQuote id={a.review} />
-      {a.also && (
-        <section className="band">
-          <div className="wrap split" style={{ alignItems: "center" }}>
-            <h2 className="d2">Another one in your line of work</h2>
-            <Piece p={project(a.also)} />
-          </div>
-        </section>
-      )}
+      <section className="band">
+        <div className="wrap">
+          <h2 className="d2">More in your line of work</h2>
+          <div className="work-more" data-n={a.also.length}>{a.also.map((x) => <Piece key={x} p={project(x)} />)}</div>
+        </div>
+      </section>
       <Onward to={[["/pricing", "What it costs", "Prices for building it and for running it."], ["/services", "Not quite you?", "See everything I do."]]} />
     </Page>
   );

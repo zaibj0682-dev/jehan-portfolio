@@ -3,7 +3,7 @@ import CarePlans from "./CarePlans";
 
 const title = "WordPress Care Plans: Monthly Website Maintenance | Jehan Zaib";
 const description =
-  "Monthly WordPress maintenance from $75. Updates, backups, security and form checks, small edits, and a clear report of what was done.";
+  "Monthly WordPress maintenance from $100. Updates, backups, security and form checks, small edits, and a clear report of what was done.";
 
 export const metadata: Metadata = {
   title,

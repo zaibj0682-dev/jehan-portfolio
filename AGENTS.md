@@ -23,7 +23,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Next.js App Router with static export, React 19, Tailwind 4, Framer Motion, Lenis. Do not run `npm run build` while the dev server is running: they share `.next`.
 
 ## Where things are
-- `src/lib/projects.ts`: client projects, their colours and case study text. Set `live` only if the site loads without a warning.
+- `src/lib/projects.ts`: client projects, their colours and case study text. `group` decides which filter it appears under on the Work page.
 - `src/lib/content.ts`: services, audiences, reviews, steps, FAQs.
 - `src/lib/meta.ts` and `src/lib/og.tsx`: page metadata and case study share images.
 - `src/components/site/`: everything the pages use. `site.css` (all styles), `Nav`, `Film` (homepage opening), `Tale` (phone story), `Shot` (site scrolling in a frame), `Story` (case study template), `ui` (shared sections).
@@ -36,3 +36,6 @@ Next.js App Router with static export, React 19, Tailwind 4, Framer Motion, Leni
 - No glow, gradients, grain, custom cursor or italic accents.
 - `tokens.css` sets light heading colours for the old design; `site.css` resets them with `main h1, main h2...`.
 - Do not branch on `window` in values used for the first render: it breaks hydration.
+
+## Client names and Google
+Clients must not find this site when they search for their own name or domain. On every page Google can index, describe projects by type of business (`kind`), never by name: no client names, web addresses, links or named `alt` text. Only `/work/<slug>` story pages may use a name, and those are `noindex` and left out of the sitemap. `vercel.json` keeps the project pictures out of image search. Do not block these in robots.txt, or Google can't see the `noindex`.

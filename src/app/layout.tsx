@@ -88,7 +88,8 @@ export default function RootLayout({
           itemListElement: [
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "One-page website" }, price: "250", priceCurrency: "USD" },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business website, up to five pages" }, price: "500", priceCurrency: "USD" },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bigger website, up to eight pages" }, price: "750", priceCurrency: "USD" },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bigger website, up to eight pages" }, price: "650", priceCurrency: "USD" },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Large website, nine to twelve pages" }, price: "900", priceCurrency: "USD" },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Online store" }, price: "650", priceCurrency: "USD" },
           ],
         },

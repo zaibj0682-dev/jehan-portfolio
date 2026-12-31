@@ -28,7 +28,7 @@ export default async function ServicePage(props: Props) {
         <Fiverr>Send me the details</Fiverr>
         <a href="#price" className="link">What it costs</a>
       </Opening>
-      {p && <><Stage p={p} /><div className="wrap"><p className="small soft" style={{ paddingTop: 14 }}>{p.name}. {p.kind}.</p></div></>}
+      {p && <><Stage p={p} /><div className="wrap"><p className="small soft" style={{ paddingTop: 14 }}>{p.kind}.</p></div></>}
       <section className={p ? "band" : "band on-panel"}>
         <div className="wrap split">
           <h2 className="d2 stick">{s.signsTitle}</h2>

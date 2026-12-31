@@ -7,6 +7,7 @@ const description = "A 26-page company website and a personal website, finished 
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: false, follow: true }, // client names stay out of Google
   alternates: { canonical: "/work/cognitrex" },
   openGraph: { title, description, url: "/work/cognitrex" },
   twitter: { card: "summary_large_image", title, description },
