@@ -11,6 +11,7 @@ const main = [
   ["/pricing", "Pricing"],
   ["/how-it-works", "How it works"],
   ["/reviews", "Reviews"],
+  ["/answers", "Answers"],
   ["/about", "About"],
 ];
 const parts: [id: string, label: string, groups: [name: string, links: string[][]][]][] = [

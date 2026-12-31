@@ -26,6 +26,7 @@ Next.js App Router with static export, React 19, Tailwind 4, Framer Motion, Leni
 - `src/lib/projects.ts`: client projects, their colours and case study text. `group` decides which filter it appears under on the Work page.
 - `src/lib/content.ts`: services, audiences, reviews, steps, FAQs.
 - `src/lib/roadmap.ts`: the guide sent to clients after launch. `/roadmap?for=shop` opens it with a kind of business chosen (`trades`, `wellness`, `advice`, `coach`, `property`, `shop`). Sales figures are markers, never promises.
+- `src/lib/answers.ts`: the articles at `/answers`, written from questions clients ask often. Add one to a group and it appears in the list, the search box and the sitemap. When prices are rechecked, change `checked` and `checkedOn`. The calculators are in `src/components/site/Answers.tsx` and repeat prices from the pricing page, so change both.
 - `src/lib/meta.ts` and `src/lib/og.tsx`: page metadata and case study share images.
 - `src/components/site/`: everything the pages use. `site.css` (all styles), `Nav`, `Film` (homepage opening), `Tale` (phone story), `Shot` (site scrolling in a frame), `Story` (case study template), `ui` (shared sections), `Voices` (reviews by worry), `Starter` (fill-in-the-blanks message), `Figures` (rolling numbers), `Road` (the parts of `/roadmap`, which share one small store kept in the reader's browser).
 - Each review in `content.ts` has a `key`: the exact words from it that get the yellow marker. It must match the review text.

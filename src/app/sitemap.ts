@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { answers } from "@/lib/answers";
 import { audiences, services } from "@/lib/content";
 
 export const dynamic = "force-static";
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/how-it-works",
     "/roadmap",
+    "/answers",
+    ...answers.map((a) => `/answers/${a.slug}`),
     "/work",
     "/reviews",
     "/about",

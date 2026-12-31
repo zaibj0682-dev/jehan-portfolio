@@ -49,6 +49,7 @@ export function Page({ children, title = "Tell me about your business.", body = 
               <li><Link href="/work">Work</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/how-it-works">How it works</Link></li>
+              <li><Link href="/answers">Answers</Link></li>
               <li><Link href="/roadmap">Business roadmap</Link></li>
               <li><Link href="/reviews">Reviews</Link></li>
               <li><Link href="/about">About</Link></li>
@@ -129,7 +130,7 @@ export function LiveExamples() {
   );
 }
 
-export function Asks({ title, items }: { title: string; items: [string, string][] }) {
+export function Asks({ title, items, children }: { title: string; items: [string, string][]; children?: React.ReactNode }) {
   return (
     <section className="band">
       <div className="wrap split">
@@ -141,6 +142,7 @@ export function Asks({ title, items }: { title: string; items: [string, string][
               <p className="soft">{a}</p>
             </details>
           ))}
+          {children}
         </div>
       </div>
     </section>

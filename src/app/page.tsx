@@ -69,7 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="on-panel"><Asks title="What people ask me first" items={faqs} /></div>
+      <div className="on-panel"><Asks title="What people ask me first" items={faqs}><p style={{ marginTop: 24 }}><Link href="/answers" className="link">Read longer answers</Link></p></Asks></div>
     </Page>
   );
 }
