@@ -29,7 +29,7 @@ export default function Pricing() {
       <section className="band pack-band" id="together">
         <div className="wrap">
           <h2 className="d2">Start with everything<br />you need. Nothing you don&apos;t.</h2>
-          <p className="t1 soft measure road-under">Choose what should be ready when your website goes live. It adds up the price and writes the message.</p>
+          <p className="t1 soft measure road-under">Choose what should be ready when your website goes live. You&apos;ll see what you get, why it matters and what it comes to.</p>
           <Package />
         </div>
       </section>

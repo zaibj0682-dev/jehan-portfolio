@@ -765,7 +765,42 @@ mark { color: inherit; background: linear-gradient(#e6f32b, #e6f32b) 0 70% / 100
 .pack-sum { display: grid; gap: 34px; align-content: start; }
 .pack-sum p + p { margin-top: 12px; }
 .pack-total { width: fit-content; margin-top: 4px !important; padding: 0 0.14em 0.04em; margin-left: -0.14em; background: #e6f32b; font-stretch: 78%; font-weight: 600; font-size: clamp(40px, 4.7vw, 72px); line-height: 1.12; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.pack .starter { padding-top: 26px; border-top: 2px solid var(--ink); }
+.pack-send { display: grid; gap: 14px; margin-top: clamp(40px, 5vw, 72px); padding-top: 28px; border-top: 2px solid var(--ink); }
+.pack-send .starter-message { max-width: 46em; }
+.pack .tool .pack-item .road-check { padding-bottom: 4px; }
+.pack-more { min-height: 44px; margin-left: 42px; padding-bottom: 8px; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+.pack-more:hover { text-decoration-thickness: 3px; }
+.pack-get:not([hidden]) { display: grid; gap: 22px; margin: 4px 0 26px; animation: peek 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pack-get h4 { margin-bottom: 6px; font-stretch: 100%; font-weight: 600; font-size: 17px; line-height: 1.4; letter-spacing: -0.01em; }
+.pack-get p + p { margin-top: 8px; }
+.pack-get li, .pack-have li { position: relative; padding-left: 28px; }
+.pack-get li + li { margin-top: 5px; }
+.pack-get li::before, .pack-have li::before { content: ""; position: absolute; left: 0; top: 0.24em; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.500 8.500l3.700 3.700L13.500 4' fill='none' stroke='%23101204' stroke-width='2.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pack-have li { padding-block: 9px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.4; }
+.pack-have li::before { top: 0.72em; }
+.pack-have ul { margin-top: 10px; border-top: 1px solid var(--rule); }
+.pack-have li strong { font-weight: 600; background: linear-gradient(#e6f32b, #e6f32b) 0 0 / 0 100% no-repeat; animation: pack-added 2.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes pack-added { 0% { background-size: 0 100%; } 22%, 70% { background-size: 100% 100%; background-position: 0 0; } 71% { background-position: 100% 0; } 100% { background-size: 0 100%; background-position: 100% 0; } }
+.sample { position: relative; display: grid; gap: 12px; padding: 20px 22px 22px; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px #d3d6d9, 0 14px 30px -18px rgb(14 15 16 / 0.35); font-size: 16px; line-height: 1.42; }
+.sample figcaption { position: absolute; top: 20px; right: 22px; font-size: 14px; color: var(--soft); }
+.sample .sample-title { padding-right: 80px; font-weight: 600; font-size: 18px; letter-spacing: -0.015em; }
+.sample dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; }
+.sample[data-kind=facts] dl > div { grid-template-columns: 7em 1fr; padding: 8px 0; border-top: 1px solid var(--rule); }
+.sample[data-kind=facts] dt { color: var(--soft); }
+.sample[data-kind=bars] dl { display: grid; gap: 11px; }
+.sample[data-kind=bars] dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sample i { grid-column: 1 / -1; height: 10px; margin-top: 4px; background: #e6f32b; box-shadow: inset 0 0 0 1px rgb(14 15 16 / 0.18); }
+.sample .sample-line { max-width: 88%; margin: 0; padding: 10px 14px; border-radius: 12px; background: #eceef0; justify-self: start; }
+.sample .sample-line[data-who=you] { justify-self: end; background: #0e0f10; color: #fff; }
+.sample .sample-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-weight: 600; }
+.sample p + p { margin-top: 0; }
+.sample[data-kind=logo] { padding: 0; overflow: hidden; }
+.sample-logo { display: grid; grid-template-columns: 1fr 1fr; }
+.sample-logo p { padding: 52px 12px 44px; text-align: center; font-stretch: 78%; font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: -0.04em; }
+.sample-logo p:last-child { background: #0e0f10; color: #fff; }
+.sample[data-kind=logo] figcaption { left: 22px; right: auto; top: 14px; }
+@media (min-width: 700px) { .pack-get:not([hidden]) { margin-left: 42px; } }
+@media (prefers-reduced-motion: reduce) { .pack-get:not([hidden]), .pack-have li strong { animation: none; } }
 .pack .starter .btn::before { transform: none; }
 .pack .starter .btn { box-shadow: none; }
 .pack-later { margin-top: 36px; }
