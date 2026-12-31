@@ -65,6 +65,7 @@ export default function Pricing() {
         <Asks title="About paying" items={[
           ["How do I pay?", "Through Fiverr. You place an order there, and the price is agreed before it starts."],
           ["My budget is smaller than this. Should I still message?", "Yes. Tell me what you have. Sometimes a smaller first version makes sense, and if I can't help properly, I'll say so."],
+          ["How many changes are included?", "As many as it takes to get what we agreed right. Anything new gets its own price, and I tell you before I do it."],
           ["Can we do it in stages?", "Yes. Bigger projects are split into clear parts, each with its own price, so you see progress before the next one starts."],
         ]} />
       </div>

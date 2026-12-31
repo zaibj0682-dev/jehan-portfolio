@@ -1,4 +1,4 @@
-import { Opening, Onward, Page } from "@/components/site/ui";
+import { LiveExamples, Opening, Onward, Page } from "@/components/site/ui";
 import WorkList from "@/components/site/WorkList";
 import { meta } from "@/lib/meta";
 
@@ -7,9 +7,10 @@ export const metadata = meta("/work", "Websites I've made", "Websites for roofer
 export default function Work() {
   return (
     <Page>
-      <Opening title="Websites I've made" lead="Roofers, dentists, spas, coaches, lawyers, nonprofits. Find the ones closest to yours. If you'd like to see one live, ask me and I'll send you the link." />
+      <Opening title="Websites I've made" lead="Roofers, dentists, spas, coaches, lawyers, nonprofits. Find the ones closest to yours." />
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}>
         <div className="wrap">
+          <LiveExamples />
           <WorkList />
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { BigQuote, Crumb, Fiverr, Onward, Opening, Page, Piece, Stage } from "@/components/site/ui";
+import { BigQuote, Crumb, Fiverr, LiveExamples, Onward, Opening, Page, Piece, Stage } from "@/components/site/ui";
 import { audiences } from "@/lib/content";
 import { meta } from "@/lib/meta";
 import { project } from "@/lib/projects";
@@ -55,6 +55,7 @@ export default async function AudiencePage(props: Props) {
         <div className="wrap">
           <h2 className="d2">More in your line of work</h2>
           <div className="work-more" data-n={a.also.length}>{a.also.map((x) => <Piece key={x} p={project(x)} />)}</div>
+          <LiveExamples />
         </div>
       </section>
       <Onward to={[["/pricing", "What it costs", "Prices for building it and for running it."], ["/services", "Not quite you?", "See everything I do."]]} />

@@ -519,10 +519,17 @@ export const steps: { name: string; title: string; body: string; you: string }[]
   { name: "Afterwards", title: "You're not left alone", body: "You get 14 days of support for minor changes and full access to your site. After that, message me when you need something, or choose monthly care.", you: "Nothing, unless you want to." },
 ];
 
+/** Ready-made request for private links. Client websites are never linked on the site itself. */
+export const examplesMessage = "Hi Jehan. I run a [type of business] in [place]. Could you send me two or three live websites you've made for businesses like mine, so I can try them on my phone?";
+
 export const faqs: [string, string][] = [
-  ["Can I change things myself afterwards?", "Yes. You get full access, and I build most sites with Elementor, which lets you click on words, prices and photos to change them. The website is yours."],
-  ["Will people find me on Google?", "Every site includes the basics: clear page titles, sensible structure and pages that load properly on phones. If you want ongoing help being found, I offer that monthly. Nobody can honestly promise a ranking."],
-  ["What will I pay each year to run it?", "Your domain and hosting, paid directly to those companies. As a guide, a domain is about $10 a year and hosting about $10 a month. If a paid tool is needed, I'll tell you before we start."],
+  ["Can I see websites you've made that are live?", "Yes. Tell me what kind of business you have, and I'll send you links to a few that are close to yours, so you can try them on your own phone."],
+  ["How many changes can I ask for?", "As many as it takes to get what we agreed right. If you think of something new, such as an extra page, I'll tell you what it costs before I do it."],
+  ["Who owns the website?", "You do. You get full access, and the domain and hosting are in your name."],
+  ["Will there be monthly fees?", "Not to me, unless you choose monthly care. You pay for your domain and hosting directly: as a guide, about $10 a year and $10 a month. If a paid tool is needed, I'll tell you before we start."],
+  ["Can I pay in stages?", "Yes, for bigger projects. We split the work into clear parts, each with its own price, and you see each part before the next one starts."],
+  ["Can I change things myself afterwards?", "Yes. I build most sites with Elementor, which lets you click on words, prices and photos to change them."],
   ["I don't have my words or photos ready. Is that a problem?", "No. We can start from your current website or a few notes. I'll pick your best photos and use good stock images where there are gaps."],
+  ["Will people find me on Google?", "Every site includes the basics: clear page titles, sensible structure and pages that load properly on phones. If you want ongoing help being found, I offer that monthly. Nobody can honestly promise a ranking."],
   ["Can we talk first?", "Yes. Message me on Fiverr with a little about your business, and we can arrange a video call there if it helps."],
 ];

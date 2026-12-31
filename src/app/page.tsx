@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Film from "@/components/site/Film";
 import Guide from "@/components/site/Guide";
@@ -6,6 +7,8 @@ import Tale from "@/components/site/Tale";
 import { Asks, BigQuote, Figures, Fiverr, Page, Piece, Portrait, Prices } from "@/components/site/ui";
 import { audiences, faqs } from "@/lib/content";
 import { project } from "@/lib/projects";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const shown = ["maxstone", "blissthaispa", "fashionablyfab", "elite-court-martial-defense"];
 

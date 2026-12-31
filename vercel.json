@@ -1,5 +1,26 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jehanzaib007.com"
+        }
+      ],
+      "destination": "https://jehanzaib007.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
-    { "source": "/images/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/images/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

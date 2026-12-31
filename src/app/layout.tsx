@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 
@@ -116,6 +117,8 @@ export default function RootLayout({
         <LenisProvider>
           <main id="main">{children}</main>
         </LenisProvider>
+        {/* Vercel Web Analytics: visitor numbers without cookies. It has to be switched on in the Vercel project. */}
+        {process.env.NODE_ENV === "production" && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

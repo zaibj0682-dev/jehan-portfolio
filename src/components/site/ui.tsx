@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { audiences, extras, FIVERR, hello, reviews, serviceGroups } from "@/lib/content";
+import { audiences, examplesMessage, extras, FIVERR, hello, reviews, serviceGroups } from "@/lib/content";
 import type { Project } from "@/lib/projects";
 import Nav from "./Nav";
 import Lit from "./Lit";
@@ -113,6 +113,19 @@ export function Piece({ p }: { p: Project }) {
     </>
   );
   return p.story ? <Link href={`/work/${p.slug}`} className="piece">{inner}</Link> : <div className="piece">{inner}</div>;
+}
+
+/** Offers links to live websites in a private message, because client sites are never named or linked here. */
+export function LiveExamples() {
+  return (
+    <div className="live-ask">
+      <div>
+        <h2 className="d3">Want to try some live ones?</h2>
+        <p className="t1 soft">Send me this message and I&apos;ll reply with links to websites like yours.</p>
+      </div>
+      <CopyMessage message={examplesMessage} about="live examples" />
+    </div>
+  );
 }
 
 export function Asks({ title, items }: { title: string; items: [string, string][] }) {
