@@ -1,15 +1,19 @@
 import Link from "next/link";
+import Icon from "@/components/site/Icon";
 import { Asks, Fiverr, Opening, Onward, Page, Ticks } from "@/components/site/ui";
-import { faqs, nextSteps, steps, type Step } from "@/lib/content";
+import { faqs, nextFaqs, nextSteps, steps, type Step } from "@/lib/content";
+import type { IconName } from "@/lib/icons";
 import { meta } from "@/lib/meta";
 
 export const metadata = meta("/how-it-works", "How it works", "How monthly help works, from your first message to your first report, and what happens when you need a website made.");
+
+const icons: Record<string, IconName> = { "Say hello": "chat", Choose: "compass", "Set up": "key", Check: "eye", Run: "loop", "Each month": "bars", "Agree the price": "tag", "First draft": "site", Changes: "pencil", Launch: "tap", Afterwards: "shield" };
 
 const List = ({ items }: { items: Step[] }) => (
   <ol className="steps">
     {items.map((s) => (
       <li key={s.name}>
-        <p className="t2">{s.name}</p>
+        <div className="step-name"><Icon name={icons[s.name]} /><p className="t2">{s.name}</p></div>
         <div><h3 className="d2">{s.title}</h3><p className="t1 soft measure" style={{ marginTop: 16 }}>{s.body}</p></div>
         <div><p className="small soft">What I need from you</p><p className="t2">{s.you}</p></div>
       </li>
@@ -35,6 +39,7 @@ export default function HowItWorks() {
           <Ticks items={["The login for your Google Business Profile, if you have one", "Your past customers' email addresses, if they agreed to hear from you", "Photos and short clips from your phone", "The three jobs or products you'd most like to sell", "A rough idea of what one new customer is worth to you"]} />
         </div>
       </section>
+      <div className="on-panel"><Asks title="What people ask me first" items={nextFaqs} /></div>
       <section className="band" id="website">
         <div className="wrap">
           <h2 className="d1">Need a website first?</h2>
@@ -45,7 +50,7 @@ export default function HowItWorks() {
       </section>
       <div className="on-panel"><Asks title="About getting a website" items={faqs} /></div>
       <Onward to={[
-        ["/roadmap", "After your website is live", "The road from first customer to $1 million, one stage at a time."],
+        ["/roadmap", "New website checklist", "Five things to do first, then what to do as you grow."],
         ["/pricing", "What it costs", "Every price in one place, by the month or by the job."],
         ["/reviews", "What clients say", "In their own words, from Fiverr."],
       ]} />

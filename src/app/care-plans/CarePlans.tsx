@@ -93,7 +93,7 @@ export default function CarePlans() {
   return (
     <Page message={care.message} title="Not sure which plan you need?" body="Send me your website link. I'll take a look and tell you which plan fits, or if you don't need one yet.">
       <Crumb up="/services" label="Services" here="Monthly care" />
-      <Opening title="Your website, looked after every month" lead="WordPress care from $100 a month. I handle the updates, backups, checks and small edits, then show you exactly what was done.">
+      <Opening icon="shield" title="Your website, looked after every month" lead="WordPress care from $100 a month. I handle the updates, backups, checks and small edits, then show you exactly what was done.">
         <Fiverr>Ask about a care plan</Fiverr>
         <a href="#plans" className="link">Compare plans</a>
       </Opening>
@@ -174,7 +174,7 @@ export default function CarePlans() {
 
       <BigQuote id="jenn" />
       <Asks title="Common questions" items={faqs} />
-      <Onward to={[["/plan", "Ready for more than care?", "Answer six questions and get a six month plan for your budget."], ["/services/repair", "Something broken right now?", "Get it fixed first, then keep it that way."], ["/pricing", "What it costs", "Prices for building it and for running it."],]} />
+      <Onward to={[["/plan", "Ready for more than care?", "Answer six questions and see what to do first with your budget."], ["/services/repair", "Something broken right now?", "Get it fixed first, then keep it that way."], ["/services/google-visibility", "A good next step: Get found on Google", "Monthly work so more people nearby can find you."],]} />
     </Page>
   );
 }

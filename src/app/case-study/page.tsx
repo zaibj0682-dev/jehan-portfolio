@@ -53,7 +53,7 @@ export default function CaseStudy() {
         </div>
       </article>
       <Onward to={[
-        ["/roadmap", "Find your own step", "The road from first customer to $1 million, one stage at a time."],
+        ["/roadmap", "New website checklist", "Five things to do first, then what to do as you grow."],
         ["/services/google-visibility", "Being found on Google", "What I set up, and what it can and can't do."],
       ]} />
     </Page>

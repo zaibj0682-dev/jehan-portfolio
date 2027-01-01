@@ -1,0 +1,4 @@
+/** Which moving icon stands for what. The drawings are in components/site/Icon.tsx. */
+export type IconName = "mail" | "pin" | "search" | "heart" | "horn" | "picture" | "calendar" | "loop" | "chat" | "bag" | "switch" | "shield" | "tool" | "bars" | "move" | "site" | "pencil" | "tap" | "plane" | "compass" | "eye" | "key" | "tag";
+
+export const serviceIcon: Record<string, IconName> = { "business-email": "mail", "google-maps": "pin", "google-visibility": "search", "google-ads": "horn", "instagram-and-facebook-ads": "picture", "social-media": "heart", "email-and-leads": "plane", "booking-and-follow-up": "calendar", "ai-agents": "chat", care: "shield", repair: "tool", "moves-and-email": "move", "online-store": "bag", "web-app": "switch", "landing-page": "tap", redesign: "pencil", "new-website": "site", "wix-and-squarespace": "site" };

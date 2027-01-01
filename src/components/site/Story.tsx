@@ -8,7 +8,7 @@ export default function Story({ slug }: { slug: string }) {
   const next = stories[(stories.indexOf(p) + 1) % stories.length];
   return (
     <Page title="Want one like this?">
-      <Crumb up="/work" label="Work" here={p.name} />
+      <Crumb up="/work" label="Websites I've made" here={p.name} />
       <section className="open">
         <div className="wrap">
           <h1 className="d1">{p.name}</h1>

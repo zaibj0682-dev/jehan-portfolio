@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { FIVERR } from "@/lib/content";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -31,10 +30,10 @@ export default function Film() {
   const still = useReducedMotion();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  const grow = useTransform(p, (v) => ease(clamp(v / 0.45)));
+  const grow = useTransform(p, (v) => ease(clamp(v / 0.6)));
   // Functions, not ranges: Framer hands ranges to the browser's own scroll timeline, which got the fade wrong here.
-  const words = useTransform(p, (v) => 1 - clamp(v / 0.13));
-  const lift = useTransform(p, (v) => `${-14 * clamp(v / 0.2)}vh`);
+  const words = useTransform(p, (v) => 1 - clamp(v / 0.28));
+  const lift = useTransform(p, (v) => `${-14 * clamp(v / 0.4)}vh`);
   const scale = useTransform(grow, (g) => small + (1 - small) * g);
   const y = useTransform(grow, (g) => `calc(${(1 - g) * 62}vh - ${(1 - g) * 92}px)`);
   const left = useTransform(grow, (g) => `${-64 - g * 70}%`);
@@ -44,9 +43,9 @@ export default function Film() {
     const el = page.current;
     if (!el?.parentElement) return 0;
     const room = el.parentElement.offsetHeight;
-    return -clamp((v - 0.5) / 0.5) * Math.min(el.offsetHeight - room, room * 1.7);
+    return -clamp((v - 0.6) / 0.4) * Math.min(el.offsetHeight - room, room * 0.5);
   });
-  const tag = useTransform(p, (v) => clamp((v - 0.36) / 0.08));
+  const tag = useTransform(p, (v) => clamp((v - 0.5) / 0.12));
 
   return (
     <section ref={ref} className="film">
@@ -58,7 +57,6 @@ export default function Film() {
               <p className="t1">I&apos;m Jehan. If you&apos;re building a business on your own, I help you get found, look the part and get the next job done.</p>
               <div className="row">
                 <Link href="/plan" className="btn">Make my plan</Link>
-                <a href={FIVERR} target="_blank" rel="noopener noreferrer" className="link">Message me on Fiverr</a>
               </div>
             </div>
           </div>

@@ -12,7 +12,7 @@ export default function Answers() {
       <Opening title="Straight answers" lead="What people ask me once their website is live, and before it exists. Each answer starts with the short version." />
       <section style={{ paddingBottom: "clamp(80px, 10vw, 160px)" }}><div className="wrap"><AnswerList groups={groups} /></div></section>
       <Onward to={[
-        ["/roadmap", "After your website is live", "The road from first customer to $1 million, one stage at a time."],
+        ["/roadmap", "New website checklist", "Five things to do first, then what to do as you grow."],
         ["/plan", "Make your own plan", "Six questions, and a plan that fits your budget."],
       ]} />
     </Page>

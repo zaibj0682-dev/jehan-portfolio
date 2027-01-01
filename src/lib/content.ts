@@ -52,10 +52,73 @@ export type Service = {
   review: string;
   message: string; // a first message the visitor can copy
   sample?: Sample; // a small made-up example, always labelled
+  ways?: [what: string, alone: string, withMe: string][]; // doing it yourself next to having it done
   faqs: [string, string][];
 };
 
 export const services: Service[] = [
+  {
+    slug: "business-email",
+    name: "Business email",
+    hook: "I'm still using my personal email for work.",
+    teaser: "An address like you@yourbusiness.com, set up on your phone and computer.",
+    title: "An email address that looks like a business",
+    lead: "you@yourbusiness.com instead of a free address. It's a small change that everyone you write to will see.",
+    signsTitle: "This is for you if",
+    signs: [
+      ["You write to customers from a free address", "It works, but it doesn't tell people which business you are."],
+      ["Your emails land in spam", "Often a few settings on your domain are missing. I check them and put them right."],
+      ["You tried it and got stuck", "Domain settings are confusing. Send me what you have and I'll finish it."],
+    ],
+    sample: { kind: "facts", title: "New email", rows: [["From", "anna@yourbusiness.com"], ["Instead of", "annasbusiness27 at a free address"]] },
+    ways: [
+      ["What you pay", "The email company's own fee, if it has one", "From $50 once, plus that same fee"],
+      ["What you do", "Choose a company, change your domain settings and set up each device", "Tell me the address you'd like and approve a login or two"],
+      ["If it goes wrong", "You work out which setting is missing", "I find it and fix it before I finish"],
+    ],
+    getTitle: "What you'll have",
+    get: ["An address at your own web address", "Email working on your phone and computer", "The settings that help your emails stay out of spam", "Test emails sent and received with you", "The account in your name"],
+    price: "From $50",
+    priceNote: "Usually about $100, depending on how many addresses you need and where your domain is. Some email companies charge a monthly fee, which you pay to them. I'll tell you before we start.",
+    review: "johnny",
+    message: "Hi Jehan. I'd like a business email address. My website is [address] and I'd like the email to be [name you'd like]. What would you need from me, and what would it cost?",
+    faqs: [
+      ["Can I keep my old address?", "Yes. You can keep using it while people get used to the new one."],
+      ["Do I need a website first?", "No. You only need your own web address, such as yourbusiness.com. If you don't have one, I'll help you get it in your name."],
+      ["Will I have to learn a new app?", "Usually not. In most cases it works in the email app you already use."],
+    ],
+  },
+  {
+    slug: "google-maps",
+    name: "Google Maps listing",
+    hook: "People can't find my business on Google Maps.",
+    teaser: "Your hours, photos, services and reviews on Google. For businesses that meet customers in person.",
+    title: "Be on the map when people look nearby",
+    lead: "Your name, hours, photos and reviews on Google Maps, with a button to call you. Google calls it a Business Profile.",
+    signsTitle: "This is for you if",
+    signs: [
+      ["Customers come to you, or you go to them", "Google only lists businesses that meet customers in person. If you work only online, you don't need this."],
+      ["Someone searches your name and finds nothing", "A listing gives them your hours, your number and your website in one place."],
+      ["You have happy customers and no reviews", "You'll get a link to send them, so leaving a review is easy."],
+    ],
+    sample: { kind: "place", title: "Your business", about: "Open until 6 pm. Services, photos and reviews.", actions: ["Call", "Directions", "Website"] },
+    ways: [
+      ["What you pay", "Nothing. The listing is free from Google", "$80 once"],
+      ["What you do", "Choose the right category, write the details and add photos", "Send me your hours, services and a few photos"],
+      ["If it goes wrong", "You deal with Google's forms yourself", "I help you answer what Google asks for"],
+    ],
+    getTitle: "What you'll have",
+    get: ["Your services, hours, area and photos filled in", "The same details as on your website", "A link to send happy customers for a review", "The listing in your own Google account"],
+    price: "$80 once",
+    priceNote: "Google itself is free. You're paying for the setup. It's a one-time job, so nothing keeps charging you.",
+    review: "unit",
+    message: "Hi Jehan. I run a [type of business] in [place] and I'd like to be on Google Maps. My website is [address]. What would you need from me?",
+    faqs: [
+      ["Will I be at the top?", "I can't promise that, and nobody else can either. A complete listing with real reviews gives you a fair chance nearby."],
+      ["Does Google check my business?", "Yes. Google may ask you to prove it's yours, often with a short video. Only you can do that part. I'll explain exactly what to show."],
+      ["I work from home. Will my address show?", "It doesn't have to. If you go to your customers, you can show the area you cover and hide your address."],
+    ],
+  },
   {
     slug: "new-website",
     name: "First website",
@@ -469,11 +532,26 @@ const every = [...services.map((s) => ({ href: `/services/${s.slug}`, ...s })), 
 const pick = (...slugs: string[]) => slugs.map((slug) => every.find((n) => n.slug === slug)!);
 // What comes after a finished website is first: that is who the site is for.
 export const serviceGroups = [
-  { id: "get-customers", name: "Get more customers", lead: "Help people find you, and never leave them waiting.", items: pick("google-visibility", "google-ads", "instagram-and-facebook-ads", "social-media", "email-and-leads", "booking-and-follow-up", "ai-agents") },
-  { id: "keep-it-working", name: "Keep it working", lead: "Looked after every month, or fixed when something breaks.", items: pick("care", "repair", "moves-and-email") },
-  { id: "get-a-website", name: "Build something new", lead: "A shop, an app, one good page or a whole website.", items: pick("online-store", "web-app", "landing-page", "redesign", "new-website", "wix-and-squarespace") },
+  { id: "after-launch", name: "Right after launch", lead: "Three small things to do once your website is live.", items: pick("business-email", "google-maps", "care") },
+  { id: "get-customers", name: "Get customers", lead: "More ways for people to find you.", items: pick("google-visibility", "social-media", "google-ads", "instagram-and-facebook-ads") },
+  { id: "save-time", name: "Save time", lead: "Bookings, replies and emails that don't wait for you.", items: pick("booking-and-follow-up", "email-and-leads", "ai-agents") },
+  { id: "fix-or-move", name: "Fix or move", lead: "When something breaks, or you want to change company.", items: pick("repair", "moves-and-email") },
+  { id: "get-a-website", name: "Add or build", lead: "A shop, an app, one good page or a whole website.", items: pick("online-store", "landing-page", "web-app", "redesign", "new-website", "wix-and-squarespace") },
 ];
+/** What the menu opens with: the next step for someone whose website was just finished. The other groups are one link away. */
+export const nextGroups = serviceGroups.slice(0, 3);
 export const needs = serviceGroups.flatMap((g) => g.items);
+/** The step that makes sense after each service, shown at the foot of its page. */
+const after: Record<string, string> = {
+  "business-email": "google-maps", "google-maps": "care", "moves-and-email": "care", repair: "care",
+  "google-visibility": "booking-and-follow-up", "google-ads": "booking-and-follow-up", "instagram-and-facebook-ads": "email-and-leads",
+  "social-media": "email-and-leads", "email-and-leads": "booking-and-follow-up", "booking-and-follow-up": "google-visibility", "ai-agents": "care",
+  "online-store": "email-and-leads", "web-app": "care", "landing-page": "google-ads", redesign: "google-maps", "new-website": "business-email", "wix-and-squarespace": "business-email",
+};
+export const nextAfter = (slug: string) => needs.find((n) => n.slug === (after[slug] ?? "care"))!;
+/** Same figures as Figures.tsx. */
+export const rating = "5.0 on Fiverr, from 2,400+ reviews";
+export const known = "If I made your website, I already know how it's set up. You don't have to explain it again.";
 export const hello = "Hi Jehan. I run a [type of business] in [place]. My website is [address, or none yet]. I'd like more [calls, bookings, sales, free time], and I could spend about [amount] a month. What would you do first?";
 
 // Small jobs that go with a website. Prices come from past orders and quotes.
@@ -689,7 +767,7 @@ export const examplesMessage = "Hi Jehan. I run a [type of business] in [place].
 export const nextFaqs: [string, string][] = [
   ["I've only just started. Is it too early for this?", "Too early for most of it, and I'll say so. In the beginning, a business email, a Google profile and telling people you know do more than adverts. The planner starts there."],
   ["It's just me. Will this give me more to do?", "It should give you less. I do the work and you approve it. If something needs you every day, I'll tell you before you choose it."],
-  ["I already have a website. What should I do first?", "It depends on where people are getting lost. If few people find you, work on that. If they find you and you reply late, fix that first, because it's cheaper. The planner asks six questions and gives you an order."],
+  ["I already have a website. What should I do first?", "It depends on where people are getting lost. If few people find you, work on that. If they find you and you reply late, fix that first, because it's cheaper. The planner asks six questions and tells you where to start."],
   ["Someone else made my website. Can you still help?", "Usually, yes. Send me the address and I'll look at it. I'll tell you if anything needs fixing before you spend money on bringing people to it."],
   ["I can only spend about $100 a month. Is it worth starting?", "Yes, on one thing. Your own business email, a Google profile or basic monthly care all fit. It isn't enough for adverts, and I'd rather tell you that than take it."],
   ["How soon will I see a difference?", "Adverts can appear within days. Emails work when they're sent. Being found on Google and building a following usually take months."],

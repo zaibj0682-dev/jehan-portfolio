@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { audiences, examplesMessage, extras, FIVERR, hello, needs, reviews, serviceGroups } from "@/lib/content";
+import { serviceIcon, type IconName } from "@/lib/icons";
+import { audiences, examplesMessage, extras, FIVERR, hello, known, needs, reviews, serviceGroups } from "@/lib/content";
 import type { Project } from "@/lib/projects";
 import Nav from "./Nav";
 import Lit from "./Lit";
 import Shot from "./Shot";
 import CopyMessage from "./CopyMessage";
+import Icon from "./Icon";
 import Starter from "./Starter";
 import "./site.css";
 
@@ -46,12 +48,12 @@ export function Page({ children, title = "Tell me about your business.", body = 
               </ul>
             </div>
             <ul className="foot-pages">
-              <li><Link href="/work">Work</Link></li>
-              <li><Link href="/pricing">Pricing</Link></li>
+              <li><Link href="/work">Websites I&apos;ve made</Link></li>
+              <li><Link href="/pricing">Prices</Link></li>
               <li><Link href="/how-it-works">How it works</Link></li>
               <li><Link href="/answers">Answers</Link></li>
               <li><Link href="/plan">Make a plan</Link></li>
-              <li><Link href="/roadmap">Business roadmap</Link></li>
+              <li><Link href="/roadmap">New website checklist</Link></li>
               <li><Link href="/case-study">A client story</Link></li>
               <li><Link href="/reviews">Reviews</Link></li>
               <li><Link href="/about">About</Link></li>
@@ -64,10 +66,11 @@ export function Page({ children, title = "Tell me about your business.", body = 
   );
 }
 
-export function Opening({ title, lead, children }: { title: string; lead: string; children?: React.ReactNode }) {
+export function Opening({ title, lead, icon, children }: { title: string; lead: string; icon?: IconName; children?: React.ReactNode }) {
   return (
     <section className="open">
       <div className="wrap">
+        {icon && <div className="open-icon"><Icon name={icon} size={76} /></div>}
         <h1 className="d1">{title}</h1>
         <p className="t1">{lead}</p>
         {children && <div className="row">{children}</div>}
@@ -132,6 +135,13 @@ export function LiveExamples() {
   );
 }
 
+/** Details most people don't need straight away. A link to an id inside one opens it. */
+export function Fold({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
+  return (
+    <details className="fold"><summary className="d3">{title}</summary><div id={id} style={{ scrollMarginTop: 160 }}>{children}</div></details>
+  );
+}
+
 export function Asks({ title, items, children }: { title: string; items: [string, string][]; children?: React.ReactNode }) {
   return (
     <section className="band">
@@ -148,6 +158,19 @@ export function Asks({ title, items, children }: { title: string; items: [string
         </div>
       </div>
     </section>
+  );
+}
+
+/** Doing it yourself next to having it done, so the reader can choose fairly. */
+export function Alone({ rows }: { rows: [string, string, string][] }) {
+  return (
+    <>
+      <table className="alone">
+        <thead><tr><td /><th scope="col">Do it yourself</th><th scope="col"><mark>I do it for you</mark></th></tr></thead>
+        <tbody>{rows.map(([what, alone, me]) => <tr key={what}><th scope="row">{what}</th><td data-who="Yourself">{alone}</td><td data-who="With me">{me}</td></tr>)}</tbody>
+      </table>
+      <p className="t1 measure" style={{ marginTop: 32 }}><strong>Why me?</strong> {known}</p>
+    </>
   );
 }
 
@@ -185,7 +208,7 @@ export function Doors() {
           <div className="doors">
             {g.items.map((s) => (
               <div key={s.href} className="door">
-                <Link href={s.href} className="door-hook cover">{s.name}</Link>
+                <div className="door-name"><Icon name={serviceIcon[s.slug]} /><Link href={s.href} className="door-hook cover">{s.name}</Link></div>
                 <div>
                   <strong className="t1">&ldquo;{s.hook}&rdquo;</strong>
                   <span className="soft door-body">{s.teaser}</span>
@@ -231,18 +254,18 @@ export function Extras() {
   );
 }
 
-/** Small first steps for someone just starting, cheapest first. */
+/** The three small things that come right after a new website. */
 export function Monthly() {
-  const list: { slug: string; name: string; price: string; unit: string; from?: boolean; body: string; items: string[] }[] = [
-    { slug: "moves-and-email", name: "Business email", price: "$50", unit: "once", from: true, body: "An address at your own web address.", items: ["Set up on your phone and computer", "Tested, so emails arrive", "In your name"] },
-    { slug: "google-visibility", name: "Google Business Profile", price: "$80", unit: "once", body: "For businesses that meet customers in person.", items: ["Services, hours and photos added", "A link for asking for reviews", "In your own account"] },
-    { slug: "care", name: "Monthly care", price: "$100", unit: "a month", from: true, body: "So the website isn't another job for you.", items: ["Updates and backups", "Regular checks", "Small edits"] },
-    { slug: "booking-and-follow-up", name: "Booking and replies", price: "$250", unit: "once", from: true, body: "So people can say yes while you're busy.", items: ["A page with a form", "An automatic reply", "Tested with a pretend customer"] },
+  const list: { slug: string; name: string; from?: boolean; price: string; unit: string; body: string; items: string[] }[] = [
+    { slug: "business-email", name: "Business email", from: true, price: "$50", unit: "once, usually about $100", body: "So you don't write to customers from a personal address.", items: ["An address like you@yourbusiness.com", "Working on your phone and computer", "Tested, so emails arrive"] },
+    { slug: "google-maps", name: "Google Maps listing", price: "$80", unit: "once", body: "So people nearby can find you, call you and leave a review.", items: ["Hours, services and photos filled in", "A link to ask for reviews", "Only if you meet customers in person"] },
+    { slug: "care", name: "Monthly care", from: true, price: "$100", unit: "a month", body: "So looking after the website isn't another job for you.", items: ["Updates and backups", "Regular checks", "Small edits"] },
   ];
   return (
-    <div className="prices prices-4">
+    <div className="prices">
       {list.map((p) => (
         <div key={p.slug} className="price">
+          <Icon name={serviceIcon[p.slug]} />
           <h3 className="t2">{p.name}</h3>
           <p className="price-figure">{p.from && <span className="t1">From </span>}{p.price}</p>
           <p className="t1">{p.unit}</p>
@@ -260,10 +283,9 @@ export function Prices() {
     { name: "One page", price: "$250", most: "$250 to $400", body: "For one offer, or a first step online.", items: ["Up to five sections", "One clear next step", "Works properly on phones", "Can grow into a full website"] },
     { name: "Business website", price: "$500", most: "$500 to $800", body: "What most small businesses need.", items: ["Up to five pages", "Designed for your business", "Works properly on phones", "Basic Google setup"] },
     { name: "Bigger website", price: "$650", most: "$650 to $900", body: "When you have more to explain.", items: ["Up to eight pages", "A page for each service", "Booking or email list connected", "Basic Google setup"] },
-    { name: "Large website", price: "$900", most: "$900 to $1,800", body: "For many services, places or products.", items: ["Nine to twelve pages", "Menus that keep it easy to use", "Old content moved across", "Basic Google setup"] },
   ];
   return (
-    <div className="prices prices-4">
+    <div className="prices">
       {list.map((p) => (
         <div key={p.name} className="price">
           <h3 className="t2">{p.name}</h3>
